@@ -536,6 +536,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     var T = state.trip;
     if (!T.days.length) return T.prog ?
       '<section class="card"><h2>' + esc(T.name) + '</h2><p class="sub">โปรแกรมทัวร์ทั้งหมด แต่ละวันไปที่ไหน กินอะไร พักที่ไหน อยู่ในไฟล์นี้</p>' + pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ (PDF)', true) + '</section>' +
+      '<p class="note box"><b>บันทึกไฟล์ไว้ในมือถือก่อนเดินทาง</b><br>กดเปิดไฟล์ แล้วกดดาวน์โหลด / บันทึกลงมือถือ เปิดดูได้แม้ไม่มีเน็ต</p>' +
       '<p class="note box">ถ้าเปิดจาก LINE แล้วไฟล์ไม่ขึ้น ให้กดเปิดในเบราว์เซอร์ ไฟล์อาจใช้เวลาเตรียมสักครู่</p>'
       : '<p class="note box">ยังไม่มีโปรแกรมรายวันของทริปนี้</p>';
     var n = Math.min(state.day, T.days.length - 1), d = T.days[n], dt = dayDate(n), last = n === T.days.length - 1;
