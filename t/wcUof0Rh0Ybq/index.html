@@ -244,6 +244,20 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .tab.sos{color:#F3A892}
 .tab.sos[aria-current="page"]{color:#F3A892}
 
+/* icons in front of notes and buttons (Nina, 17 Dec 69) */
+.note.box[data-i]{position:relative;padding-left:46px}
+.note.box[data-i]::before{content:"";position:absolute;left:14px;top:12px;width:21px;height:21px;background:var(--accent-ink);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.note.box[data-i="doc"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013h6M9%2017h4%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="down"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%204v11M7%2010l5%205%205-5M5%2020h14%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="info"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%2011v6M12%207.5h.01%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="phone"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%2210%22%20height%3D%2218%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M11%2018h2%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="clock"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="chat"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v11H9l-5%204z%22%2F%3E%3Cpath%20d%3D%22M8%209.5h8M8%2012.5h5%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="warn"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l9%2016H3z%22%2F%3E%3Cpath%20d%3D%22M12%2010v4M12%2017h.01%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="pin"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s-6.5-5.6-6.5-10.5a6.5%206.5%200%200%201%2013%200C18.5%2015.4%2012%2021%2012%2021z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210.5%22%20r%3D%222.3%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="bag"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M9%207V5a2%202%200%200%201%202-2h2a2%202%200%200%201%202%202v2%22%2F%3E%3C%2Fsvg%3E")}
+.btn svg{width:22px;height:22px;flex:none}
+
 </style>
 </head>
 <body>
@@ -267,6 +281,8 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
     sos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
     phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><path d="M7 19v1M17 19v1M5 11h14"/></svg>',
     tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
   var MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -284,7 +300,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   function A(v, n){ return Array.isArray(v) ? v.slice(0, n) : []; }
   /* Only https links to the programme host (uptour) or Google Drive open from this page. */
   function safeUrl(v){ v = S(v, 400); return /^https:\/\/(drive\.google\.com|docs\.google\.com|(www\.)?uptour\.net|tourfiles\.vm101\.net)\/[^\s"'<>]+$/i.test(v) ? v : ''; }
-  function pdfBtn(url, label, main){ return '<a class="btn' + (main ? ' main' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '</a>'; }
+  function pdfBtn(url, label, main){ return '<a class="btn' + (main ? ' main' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + I.doc + label + '</a>'; }
   /* Optional: the review form the answers are also saved to (a Google Form's formResponse URL + entry names). */
   function formCfg(f){
     if (!f || typeof f !== 'object' || !/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(S(f.action, 200))) return null;
@@ -411,7 +427,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   function sheetNote(T){
     if (T.sheet || T.sheetUrl) return '';
     /* the team sends the prep sheet file in the LINE chat by hand (Sun, 17 Dec 69) */
-    return '<p class="note box" role="note"><b>ใบเตรียมตัวการเดินทาง</b><br>ทีมจะส่งให้ทางแชต LINE ของ SkyTailor ภายใน 5-7 วันก่อนเดินทาง ถ้าใกล้วันเดินทางแล้วยังไม่ได้รับ ทักทีมได้เลย</p>';
+    return '<p class="note box" data-i="doc" role="note"><b>ใบเตรียมตัวการเดินทาง</b><br>ทีมจะส่งให้ทางแชต LINE ของ SkyTailor ภายใน 3-7 วันก่อนเดินทาง ถ้าใกล้วันเดินทางแล้วยังไม่ได้รับ ทักทีมได้เลย</p>';
   }
   function phaseBox(ph){
     if (ph === 'during') return '<section class="hello" aria-label="ระหว่างทริป"><b>ซึมซับบรรยากาศระหว่างทริป และพักผ่อนให้เต็มที่นะ</b>' +
@@ -483,7 +499,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
       liveStrip(ph) +
     '</section>' + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
     /* no tiles here: the bottom tabs already go to โปรแกรม / เตรียมตัว / นัดพบ (Sun, 17 Dec 69) */
-    (PAGE === 'customer' ? '<section class="note box" aria-label="เก็บหน้านี้ไว้ในมือถือ"><b>เก็บหน้านี้ไว้เปิดง่าย ๆ</b><br>iPhone: กดปุ่มแชร์ แล้วเลือก เพิ่มไปยังหน้าจอโฮม<br>Android: กดเมนู ⋮ ใน Chrome แล้วเลือก เพิ่มลงในหน้าจอหลัก<br>ถ้าเปิดจาก LINE แล้วทำไม่ได้ ให้กดเปิดในเบราว์เซอร์ก่อน</section>'
+    (PAGE === 'customer' ? '<section class="note box" data-i="phone" aria-label="เก็บหน้านี้ไว้ในมือถือ"><b>เก็บหน้านี้ไว้เปิดง่าย ๆ</b><br>iPhone: กดปุ่มแชร์ แล้วเลือก เพิ่มไปยังหน้าจอโฮม<br>Android: กดเมนู ⋮ ใน Chrome แล้วเลือก เพิ่มลงในหน้าจอหลัก<br>ถ้าเปิดจาก LINE แล้วทำไม่ได้ ให้กดเปิดในเบราว์เซอร์ก่อน</section>'
      : '<button class="btn" data-act="line">ถามทีม SkyTailor ทาง LINE</button>') +
     (state.lineNote ? '<p class="note box" role="status">ปุ่มนี้ยังเป็นตัวอย่าง ในของจริงจะเปิดแชต LINE ของ SkyTailor</p>' : '') +
     (PAGE === 'join' ?
@@ -501,25 +517,25 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   function callBtn(n, big, label, cls){ return '<a class="call' + (cls ? ' ' + cls : '') + '" href="tel:' + esc(n) + '"><b class="num">' + esc(big) + '</b><span>' + label + '</span></a>'; }
   function sos(){
     var T = state.trip, H = T.help;
-    if (!H) return '<p class="note box">ยังไม่มีข้อมูลช่วยด่วนของประเทศนี้ ทักทีม SkyTailor ทาง LINE ได้เลย</p>' + lineLink('ทักทีม SkyTailor ทาง LINE');
+    if (!H) return '<p class="note box" data-i="info">ยังไม่มีข้อมูลช่วยด่วนของประเทศนี้ ทักทีม SkyTailor ทาง LINE ได้เลย</p>' + lineLink('ทักทีม SkyTailor ทาง LINE');
     var o = H.office, h = T.tz ? aheadOfThai(T.tz) : null, where = T.country || 'ปลายทาง';
     var diff = h === null ? '' : h === 0 ? 'เวลาที่' + esc(where) + 'ตรงกับไทย' : 'เวลาที่' + esc(where) + (h > 0 ? 'เร็วกว่า' : 'ช้ากว่า') + 'ไทย ' + Math.abs(h) + ' ชั่วโมง';
     return '' +
-    '<p class="note box" role="note"><b>ใช้เมื่อติดต่อหัวหน้าทัวร์และทีม SkyTailor ไม่ได้</b><br>แคปหน้าจอนี้เก็บไว้ด้วย เผื่อไม่มีเน็ต</p>' +
+    '<p class="note box" data-i="warn" role="note"><b>ใช้เมื่อติดต่อหัวหน้าทัวร์และทีม SkyTailor ไม่ได้</b><br>แคปหน้าจอนี้เก็บไว้ด้วย เผื่อไม่มีเน็ต</p>' +
     '<section class="card" aria-label="เบอร์ฉุกเฉิน"><h2>เบอร์ฉุกเฉินใน' + esc(where) + '</h2><div class="sos-grid">' +
       H.sos.map(function(x){ return callBtn(x.n, x.n, esc(x.t)); }).join('') + '</div>' +
       '<p class="note">ถ้าคุยกันไม่เข้าใจ กดประโยคภาษาจีนด้านล่างแล้วยื่นให้ดู</p></section>' +
     (o.name ? '<section class="card office" aria-label="สถานกงสุลไทย"><div><p class="when">' + esc(o.area) + '</p><h2>' + esc(o.name) + '</h2></div>' +
       (o.emerg ? callBtn(o.emerg, o.emergTxt || o.emerg, 'เบอร์ฉุกเฉิน สำหรับคนไทยเท่านั้น', 'hot wide') : '') +
       (o.tel ? callBtn(o.tel, o.telTxt || o.tel, esc(o.telNote || 'เบอร์สำนักงาน'), 'wide') : '') +
-      (o.addr ? '<p class="addr">' + esc(o.addr) + (o.near ? '<br>' + esc(o.near) : '') + '</p><button class="btn" data-show="office">แสดงให้คนขับดู</button>' : '') +
+      (o.addr ? '<p class="addr">' + esc(o.addr) + (o.near ? '<br>' + esc(o.near) : '') + '</p><button class="btn" data-show="office">' + I.car + 'แสดงให้คนขับดู</button>' : '') +
     '</section>' : '') +
     (H.dca.tel ? '<section class="card" aria-label="กรมการกงสุล"><div><p class="when">กระทรวงการต่างประเทศ (ไทย)</p><h2>ศูนย์ช่วยเหลือคนไทยในต่างแดน</h2></div>' +
       callBtn(H.dca.tel, H.dca.txt || H.dca.tel, 'Call Center กรมการกงสุล 24 ชั่วโมง', 'wide') +
       (H.dca.line ? '<a class="mini" href="https://line.me/R/ti/p/' + encodeURIComponent(H.dca.line) + '" target="_blank" rel="noopener">' + I.chat + 'LINE ' + esc(H.dca.line) + '</a>' : '') + '</section>' : '') +
     (H.say.length ? '<section class="card" aria-label="ประโยคภาษาจีน"><h2>กดแล้วยื่นให้คนท้องถิ่นดู</h2><div class="says">' +
       H.say.map(function(x, i){ return '<button class="say" data-show="say' + i + '"><b lang="zh">' + esc(x.zh) + '</b><span>' + esc(x.th) + '</span></button>'; }).join('') + '</div></section>' : '') +
-    (diff ? '<p class="note box">' + diff + '</p>' : '') +
+    (diff ? '<p class="note box" data-i="clock">' + diff + '</p>' : '') +
     lineLink('ทักทีม SkyTailor ทาง LINE') +
     '<p class="note">เบอร์โทรจากเว็บไซต์ทางการของรัฐบาลจีน สถานทูต สถานกงสุลไทย และกรมการกงสุล' + (H.checked ? ' ตรวจเมื่อ ' + esc(H.checked) : '') + '</p>';
   }
@@ -536,9 +552,9 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     var T = state.trip;
     if (!T.days.length) return T.prog ?
       '<section class="card"><h2>' + esc(T.name) + '</h2><p class="sub">โปรแกรมทัวร์ทั้งหมด แต่ละวันไปที่ไหน กินอะไร พักที่ไหน อยู่ในไฟล์นี้</p>' + pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ (PDF)', true) + '</section>' +
-      '<p class="note box"><b>บันทึกไฟล์ไว้ในมือถือก่อนเดินทาง</b><br>กดเปิดไฟล์ แล้วกดดาวน์โหลด / บันทึกลงมือถือ เปิดดูได้แม้ไม่มีเน็ต</p>' +
-      '<p class="note box">ถ้าเปิดจาก LINE แล้วไฟล์ไม่ขึ้น ให้กดเปิดในเบราว์เซอร์ ไฟล์อาจใช้เวลาเตรียมสักครู่</p>'
-      : '<p class="note box">ยังไม่มีโปรแกรมรายวันของทริปนี้</p>';
+      '<p class="note box" data-i="down"><b>บันทึกไฟล์ไว้ในมือถือก่อนเดินทาง</b><br>กดเปิดไฟล์ แล้วกดดาวน์โหลด / บันทึกลงมือถือ เปิดดูได้แม้ไม่มีเน็ต</p>' +
+      '<p class="note box" data-i="info">ถ้าเปิดจาก LINE แล้วไฟล์ไม่ขึ้น ให้กดเปิดในเบราว์เซอร์ ไฟล์อาจใช้เวลาเตรียมสักครู่</p>'
+      : '<p class="note box" data-i="info">ยังไม่มีโปรแกรมรายวันของทริปนี้</p>';
     var n = Math.min(state.day, T.days.length - 1), d = T.days[n], dt = dayDate(n), last = n === T.days.length - 1;
     return '' +
     '<div class="chips" role="group" aria-label="เลือกวัน">' + T.days.map(function(_, i){
@@ -551,11 +567,11 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
       '<div class="info">' + mealRow('มื้อเช้า', d.meals.b) + mealRow('กลางวัน', d.meals.l) + mealRow('มื้อค่ำ', d.meals.d) +
         (d.hotel || !last ? '<div><span>ที่พัก</span><b' + (d.hotel ? '' : ' class="none"') + '>' + (d.hotel ? esc(d.hotel) : 'ไม่ระบุในโปรแกรม') + '</b></div>' : '') + '</div>' +
       (d.notes.length ? '<div class="more">' + d.notes.map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' : '') +
-      (n === 0 ? '<button class="btn" data-go="meet">ดูจุดนัดพบวันเดินทาง</button>' : '') +
+      (n === 0 ? '<button class="btn" data-go="meet">' + I.meet + 'ดูจุดนัดพบวันเดินทาง</button>' : '') +
     '</section>' +
     '<div class="pair"><button class="btn" data-day="' + (n - 1) + '"' + (n === 0 ? ' disabled' : '') + '>วันก่อนหน้า</button>' +
     '<button class="btn main" data-day="' + (n + 1) + '"' + (last ? ' disabled' : '') + '>วันถัดไป</button></div>' +
-    '<p class="note box">อ่านจากไฟล์โปรแกรมของทริป ลำดับสถานที่อาจเปลี่ยนตามหน้างาน</p>';
+    '<p class="note box" data-i="info">อ่านจากไฟล์โปรแกรมของทริป ลำดับสถานที่อาจเปลี่ยนตามหน้างาน</p>';
   }
 
   function packItems(){
@@ -573,9 +589,9 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
           return '<button class="check" role="checkbox" id="chk-' + id + '" data-tick="' + id + '" aria-checked="' + (!!state.ticks[id]) + '"><span class="boxmark">' + I.tick + '</span><span class="txt">' + esc(x) + '</span></button>';
         }).join('') + '</div></section>';
       }).join('')
-      : '<p class="note box">ยังไม่มีรายการเตรียมตัวของทริปนี้</p>';
+      : '<p class="note box" data-i="info">ยังไม่มีรายการเตรียมตัวของทริปนี้</p>';
     var know = T.know.length ? '<h2 class="ask">รู้ไว้ก่อนไป</h2><div class="know">' + T.know.map(function(k){ return '<div>' + (k.title ? '<b>' + esc(k.title) + '</b>' : '') + '<p>' + esc(k.text) + '</p></div>'; }).join('') + '</div>' : '';
-    return body + know + '<p class="note box">' + (T.prog && !T.days.length ? 'รายการนี้จัดตามปลายทางและเดือนที่เดินทาง รายละเอียดของทัวร์นี้ (เอกสารเข้าประเทศ ค่าทิป น้ำหนักกระเป๋า) อยู่ในไฟล์โปรแกรมทัวร์' : 'รายการนี้อ่านจากใบเตรียมตัวการเดินทางของทริป') + ' แตะเพื่อติ๊กของที่เตรียมแล้ว</p>' +
+    return body + know + '<p class="note box" data-i="info">' + (T.prog && !T.days.length ? 'รายการนี้จัดตามปลายทางและเดือนที่เดินทาง รายละเอียดของทัวร์นี้ (เอกสารเข้าประเทศ ค่าทิป น้ำหนักกระเป๋า) อยู่ในไฟล์โปรแกรมทัวร์' : 'รายการนี้อ่านจากใบเตรียมตัวการเดินทางของทริป') + ' แตะเพื่อติ๊กของที่เตรียมแล้ว</p>' +
       lineLink('มีคำถามเรื่องเตรียมตัว? ทักทีม SkyTailor') +
       (T.prog && !T.days.length ? pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ (PDF)', false) : '');
   }
@@ -585,12 +601,12 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     if (T.sheetUrl) return '' +
       '<section class="card result"><div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">ใบเตรียมตัวการเดินทางมาแล้ว</h2></div>' +
       '<p class="sub">เวลานัด จุดนัดพบ เที่ยวบิน และเบอร์ติดต่อหัวหน้าทัวร์ อยู่ในไฟล์นี้</p>' + pdfBtn(T.sheetUrl, 'เปิดใบเตรียมตัวการเดินทาง (PDF)', true) + '</section>' +
-      '<button class="btn" data-go="pack">เช็กของก่อนออกจากบ้าน</button>';
+      '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
     if (!m.time && !m.place) return '' +
       '<section class="card result"><div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">เวลาและจุดนัดพบ อยู่ในใบเตรียมตัวการเดินทาง</h2></div>' +
-      '<p class="sub">ทีมจะส่งใบเตรียมตัวให้ทางแชต LINE ภายใน 5-7 วันก่อนเดินทาง ในใบมีเวลานัด จุดนัดพบ เที่ยวบิน และเบอร์หัวหน้าทัวร์</p>' +
+      '<p class="sub">ทีมจะส่งใบเตรียมตัวให้ทางแชต LINE ภายใน 3-7 วันก่อนเดินทาง ในใบมีเวลานัด จุดนัดพบ เที่ยวบิน และเบอร์หัวหน้าทัวร์</p>' +
       lineLink('เปิดแชต LINE ของ SkyTailor') + '</section>' +
-      '<button class="btn" data-go="pack">เช็กของก่อนออกจากบ้าน</button>';
+      '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
     var rows = (m.time ? '<div><span>เวลานัด</span><b>' + esc(m.time) + '</b></div>' : '') +
       (m.spot ? '<div><span>จุดนัด</span><b>' + esc(m.spot) + '</b></div>' : '') +
       (m.look ? '<div><span>มองหา</span><b>' + esc(m.look) + '</b></div>' : '');
@@ -603,8 +619,8 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     (T.flights.length ? '<section class="card"><h2>เที่ยวบิน</h2><div class="flights">' + T.flights.map(function(f){
       return '<div><span>' + esc(f.day) + '</span><b>' + esc(f.route) + (f.no ? ' · ' + esc(f.no) : '') + (f.time ? '<br>' + esc(f.time) : '') + '</b></div>';
     }).join('') + '</div></section>' : '') +
-    '<p class="note box">ชื่อและเบอร์โทรของเจ้าหน้าที่อยู่ในใบเตรียมตัวฉบับจริง หน้านี้ยังไม่แสดง เพราะลิงก์ส่งต่อกันได้</p>' +
-    '<button class="btn" data-go="pack">เช็กของก่อนออกจากบ้าน</button>';
+    '<p class="note box" data-i="info">ชื่อและเบอร์โทรของเจ้าหน้าที่อยู่ในใบเตรียมตัวฉบับจริง หน้านี้ยังไม่แสดง เพราะลิงก์ส่งต่อกันได้</p>' +
+    '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
   }
 
   /* ---------- team screen: read a programme file or a Drive link ---------- */
