@@ -532,7 +532,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
       liveStrip(ph) +
     '</section>' + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
     /* no tiles here: the bottom tabs already go to โปรแกรม / เตรียมตัว / นัดพบ (Sun, 17 Dec 69) */
-    (PAGE === 'customer' ? instSection()
+    (PAGE === 'customer' ? offlineLine() + instSection()
      : '<button class="btn" data-act="line">ถามทีม SkyTailor ทาง LINE</button>') +
     (state.lineNote ? '<p class="note box" role="status">ปุ่มนี้ยังเป็นตัวอย่าง ในของจริงจะเปิดแชต LINE ของ SkyTailor</p>' : '') +
     (PAGE === 'join' ?
@@ -900,13 +900,22 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     return '<button class="btn" data-act="copylink">' + I.link + (INST.copied === 'ok' ? 'คัดลอกลิงก์แล้ว' : 'คัดลอกลิงก์') + '</button>' +
       (INST.copied === 'fail' ? '<p class="url">' + esc(pageUrl()) + '</p>' : '');
   }
+  /* Friend's test 17 Dec 69: airplane mode showed a black screen. iPhone keeps the home-screen app apart
+     from Safari, so the app must be opened once with internet. Show whether this copy is ready offline. */
+  function offlineLine(){
+    var env = instEnv();
+    if (env === 'ios' || env === 'ios-other') return '';   /* iPhone: Safari's copy is not the home-screen app's copy */
+    if (state.offline === true) return '<p class="kept">' + I.ok + 'พร้อมใช้แบบไม่มีเน็ตแล้ว</p>';
+    if (state.offline === false && env === 'app') return '<p class="note box" data-i="info">ยังใช้แบบไม่มีเน็ตไม่ได้ เปิดหน้านี้ตอนมีเน็ตสักครั้ง แล้วรอให้ขึ้นว่า พร้อมใช้แบบไม่มีเน็ตแล้ว</p>';
+    return '';
+  }
   function instSection(){
     var env = instEnv();
     if (env === 'app' || env === 'desktop') return '';
     var head = '<div class="inst-head"><img src="icon-180.png" alt=""><div><b>เก็บ Sky Helper ไว้บนหน้าจอ</b>' +
       '<span>เปิดจากไอคอนได้เลย ไม่ต้องหาลิงก์ในแชต</span></div></div>';
     var body;
-    if (INST.done) body = '<p class="done">' + I.ok + 'ติดตั้งแล้ว ครั้งต่อไปเปิดจากไอคอน Sky Helper ได้เลย</p>';
+    if (INST.done) body = '<p class="done">' + I.ok + 'ติดตั้งแล้ว เปิดจากไอคอน Sky Helper 1 ครั้งตอนมีเน็ต จากนั้นใช้ได้แม้ไม่มีเน็ต</p>';
     else if (env === 'line' || env === 'line-ios') body =
       '<p class="note" style="margin:0">ตอนนี้เปิดอยู่ใน LINE ซึ่งติดตั้งไม่ได้ กดปุ่มนี้เพื่อเปิดใน' + (env === 'line-ios' ? ' Safari' : 'เบราว์เซอร์') + ' แล้วจะมีวิธีติดตั้งให้</p>' +
       '<a class="btn main" href="' + esc(extUrl()) + '">' + I.out + (env === 'line-ios' ? 'เปิดใน Safari' : 'เปิดในเบราว์เซอร์') + '</a>' +
@@ -915,15 +924,17 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
       '<p class="note" style="margin:0">แอปนี้ติดตั้งไม่ได้ กดเมนู ⋯ แล้วเลือก "เปิดในเบราว์เซอร์" หรือคัดลอกลิงก์ไปวางใน Safari / Chrome</p>' + copyBox();
     else if (env === 'android' && INST.evt) body =
       '<button class="btn main" data-act="install">' + I.install + 'ติดตั้ง Sky Helper</button>' +
-      '<p class="small">ฟรี ไม่ต้องเข้า Play Store ใช้พื้นที่น้อยมาก</p>';
+      '<p class="small">ฟรี ไม่ต้องเข้า Play Store ใช้พื้นที่น้อยมาก<br>ติดตั้งแล้วเปิดจากไอคอน 1 ครั้งตอนมีเน็ต จากนั้นใช้ได้แม้ไม่มีเน็ต</p>';
     else if (env === 'android') body = instSteps([
       [I.kebab, 'กดเมนู ⋮ มุมขวาบนของ Chrome'],
       [I.addhome, 'เลือก <q>ติดตั้งแอป</q> หรือ <q>เพิ่มลงในหน้าจอหลัก</q>'],
-      [I.ok, 'กด <q>ติดตั้ง</q> ไอคอน Sky Helper จะขึ้นบนหน้าจอ']]);
+      [I.ok, 'กด <q>ติดตั้ง</q> ไอคอน Sky Helper จะขึ้นบนหน้าจอ'],
+      [I.home, 'เปิดจากไอคอน 1 ครั้งตอนมีเน็ต จากนั้นใช้ได้แม้ไม่มีเน็ต']]);
     else body = instSteps([
       [I.share, env === 'ios' ? 'กดปุ่มแชร์ ด้านล่างของ Safari (ถ้าไม่เห็น กด ⋯ ก่อน)' : 'กดปุ่มแชร์ ในแถบที่อยู่เว็บ'],
       [I.addhome, 'เลื่อนลง แล้วเลือก <q>เพิ่มไปยังหน้าจอโฮม</q>'],
-      [I.ok, 'กด <q>เพิ่ม</q> มุมขวาบน ไอคอน Sky Helper จะขึ้นบนหน้าจอ']]);
+      [I.ok, 'กด <q>เพิ่ม</q> มุมขวาบน ไอคอน Sky Helper จะขึ้นบนหน้าจอ'],
+      [I.home, 'เปิดจากไอคอน 1 ครั้งตอนมีเน็ต จากนั้นใช้ได้แม้ไม่มีเน็ต']]);
     return '<section class="inst" aria-label="ติดตั้ง Sky Helper">' + head + body + '</section>';
   }
 
@@ -1044,7 +1055,17 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   render(false);
   /* keep this page on the phone for when there is no internet (sw.js sits next to the page on the site) */
   if (PAGE === 'customer' && location.protocol === 'https:' && 'serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('sw.js').catch(function(){}); } catch (e) {}
+    try {
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+      var check = function(){
+        if (!window.caches) return;
+        caches.open('sky-helper-v1').then(function(c){ return c.match(location.href.split('#')[0], {ignoreSearch: true}).then(function(h){ return h || c.match('./'); }); })
+          .then(function(hit){ var ok = !!hit && !!navigator.serviceWorker.controller; if (state.offline !== ok) { state.offline = ok; if (state.view === 'home') render(true); } }, function(){});
+      };
+      navigator.serviceWorker.ready.then(function(){ setTimeout(check, 400); });
+      navigator.serviceWorker.addEventListener('controllerchange', function(){ setTimeout(check, 400); });
+      check();
+    } catch (e) {}
   }
 })();
 </script>
