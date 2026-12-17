@@ -74,7 +74,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.25}
 .tile{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;align-items:center;gap:14px;width:100%;min-height:84px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .tile:hover{border-color:var(--accent)}
 a.tile{color:inherit;text-decoration:none}
-a.btn{display:flex;text-align:center;text-decoration:none}
+a.btn{display:flex;text-align:center;text-decoration:none;color:var(--ink)}
 .ticket{border-top:3px solid var(--accent)}
 .tile .ico{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
 .tile .ico svg{width:28px;height:28px}
@@ -266,6 +266,8 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .inst-steps q{quotes:"“" "”";font-weight:600;color:var(--ink)}
 .inst .small{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0;text-align:center}
 .inst .done{display:flex;align-items:center;gap:10px;color:var(--good);font-weight:600}
+.kept{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;color:var(--good);font-size:14.5px;font-weight:600}
+.kept svg{width:20px;height:20px;flex:none}
 .inst .done svg{width:22px;height:22px;flex:none}
 .inst .url{font-size:13px;word-break:break-all;background:var(--surface-2);border-radius:8px;padding:8px 10px;user-select:all;-webkit-user-select:all}
 .note.box[data-i]{position:relative;padding-left:46px}
@@ -370,6 +372,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
       sheet: t.sheet === true,
       back: /^\d{4}-\d{2}-\d{2}$/.test(S(t.back)) ? S(t.back) : '',
       prog: safeUrl(t.prog), sheetUrl: safeUrl(t.sheetUrl),
+      pdf: /^program-[A-Za-z0-9-]{3,40}\.pdf$/.test(S(t.pdf)) ? S(t.pdf) : '',
       airline: S(t.airline, 60), caseCode: S(t.case, 20),
       country: S(t.country, 30), code3: /^[A-Z]{3}$/.test(S(t.code3)) ? S(t.code3) : '', flag: S(t.flag, 8),
       form: formCfg(t.form), tz: /^[A-Za-z_]+\/[A-Za-z_]+$/.test(S(t.tz)) ? S(t.tz) : '',
@@ -577,13 +580,38 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     return '<div class="showbig" role="dialog" aria-label="แสดงให้คนท้องถิ่นดู"><button data-show="" aria-label="ปิด">✕</button><p class="zh" lang="zh">' + zh + '</p>' + (en ? '<p class="en">' + en + '</p>' : '') + '<p class="th">' + th + '</p></div>';
   }
 
+  /* Programme PDF kept next to the page (Sun, 17 Dec 69: "press download, the file goes into their phone").
+     A download button only works for files on our own site, so the robot copies the uptour PDF here. */
+  function dlBtn(T){
+    var env = instEnv();
+    if (env === 'line' || env === 'line-ios' || env === 'inapp')
+      return '<a class="btn main" href="' + esc(extUrl()) + '">' + I.out + (env === 'line-ios' ? 'เปิดใน Safari เพื่อดาวน์โหลด' : 'เปิดในเบราว์เซอร์เพื่อดาวน์โหลด') + '</a>';
+    var name = 'SkyTailor โปรแกรมทัวร์ ' + T.pdf.replace(/^program-|\.pdf$/g, '') + '.pdf';
+    return '<a class="btn main" href="' + esc(T.pdf) + '" download="' + esc(name) + '" data-keep="1">' + I.install + 'ดาวน์โหลดโปรแกรมทัวร์ (PDF)</a>';
+  }
+  function dlNote(){
+    var env = instEnv(), ios = env === 'ios' || env === 'ios-other' || env === 'line-ios' || (env === 'app' && /iPhone|iPad|iPod/.test(navigator.userAgent || ''));
+    var where = ios ? 'iPhone: กด ดาวน์โหลด แล้วไฟล์จะอยู่ในแอป <b>ไฟล์ (Files)</b> › ดาวน์โหลด' : 'Android: ไฟล์จะอยู่ในแอป <b>ไฟล์</b> › ดาวน์โหลด';
+    if (env === 'line' || env === 'line-ios' || env === 'inapp') where = 'ใน LINE ดาวน์โหลดไฟล์ไม่ได้ กดปุ่มด้านบนเพื่อเปิดใน' + (env === 'line-ios' ? ' Safari' : 'เบราว์เซอร์') + ' แล้วกดดาวน์โหลดอีกครั้ง';
+    return '<p class="note box" data-i="info"><b>เก็บไฟล์ไว้ในมือถือก่อนเดินทาง</b><br>เปิดดูได้แม้ไม่มีเน็ต<br>' + where + '</p>';
+  }
+  /* Our own copy of the PDF inside the app (Sun, 17 Dec 69: no signal -> the button must still open it).
+     A web page can't open the phone's Files folder, so the page keeps a copy in the same store sw.js reads offline. */
+  function keepPdf(){
+    var f = state.trip.pdf; if (!f || !window.caches) return;
+    caches.open('sky-helper-v1').then(function(c){ return c.match(f).then(function(hit){ return hit || c.add(f); }); })
+      .then(function(){ if (!state.pdfKept) { state.pdfKept = true; if (state.view === 'trip') render(true); } }, function(){});
+  }
   function mealRow(label, v){ return '<div><span>' + label + '</span><b' + (v ? '' : ' class="none"') + '>' + (v ? esc(v) : 'ไม่ระบุในโปรแกรม') + '</b></div>'; }
   function trip(){
     var T = state.trip;
     if (!T.days.length) return T.prog ?
-      '<section class="card"><h2>' + esc(T.name) + '</h2><p class="sub">โปรแกรมทัวร์ทั้งหมด แต่ละวันไปที่ไหน กินอะไร พักที่ไหน อยู่ในไฟล์นี้</p>' + pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ (PDF)', true) + '</section>' +
+      '<section class="card"><h2>' + esc(T.name) + '</h2><p class="sub">โปรแกรมทัวร์ทั้งหมด แต่ละวันไปที่ไหน กินอะไร พักที่ไหน อยู่ในไฟล์นี้</p>' +
+      (T.pdf ? dlBtn(T) + '<a class="btn" href="' + esc(T.pdf) + '" target="_blank" rel="noopener" data-keep="1">' + I.doc + 'เปิดดูไฟล์โปรแกรม</a>' +
+        (state.pdfKept ? '<p class="kept">' + I.ok + 'เก็บไว้ในแอปแล้ว ไม่มีเน็ตก็เปิดดูได้</p>' : '') : pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ (PDF)', true)) + '</section>' +
+      (T.pdf ? dlNote() :
       '<p class="note box" data-i="info"><b>บันทึกไฟล์ไว้ในมือถือก่อนเดินทาง</b><br>กดเปิดไฟล์ แล้วกดดาวน์โหลด / บันทึกลงมือถือ เปิดดูได้แม้ไม่มีเน็ต</p>' +
-      '<p class="note box" data-i="info">ถ้าเปิดจาก LINE แล้วไฟล์ไม่ขึ้น ให้กดเปิดในเบราว์เซอร์ ไฟล์อาจใช้เวลาเตรียมสักครู่</p>'
+      '<p class="note box" data-i="info">ถ้าเปิดจาก LINE แล้วไฟล์ไม่ขึ้น ให้กดเปิดในเบราว์เซอร์ ไฟล์อาจใช้เวลาเตรียมสักครู่</p>')
       : '<p class="note box" data-i="info">ยังไม่มีโปรแกรมรายวันของทริปนี้</p>';
     var n = Math.min(state.day, T.days.length - 1), d = T.days[n], dt = dayDate(n), last = n === T.days.length - 1;
     return '' +
@@ -917,6 +945,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   }
 
   document.addEventListener('click', function(ev){
+    var k = ev.target.closest && ev.target.closest('a[data-keep]'); if (k) { keepPdf(); return; }
     var b = ev.target.closest('button'); if (!b || b.disabled) return;
     var d = b.dataset;
     if (d.go) { go(d.go); return; }
@@ -1006,6 +1035,9 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   if (PAGE === 'customer') {
     window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); INST.evt = e; if (state.view === 'home') render(true); });
     window.addEventListener('appinstalled', function(){ INST.evt = null; INST.done = true; if (state.view === 'home') render(true); });
+  }
+  if (PAGE === 'customer' && state.trip.pdf && window.caches) {
+    caches.open('sky-helper-v1').then(function(c){ return c.match(state.trip.pdf); }).then(function(hit){ if (hit) { state.pdfKept = true; if (state.view === 'trip') render(true); } }, function(){});
   }
   var first = location.hash.slice(1);
   if (VIEWS.indexOf(first) >= 0 && (first !== 'sos' || state.trip.help)) state.view = first;
