@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#222222">
+<meta name="theme-color" content="#F3EFE1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
@@ -253,22 +253,22 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .case-body .say{background:var(--surface)}
 /* Day by day, Wanderlog style (Sun 18 Dec 69): numbered stops, ride time between, map + TripAdvisor per place */
 .dayhead .sub{color:var(--muted);font-size:14.5px}
-.route{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;align-self:stretch;width:100%}
-.route .ride:first-child{padding-top:0}
-.route .ride:first-child+.stop{border-top:0;padding-top:2px}
-.route .stop{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.route .stop:first-child{border-top:0;padding-top:2px}
-.route .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1d1a12;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:15px}
-.route .n.air{background:var(--surface-2);color:var(--accent-ink);border:1px solid var(--accent)}
-.route .st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:0 0 2px}
-.route .st b{color:var(--accent-ink);font-weight:600}
-.route .kind{border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.6}
-.route h3{font-family:var(--font-display);font-size:18px;line-height:1.35;margin:0;color:var(--ink)}
-.route .en{font-size:13.5px;color:var(--muted);margin:0}
-.route .pn{font-size:15px;margin:4px 0 0}
-.route .ride{display:flex;align-items:center;gap:8px;padding:2px 0 10px 46px;color:var(--muted);font-size:13.5px}
-.route .n svg{width:16px;height:16px}
-.route .ride svg{width:16px;height:16px;flex:none}
+.dayroute{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;align-self:stretch;width:100%}
+.dayroute .ride:first-child{padding-top:0}
+.dayroute .ride:first-child+.stop{border-top:0;padding-top:2px}
+.dayroute .stop{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.dayroute .stop:first-child{border-top:0;padding-top:2px}
+.dayroute .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1d1a12;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:15px}
+.dayroute .n.air{background:var(--surface-2);color:var(--accent-ink);border:1px solid var(--accent)}
+.dayroute .st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:0 0 2px}
+.dayroute .st b{color:var(--accent-ink);font-weight:600}
+.dayroute .kind{border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.6}
+.dayroute h3{font-family:var(--font-display);font-size:18px;line-height:1.35;margin:0;color:var(--ink)}
+.dayroute .en{font-size:13.5px;color:var(--muted);margin:0}
+.dayroute .pn{font-size:15px;margin:4px 0 0}
+.dayroute .ride{display:flex;align-items:center;gap:8px;padding:2px 0 10px 46px;color:var(--muted);font-size:13.5px}
+.dayroute .n svg{width:16px;height:16px}
+.dayroute .ride svg{width:16px;height:16px;flex:none}
 .mlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .mlink{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
 .mlink svg{width:15px;height:15px;flex:none;color:var(--accent-ink)}
@@ -277,6 +277,114 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .meals span{color:var(--muted);font-size:12.5px}
 .stay h3{font-family:var(--font-display);font-size:17px;margin:0}
 .stay .when{margin:0}
+/* Sun's mix, 18 Dec 69 (3 layouts, same SkyTailor colours): home = big countdown + small cream ticket that
+   opens into the full boarding pass; day view = time column on the left. */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:2px 0 0}
+.hero .k{font-size:13px;letter-spacing:.14em;color:var(--accent-ink)}
+.hero .big{font-family:var(--font-display);font-weight:600;font-size:108px;line-height:.95;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.hero .big.word{font-size:44px;line-height:1.2;padding:10px 0 4px}
+.hero .u{font-size:16px;color:var(--muted)}
+.ticket{--ink:#222222;--muted:#6E6858;--line:#DDD4BC;--surface:#F7F1DF;--accent-ink:#8C6F12;--accent-soft:#EFE5C6;
+  background:var(--surface);color:var(--ink);border:0;border-top:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ticket .route .end{font-weight:600;font-size:34px;letter-spacing:.06em}
+.ticket .route .end small{font-size:12px;letter-spacing:.08em}
+.ticket .route .path::before{border-top:1.5px dashed var(--accent)}
+.ticket .tag{border-color:var(--accent-ink)}
+.ticket h2.tt{font-weight:500;font-size:20px}
+.ticket .stub span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.ticket .stub b{font-weight:500}
+.ticket .stitch::before,.ticket .stitch::after{border:0}
+.ticket.open{animation:tkdrop .28s ease-out}
+@keyframes tkdrop{from{opacity:.4;transform:translateY(-10px) scaleY(.96);transform-origin:top}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ticket.open{animation:none}}
+.tk-mini{width:100%;text-align:left;background:transparent;border:0;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:16px 18px;color:var(--ink);font:inherit}
+.tk-mini .codes{font-family:var(--font-display);font-weight:600;font-size:26px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.tk-mini .codes svg{width:20px;height:20px;color:var(--accent-ink)}
+.tk-mini .flag{font-size:18px}
+.tk-mini .d{font-size:12px;color:var(--muted);text-align:right;line-height:1.35;letter-spacing:.06em}
+.tk-mini .d b{display:block;color:var(--ink);font-size:15px;letter-spacing:0;font-family:var(--font-display);font-weight:600}
+.tk-mini .t{font-size:15px;color:#4d483c}
+.tk-mini{padding-bottom:0}
+.tk-mini .more{grid-column:1/-1;justify-self:center;display:grid;place-items:center;width:44px;height:22px;margin:28px 0 -16px;color:var(--accent-ink)}
+.tk-fold{display:flex;justify-content:center;align-items:center;align-self:center;width:64px;margin:18px 0 -16px;min-height:22px;border:0;background:transparent;color:var(--accent-ink);font:inherit;font-size:13.5px;font-weight:600}
+.chev{display:inline-block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-5px 0 0}
+.chev.up{transform:rotate(-135deg);margin:5px 0 0}
+.barcode{height:24px;margin-top:2px;border-radius:2px;opacity:.7;
+  background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 8px,#222 8px 11px,transparent 11px 12px,#222 12px 13px,transparent 13px 16px)}
+.live{border-top:1px dashed var(--line)}
+.packrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);font:inherit}
+.packrow b{font-family:var(--font-display);font-weight:600;white-space:nowrap}
+.packrow .bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.packrow .bar i{display:block;height:100%;background:var(--accent)}
+.packrow span{color:var(--accent-ink);font-weight:600;white-space:nowrap}
+.chips{gap:8px}
+.chip{min-height:42px;padding:4px 14px;font-weight:500;font-size:14.5px}
+.chip[aria-pressed="true"]{background:#F7F1DF;color:#222;border-color:#F7F1DF}
+.dayhead{background:transparent;border:0;padding:0}
+.dayhead h2{font-weight:600}
+.dayhead .sum{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13.5px;margin-top:6px}
+.dayhead .sum span{display:inline-flex;align-items:center;gap:6px}
+.dayhead .sum svg{width:15px;height:15px;color:var(--accent-ink)}
+.dayroute .stop,.dayroute .ride{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:0;border-top:0}
+.dayroute .tm{border-right:1.5px solid var(--accent);padding:3px 12px 18px 0;text-align:right;color:var(--accent-ink);font-family:var(--font-display);font-weight:600;font-size:15px;line-height:1.3;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.dayroute .tm svg{width:16px;height:16px}
+.dayroute .tm .k{font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--muted)}
+.dayroute .stop>div{padding-bottom:18px}
+.dayroute .ride .tm{padding-bottom:12px}
+.dayroute .ride .rt{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;padding-bottom:12px}
+.dayroute .ride .rt svg{width:16px;height:16px;flex:none}
+.dayroute .stop:last-child .tm{border-right-color:transparent}
+.dayroute .mlinks,.stay .mlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dayroute .mlink,.stay .mlink{flex-direction:column;gap:3px;min-height:54px;padding:6px 2px;border-radius:14px;font-size:12px;white-space:nowrap}
+.dayroute .mlink svg,.stay .mlink svg{width:17px;height:17px}
+.dayroute h3{font-weight:600}
+.dayroute .done .tm{color:var(--muted)}
+/* Envato kit ideas (Sun 18 Dec 69 "this one is great"): pack ring, day overview timeline, SkyMate in the tab bar */
+.packrow{gap:14px;min-height:72px;padding:10px 16px 10px 12px}
+.packrow .ring{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.packrow .ring span{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--accent-ink);font-family:var(--font-display);font-weight:600;font-size:13px}
+.packrow .pt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.packrow .pt small{color:var(--muted);font-size:13px;font-weight:400}
+.packrow .go{display:flex;color:var(--muted)}
+.packrow .go svg{width:18px;height:18px}
+.ovl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ovl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}
+.ovl .rail{display:flex;flex-direction:column;align-items:center}
+.ovl .rail b{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1d1a12;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:15px;flex:none}
+.ovl .rail i{flex:1;width:1.5px;background:var(--accent);opacity:.5;margin:4px 0}
+.ovl li:last-child .rail i{visibility:hidden}
+.ovl .rail b svg{width:16px;height:16px}
+.ovl .done .rail b{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.ovl .today .rail b{box-shadow:0 0 0 4px rgba(197,161,45,.25)}
+.ovd{width:100%;margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px}
+.ovd .when{margin:0}
+.ovd h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:17px;line-height:1.35}
+.ovd ul{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.ovd li{display:flex;gap:6px;align-items:baseline;color:var(--muted);font-size:13.5px;line-height:1.4;min-width:0}
+.ovd li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
+.ovd li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovd .more{color:var(--accent-ink);font-size:13px;font-weight:600}
+.tabs.withmate div{align-items:end}
+.tab.matetab{color:var(--accent-ink);font-weight:600;text-decoration:none;justify-content:flex-end}
+.tab.matetab .bub{width:58px;height:58px;margin-top:-30px;margin-bottom:2px;border-radius:50%;background:var(--btn-bg);color:var(--btn-ink);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.4);border:4px solid var(--surface)}
+.tab.matetab .bub svg{width:26px;height:26px}
+.stub .flt{display:block;margin-top:2px;color:var(--accent-ink);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.stub .flt i{display:block;font-style:normal;font-weight:400;color:var(--muted)}
+.today .tdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.today .tdl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.today .tdl li:first-child{border-top:0;padding-top:2px}
+.today .tt{color:var(--accent-ink);font-family:var(--font-display);font-weight:600;font-size:15px;display:flex}
+.today .tt svg{width:17px;height:17px}
+.today .tn{font-size:15px;line-height:1.4}
+.tab.hometab{text-decoration:none;justify-content:flex-end;color:#222}
+.tab.hometab .bub{width:58px;height:58px;margin-top:-30px;margin-bottom:2px;border-radius:50%;background:#222;color:#E2BE48;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.3);border:4px solid #FFFFFF}
+.tab.hometab .bub svg{width:26px;height:26px}
+.tab.hometab[aria-current="page"] .bub{background:#C5A12D;color:#222}
+.tab.hometab[aria-current="page"] .bub svg,.tab.hometab .bub svg{color:inherit}
+.mate{position:fixed;right:10px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:rgba(34,34,34,.92);color:#E2BE48;
+  box-shadow:0 8px 20px rgba(0,0,0,.28);z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;transition:left .2s,right .2s,top .2s,transform .15s}
+.mate span{color:#FFFEEC;font-size:9.5px}
+.mate.drag{transition:none;transform:scale(1.08);opacity:.9}
 /* ช่วยด่วน as tiles + one flashcard at a time (Sun 18 Dec 69: less scrolling, no repeats) */
 .topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .topic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 8px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:15px;font-weight:600;line-height:1.3;text-align:center}
@@ -333,6 +441,67 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .note.box[data-i="bag"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M9%207V5a2%202%200%200%201%202-2h2a2%202%200%200%201%202%202v2%22%2F%3E%3C%2Fsvg%3E")}
 .btn svg{width:22px;height:22px;flex:none}
 
+
+/* ===== Kit look (Sun 18 Dec 69: Envato "AI Travel Planner" kit's styles, layout, menu and pictures, in SkyTailor colours).
+   Their pale green page -> cream, their white cards -> white, their deep green -> charcoal, highlights -> gold. ===== */
+:root{--bg:#F3EFE1;--surface:#FFFFFF;--surface-2:#FAF6EA;--ink:#222222;--muted:#77715F;--line:#E5DDC6;
+  --accent:#C5A12D;--accent-ink:#8C6F12;--accent-soft:#F4EBCD;--btn-bg:#222222;--btn-ink:#FFFEEC;--good:#3E8C68;--good-soft:#E4F2EA;color-scheme:light}
+body{background:var(--bg)}
+.strip{background:#222;color:#E9E4D0}
+.card,.tile,.check,.ovd,.packrow,.note.box{border-color:transparent;box-shadow:0 2px 12px rgba(34,34,34,.06)}
+.card,.ovd{border-radius:22px}
+.card.dayhead{background:var(--surface);padding:20px 18px}
+.dayroute .stop:last-child>div,.dayroute .stop:last-child .tm{padding-bottom:4px}
+.note.box{background:var(--surface);border:0}
+.btn{background:var(--surface);border-color:var(--line);border-radius:999px}
+.btn.main{background:var(--btn-bg);color:var(--btn-ink)}
+.back{background:var(--surface);border:0;box-shadow:0 2px 10px rgba(34,34,34,.08);color:var(--ink);text-decoration:none}
+.top:not(.home){display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px}
+.top .ttl{text-align:center}
+.top .ttl h1{font-size:19px;font-weight:600}
+.top .ttl .kicker{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.topsp{width:48px;height:48px}
+.top.home .logo{height:62px;margin:16px auto 8px}
+/* home hero = their "AI Suggestion" photo card */
+.hero{background:#222 linear-gradient(160deg,#2c2a24,#1b1b1a);border-radius:26px;padding:22px 20px 20px;align-items:flex-start;text-align:left;min-height:220px;justify-content:flex-end;color:#FFFEEC;box-shadow:0 10px 26px rgba(34,34,34,.18);background-size:cover;background-position:center;position:relative;overflow:hidden}
+.hero.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 35%,rgba(0,0,0,.72))}
+.hero>*{position:relative}
+.hero .k{color:#F0DC93;font-size:12.5px;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:999px;position:absolute;top:16px;left:16px;letter-spacing:.06em}
+.hero .big{color:#E2BE48;font-size:92px}
+.hero .u{color:#FFFEEC;font-size:16px}
+/* ticket = their boarding pass card: charcoal band on top, white body */
+.ticket{--surface:#FFFFFF;--line:#E5DDC6;box-shadow:0 2px 14px rgba(34,34,34,.08);border-radius:22px}
+.ticket .ticket-head{background:#222;color:#FFFEEC;margin:-18px -18px 0;padding:14px 18px;border-radius:22px 22px 0 0}
+.ticket .ticket-head .tag{border:0;background:#C5A12D;color:#222;border-radius:999px;padding:1px 10px}
+.ticket .stitch::before,.ticket .stitch::after{background:var(--bg)}
+/* pills like their Itinerary / Overview / Map tabs */
+.chip{background:transparent;border-color:transparent;color:var(--muted)}
+.chip[aria-pressed="true"]{background:#222;color:#FFFEEC;border-color:#222}
+/* programme header card */
+.trhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border-radius:22px;padding:14px;box-shadow:0 2px 12px rgba(34,34,34,.06)}
+.trhead h2{font-size:18px;font-weight:600;line-height:1.35}
+.trhead p{color:var(--muted);font-size:14px;margin-top:4px}
+.trhead p b{color:var(--accent-ink)}
+.trhead .ph{width:118px;height:84px;border-radius:16px;background:#ddd center/cover}
+.ovd.hasph{flex-direction:row;align-items:stretch;gap:12px}
+.ovd .ovt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ovd .ph{flex:none;width:92px;height:92px;align-self:flex-start;border-radius:14px;background:#ddd center/cover}
+.ovd.hasph ul{grid-template-columns:1fr}
+.ovl .rail b{color:#222}
+.ovl .done .rail b{background:#fff}
+.dayph{height:170px;border-radius:22px;background:#ddd center/cover;box-shadow:0 2px 12px rgba(34,34,34,.08)}
+.credit{font-size:12px;text-align:center}
+.credit a{color:inherit}
+/* menu = their white bottom bar with the raised round button */
+.tabs{background:#FFFFFF;border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(34,34,34,.08)}
+.tab{color:#9A937F}
+.tab[aria-current="page"]{color:#222}
+.tab[aria-current="page"] svg{color:var(--accent-ink)}
+.tab.matetab{color:#222}
+.tab.matetab .bub{background:#222;color:#E2BE48;border-color:#FFFFFF}
+.hello{background:var(--surface);border:0;border-left:4px solid var(--good);box-shadow:0 2px 12px rgba(34,34,34,.06)}
+.packrow .ring span{background:var(--surface)}
+.packrow{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -375,10 +544,10 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   var PAGE = 'customer';
   var LINE_URL = 'https://line.me/R/ti/p/%40skytailortravel';
   var LINE_MSG = 'https://line.me/R/oaMessage/%40skytailortravel/?';   /* opens our LINE OA chat with the text typed in */
-  var LOGO = 'data:image/png;base64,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';
+  var LOGO = 'data:image/png;base64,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'; /* gold Sky + dark Tailor, for light backgrounds (kit look, 18 Dec 69) */
   /* The trip this page opens on. On the customer test page it was read from a real preparation sheet and programme.
      Values that come from a document or from Claude are always escaped before they reach the page. */
-  var BUILT_IN = {"name": "จีน", "sub": "6 วัน · ทัวร์จีน ซุปตาร์...เฉิงตู ภูเขาสี่ดรุณี จิ่วจ้ายโกว Get a life !!", "depart": "2026-12-27", "case": "SKTT-010-2612", "country": "จีน", "code3": "CHN", "flag": "🇨🇳", "tz": "Asia/Shanghai", "title": "ทัวร์จีน ซุปตาร์...เฉิงตู ภูเขาสี่ดรุณี จิ่วจ้ายโกว Get a life !!", "len": 6, "airline": "เสฉวนแอร์ไลน์ (3U)", "back": "2027-01-01", "prog": "https://uptour.net/pdf/897/148-B08398.pdf", "sheetUrl": "", "sheet": false, "prep": [{"group": "สำหรับทริปนี้ (ธ.ค.)", "items": ["เสื้อกันหนาวตัวหนา หรือเสื้อขนเป็ด", "ถุงมือ ผ้าพันคอ หมวกไหมพรม", "ลิปมัน โลชั่น (อากาศหนาวมักแห้ง)", "รองเท้าใส่สบาย สำหรับเดินทั้งวัน"]}, {"group": "เอกสาร", "items": ["พาสปอร์ตตัวจริง อายุเหลือมากกว่า 6 เดือน", "สำเนาพาสปอร์ต หรือรูปในมือถือ", "วีซ่าหรือเอกสารเข้าประเทศ ถ้าโปรแกรมทัวร์บอกว่าต้องมี"]}, {"group": "เงินและมือถือ", "items": ["เงินบาทสำหรับค่าทิปตามโปรแกรมทัวร์", "เงินสกุลท้องถิ่น หรือบัตรที่ใช้ต่างประเทศได้", "มือถือ สายชาร์จ แบตสำรอง (ใส่กระเป๋าถือขึ้นเครื่อง)", "ปลั๊กแปลงไฟ", "ซิมหรือแพ็กเกจเน็ตต่างประเทศ"]}, {"group": "กระเป๋า", "items": ["ดูน้ำหนักกระเป๋าที่สายการบินให้ในโปรแกรมทัวร์", "ของเหลวในกระเป๋าถือ ขวดละไม่เกิน 100 มล.", "ยาประจำตัว ใส่กระเป๋าถือ", "เสื้อผ้าตามอากาศของปลายทาง"]}, {"group": "แจ้งทีมก่อนเดินทาง", "items": ["ถ้าทานเจ มังสวิรัติ แพ้อาหาร หรือต้องการความช่วยเหลือพิเศษ แจ้งทีมทาง LINE"]}], "help": {"sos": [{"n": "110", "t": "ตำรวจ"}, {"n": "120", "t": "รถพยาบาล"}, {"n": "119", "t": "ดับเพลิง"}, {"n": "122", "t": "อุบัติเหตุบนถนน"}], "say": [{"zh": "我是泰国游客，我需要帮助。", "th": "ฉันเป็นนักท่องเที่ยวไทย ต้องการความช่วยเหลือ"}, {"zh": "我和旅行团走散了。", "th": "ฉันพลัดหลงกับกรุ๊ปทัวร์"}, {"zh": "请带我去最近的医院。", "th": "ช่วยพาไปโรงพยาบาลที่ใกล้ที่สุด"}, {"zh": "请帮我报警。", "th": "ช่วยแจ้งตำรวจให้หน่อย"}, {"zh": "我的护照丢了。", "th": "พาสปอร์ตหาย"}, {"zh": "请帮我打电话给泰国使领馆。", "th": "ช่วยโทรหาสถานทูต / สถานกงสุลไทยให้หน่อย"}], "office": {"name": "สถานกงสุลใหญ่ ณ นครเฉิงตู", "area": "ดูแลเสฉวนและฉงชิ่ง", "emerg": "+8615708428656", "emergTxt": "+86 157 0842 8656", "tel": "+862866897861", "telTxt": "+86 28 6689 7861", "telNote": "จ.-ศ. 9.30-11.30 น. งานกงสุล กด 1", "zh": "请带我去泰国驻成都总领事馆。", "addr": "12F, Building C, Fund International Plaza, No.6, Hangkong Rd., Chengdu, Sichuan", "near": "桐梓林地铁站 D出口 (地铁1号线)"}, "dca": {"tel": "+6625728442", "txt": "+66 2 572 8442", "line": "@thaiconsular"}, "checked": "17 ธ.ค. 2569", "cases": [{"t": "หลงกลุ่ม", "ic": "🧭", "steps": ["หยุดรอตรงที่หลง หรือกลับไปจุดนัดพบล่าสุด อย่าเดินหาไปไกล", "โทรหาหัวหน้าทัวร์ (เบอร์อยู่ในกลุ่ม LINE ของทริป)", "ทัก SkyTailor ทาง LINE แล้วส่งโลเคชันว่าอยู่ตรงไหน", "ถ้าติดต่อใครไม่ได้ ยื่นประโยคนี้ให้ตำรวจหรือพนักงานแถวนั้นดู"], "zh": [{"zh": "我和旅行团走散了，请帮我联系导游。", "th": "ฉันพลัดหลงกับกรุ๊ปทัวร์ ช่วยติดต่อไกด์ให้หน่อย"}]}, {"t": "พาสปอร์ตหาย", "ic": "🛂", "steps": ["บอกหัวหน้าทัวร์ทันที", "ไปสถานีตำรวจใกล้จุดที่หาย ภายใน 24 ชั่วโมง ขอใบแจ้งความ (报案证明)", "ไปสำนักงานตรวจคนเข้าเมือง (出入境管理局) ขอใบรับรองพาสปอร์ตหาย (护照报失证明)", "ไปสถานกงสุลหรือสถานทูตไทยด้านล่าง ทำเอกสารเดินทางชั่วคราว (ETD) เพื่อกลับไทย", "วันกลับ พกใบแจ้งความ ใบรับรองพาสปอร์ตหาย และ ETD ไปสนามบินด้วย"], "zh": [{"zh": "我的护照在附近丢了，麻烦您给我出具报案（警）证明。", "th": "ยื่นที่สถานีตำรวจ: พาสปอร์ตหายแถวนี้ ขอใบแจ้งความ"}, {"zh": "我护照丢了，现在已经有派出所出的报案（警）证明了，麻烦您给我办理护照报失证明。", "th": "ยื่นที่ตรวจคนเข้าเมือง: มีใบแจ้งความแล้ว ขอใบรับรองพาสปอร์ตหาย"}]}, {"t": "ป่วย หรือบาดเจ็บ", "ic": "🏥", "call": "120", "steps": ["อาการหนัก โทร 120 เรียกรถพยาบาลก่อน", "บอกหัวหน้าทัวร์ เขาช่วยพาไปโรงพยาบาลและพูดจีนให้ได้", "เก็บใบเสร็จและใบรับรองแพทย์ทุกใบ เผื่อใช้เคลมประกันการเดินทาง"], "zh": [{"zh": "我需要看医生，请带我去最近的医院。", "th": "ต้องการพบหมอ ช่วยพาไปโรงพยาบาลที่ใกล้ที่สุด"}]}, {"t": "ของหาย หรือถูกขโมย", "ic": "👜", "call": "110", "steps": ["บอกหัวหน้าทัวร์", "แจ้งตำรวจ (110) หรือสถานีตำรวจใกล้ ๆ ขอใบแจ้งความไว้ เผื่อใช้เคลมประกัน", "บัตรเครดิตหรือมือถือหาย โทรอายัดกับธนาคารและค่ายมือถือทันที"], "zh": [{"zh": "我的东西被偷了，请帮我报警。", "th": "ของถูกขโมย ช่วยแจ้งตำรวจให้หน่อย"}]}, {"t": "กระเป๋าไม่มา", "ic": "🧳", "steps": ["อย่าเพิ่งออกจากสนามบิน", "ไปเคาน์เตอร์สัมภาระของสายการบิน (Lost & Found) ยื่นแท็กกระเป๋าที่ติดมากับบอร์ดดิ้งพาส", "ขอเอกสารแจ้งกระเป๋าหาย เก็บไว้ทุกใบ", "บอกหัวหน้าทัวร์ ให้แจ้งที่อยู่โรงแรมเพื่อส่งกระเป๋าตามมา"], "zh": [{"zh": "我的行李没有到。", "th": "กระเป๋าของฉันไม่มา"}]}, {"t": "เที่ยวบินเลื่อน หรือตกเครื่อง", "ic": "✈️", "steps": ["ไปเคาน์เตอร์สายการบินทันที ถามเที่ยวบินใหม่", "บอกหัวหน้าทัวร์ และทัก SkyTailor ทาง LINE ทีมจะช่วยประสาน", "เก็บบอร์ดดิ้งพาสและใบเสร็จค่าอาหาร ที่พัก เผื่อใช้เคลมประกัน"], "zh": [{"zh": "我误机了，请问怎么改签？", "th": "ตกเครื่อง จะเปลี่ยนเที่ยวบินได้อย่างไร"}]}]}, "know": [{"title": "เน็ตในจีน", "text": "LINE, Google, Facebook ใช้ผ่าน Wi-Fi หรือซิมของจีนไม่ได้ ก่อนบินเปิดโรมมิ่งของซิมไทย หรือซื้อ eSIM ต่างประเทศไว้ จะได้ทักทีม SkyTailor ทาง LINE ได้ตามปกติ"}, {"title": "จ่ายเงิน", "text": "ร้านส่วนใหญ่ในจีนใช้จ่ายผ่านมือถือ โหลดแอป Alipay แล้วผูกบัตร Visa หรือ Mastercard ของไทยได้เลย ไม่ต้องมีเบอร์จีน ทำให้เสร็จก่อนเดินทาง และพกเงินหยวนสดไว้บ้าง"}, {"title": "ขอคืนภาษี (Tax Refund)", "text": "ซื้อร้านที่มีป้าย TAX FREE / 退税商店 ครบ 200 หยวน ในร้านเดียวกันวันเดียวกัน ขอใบ 离境退税申请单 กับใบกำกับภาษี (发票) ของต้องยังไม่ใช้ วันกลับให้ศุลกากร (海关) ที่สนามบินดูของ ใบทั้งสอง และพาสปอร์ต แล้วรับเงินที่จุดคืนภาษี ได้คืนราว 8-11% หักค่าธรรมเนียม"}, {"title": "น้ำดื่ม", "text": "น้ำประปาต้องต้มก่อนดื่ม ดื่มน้ำขวดสะดวกที่สุด"}], "days": [{"title": "ออกเดินทางจากสุวรรณภูมิ", "places": [{"t": "22.00 น.", "n": "สนามบินสุวรรณภูมิ ชั้น 4 ประตู 2 เคาน์เตอร์ C", "en": "Suvarnabhumi Airport", "q": "Suvarnabhumi Airport", "k": "air", "note": "พบหัวหน้าทัวร์ เช็คอินเสฉวนแอร์ไลน์ (3U) โหลดกระเป๋า"}], "meals": {"b": "", "l": "", "d": ""}, "hotel": {"n": "นอนบนเครื่องบิน (บินกลางคืน)"}}, {"title": "ภูเขาสี่ดรุณี · หุบเขาซวงเฉียวโกว", "places": [{"t": "05.15 น.", "n": "สนามบินนานาชาติเฉิงตูเทียนฟู่", "en": "Chengdu Tianfu International Airport", "q": "成都天府国际机场", "k": "air", "note": "บิน 3U3938 ออก 01.10 น. เวลาจีนเร็วกว่าไทย 1 ชั่วโมง"}, {"t": "เช้า", "n": "ภูเขาสี่ดรุณี", "en": "Mount Siguniang", "q": "四姑娘山", "k": "nature", "ride": "นั่งรถราว 5 ชั่วโมง 30 นาที", "note": "ยอดเขาหิมะ 4 ลูกเรียงกัน สูงสุด 6,250 เมตร"}, {"t": "บ่าย", "n": "หุบเขาซวงเฉียวโกว", "en": "Shuangqiao Valley", "q": "双桥沟", "k": "nature", "note": "สูง 3,840 เมตร นั่งรถประจำทางในอุทยาน"}, {"t": "ค่ำ", "n": "เมืองตูเจียงเอี้ยน", "en": "Dujiangyan", "q": "都江堰市", "k": "city", "ride": "นั่งรถราว 4 ชั่วโมง", "note": "เมืองของเขื่อนโบราณ 2,000 ปี มรดกโลก"}], "meals": {"b": "อาหารเช้าแบบกล่อง", "l": "ภัตตาคารอาหารพื้นเมือง", "d": "ภัตตาคารอาหารพื้นเมือง"}, "hotel": {"n": "LAVANDE HOTEL", "q": "Lavande Hotel Dujiangyan", "note": "4 ดาวมาตรฐานจีน หรือเทียบเท่า"}}, {"title": "ตูเจียงเอี้ยน → จิ่วจ้ายโกว", "places": [{"t": "เช้า", "n": "วัดเซิ่งซุ่ย เมืองเหมียนหยาง", "en": "Shengshui Temple Mianyang", "q": "绵阳圣水寺", "k": "temple", "note": "วัดพุทธกว่า 1,300 ปี พระพุทธไสยาสน์ยาว 46 เมตร"}, {"t": "บ่าย", "n": "ภูเขาฟูเล่อ", "en": "Fule Mountain Mianyang", "q": "绵阳富乐山", "k": "nature", "note": "สวนจีนโบราณ ขึ้นหอเจดีย์ฟูเล่อชมเมือง"}, {"t": "ค่ำ", "n": "เมืองจิ่วจ้ายโกว", "en": "Jiuzhaigou", "q": "九寨沟县", "k": "city", "ride": "วันนี้นั่งรถรวมราว 9 ชั่วโมง"}], "meals": {"b": "ห้องอาหารของโรงแรม", "l": "ภัตตาคารอาหารพื้นเมือง", "d": "ภัตตาคารอาหารพื้นเมือง"}, "hotel": {"n": "COURTYARD BY MARRIOTT JIUZHAIGOU", "q": "Courtyard by Marriott Jiuzhaigou", "note": "4 ดาวมาตรฐานจีน หรือเทียบเท่า"}, "notes": ["ผู้จัดทัวร์แจ้งว่าเส้นทางเม่าเสี้ยนมีดินถล่ม จึงเปลี่ยนไปผ่านเมืองเหมียนหยาง (วัดเซิ่งซุ่ย ภูเขาฟูเล่อ) แทนทะเลสาบเต๋อซีและเมืองโบราณซงพาน หัวหน้าทัวร์จะแจ้งเส้นทางจริงอีกครั้ง"]}, {"title": "อุทยานแห่งชาติจิ่วจ้ายโกว", "places": [{"t": "เช้า", "n": "อุทยานแห่งชาติจิ่วจ้ายโกว", "en": "Jiuzhaigou Valley National Park", "q": "九寨沟风景名胜区", "k": "nature", "ride": "นั่งรถราว 1 ชั่วโมง 30 นาที", "note": "มรดกโลกทางธรรมชาติ นั่งรถประจำทางในอุทยาน"}, {"n": "ทะเลสาบยาว", "en": "Long Lake Jiuzhaigou", "q": "九寨沟长海", "k": "nature", "note": "ทะเลสาบใหญ่ที่สุดในอุทยาน ยาวกว่า 7 กม."}, {"n": "ทะเลสาบห้าสี", "en": "Five Flower Lake Jiuzhaigou", "q": "九寨沟五花海", "k": "nature", "note": "ไฮไลท์ของจิ่วจ้ายโกว น้ำไล่สีฟ้า-เขียว"}, {"n": "ทะเลสาบกระจก", "en": "Mirror Lake Jiuzhaigou", "q": "九寨沟镜海", "k": "nature"}, {"n": "ทะเลสาบแรด", "en": "Rhino Lake Jiuzhaigou", "q": "九寨沟犀牛海", "k": "nature"}, {"n": "น้ำตกธารไข่มุก", "en": "Pearl Shoals Waterfall", "q": "九寨沟珍珠滩瀑布", "k": "nature", "note": "สูง 40 เมตร กว้าง 310 เมตร"}], "meals": {"b": "ห้องอาหารของโรงแรม", "l": "บุฟเฟ่ต์ในอุทยาน", "d": "ภัตตาคารอาหารพื้นเมือง"}, "hotel": {"n": "COURTYARD BY MARRIOTT JIUZHAIGOU", "q": "Courtyard by Marriott Jiuzhaigou", "note": "4 ดาวมาตรฐานจีน หรือเทียบเท่า"}, "notes": ["ในอุทยาน ไกด์เลือกจุดตามเวลาและอากาศวันนั้น อาจไม่ครบทุกจุด"]}, {"title": "จิ่วจ้ายโกว → เฉิงตู", "places": [{"t": "เช้า", "n": "นั่งรถกลับเมืองเฉิงตู", "en": "Chengdu", "q": "成都市", "k": "city", "ride": "นั่งรถราว 10 ชั่วโมง"}, {"t": "ค่ำ", "n": "ตึกแฝดเฉิงตู", "en": "Chengdu Twin Towers", "q": "成都金融城双子塔", "k": "city", "note": "แลนด์มาร์กใหม่ของเฉิงตู ถ่ายรูปคู่ตึก"}, {"t": "ค่ำ", "n": "ห้าง Chengdu SKP", "en": "Chengdu SKP", "q": "成都SKP", "k": "shop", "note": "ไฟหน้าห้างเปลี่ยนสีทุก 15 นาที"}], "meals": {"b": "ห้องอาหารของโรงแรม", "l": "ภัตตาคารอาหารพื้นเมือง", "d": "สุกี้หม่าล่า (เมนูพิเศษ)"}, "hotel": {"n": "HOWARD JOHNSON LIFE", "q": "Howard Johnson Chengdu", "note": "5 ดาวมาตรฐานจีน หรือเทียบเท่า"}}, {"title": "เที่ยวเฉิงตู แล้วบินกลับ", "places": [{"t": "เช้า", "n": "ถนนคนเดินตงเจียวจี้อี้", "en": "Eastern Suburb Memory Chengdu", "q": "成都东郊记忆", "k": "shop", "note": "โรงงานเก่าที่กลายเป็นย่านร้านค้า จุดถ่ายรูปกำแพงอิฐ \"เฉิงตู\""}, {"t": "บ่าย", "n": "วัดต้าฉือ", "en": "Daci Temple Chengdu", "q": "成都大慈寺", "k": "temple", "note": "วัดพุทธเก่าแก่กว่า 1,600 ปี"}, {"n": "ถนนคนเดินชุนซีลู่", "en": "Chunxi Road Chengdu", "q": "成都春熙路", "k": "shop"}, {"n": "แพนด้ายักษ์ปีนตึก IFS", "en": "Chengdu IFS", "q": "成都国际金融中心", "k": "city"}, {"n": "ถนนคนเดินไท่กู่หลี่", "en": "Sino-Ocean Taikoo Li Chengdu", "q": "成都远洋太古里", "k": "shop", "note": "มื้อเย็นอิสระที่นี่"}, {"t": "22.05 น.", "n": "สนามบินนานาชาติเฉิงตูเทียนฟู่", "en": "Chengdu Tianfu International Airport", "q": "成都天府国际机场", "k": "air", "note": "บิน 3U3937 ถึงสุวรรณภูมิ 00.10 น. ของอีกวัน"}], "meals": {"b": "ห้องอาหารของโรงแรม", "l": "ภัตตาคารอาหารพื้นเมือง", "d": "อิสระ ที่ถนนคนเดินไท่กู่หลี่"}, "hotel": {"n": ""}}], "flights": [{"day": "ขาไป", "route": "กรุงเทพฯ (BKK) → เฉิงตูเทียนฟู่ (TFU)", "no": "3U3938", "time": "01.10 - 05.15 น. (คืนวันแรก)"}, {"day": "ขากลับ", "route": "เฉิงตูเทียนฟู่ (TFU) → กรุงเทพฯ (BKK)", "no": "3U3937", "time": "22.05 - 00.10 น. (+1 วัน)"}], "pdf": "program-148-B08398.pdf", "pdfv": "6b2f23dcd95a"};
+  var BUILT_IN = {"name": "จีน", "sub": "6 วัน · ทัวร์จีน ซุปตาร์...เฉิงตู ภูเขาสี่ดรุณี จิ่วจ้ายโกว Get a life !!", "depart": "2026-12-27", "case": "SKTT-010-2612", "country": "จีน", "code3": "CHN", "flag": "🇨🇳", "tz": "Asia/Shanghai", "title": "ทัวร์จีน ซุปตาร์...เฉิงตู ภูเขาสี่ดรุณี จิ่วจ้ายโกว Get a life !!", "len": 6, "airline": "เสฉวนแอร์ไลน์ (3U)", "back": "2027-01-01", "prog": "https://uptour.net/pdf/897/148-B08398.pdf", "sheetUrl": "", "sheet": false, "prep": [{"group": "สำหรับทริปนี้ (ธ.ค.)", "items": ["เสื้อกันหนาวตัวหนา หรือเสื้อขนเป็ด", "ถุงมือ ผ้าพันคอ หมวกไหมพรม", "ลิปมัน โลชั่น (อากาศหนาวมักแห้ง)", "รองเท้าใส่สบาย สำหรับเดินทั้งวัน"]}, {"group": "เอกสาร", "items": ["พาสปอร์ตตัวจริง อายุเหลือมากกว่า 6 เดือน", "สำเนาพาสปอร์ต หรือรูปในมือถือ", "วีซ่าหรือเอกสารเข้าประเทศ ถ้าโปรแกรมทัวร์บอกว่าต้องมี"]}, {"group": "เงินและมือถือ", "items": ["เงินบาทสำหรับค่าทิปตามโปรแกรมทัวร์", "เงินสกุลท้องถิ่น หรือบัตรที่ใช้ต่างประเทศได้", "มือถือ สายชาร์จ แบตสำรอง (ใส่กระเป๋าถือขึ้นเครื่อง)", "ปลั๊กแปลงไฟ", "ซิมหรือแพ็กเกจเน็ตต่างประเทศ"]}, {"group": "กระเป๋า", "items": ["ดูน้ำหนักกระเป๋าที่สายการบินให้ในโปรแกรมทัวร์", "ของเหลวในกระเป๋าถือ ขวดละไม่เกิน 100 มล.", "ยาประจำตัว ใส่กระเป๋าถือ", "เสื้อผ้าตามอากาศของปลายทาง"]}, {"group": "แจ้งทีมก่อนเดินทาง", "items": ["ถ้าทานเจ มังสวิรัติ แพ้อาหาร หรือต้องการความช่วยเหลือพิเศษ แจ้งทีมทาง LINE"]}], "help": {"sos": [{"n": "110", "t": "ตำรวจ"}, {"n": "120", "t": "รถพยาบาล"}, {"n": "119", "t": "ดับเพลิง"}, {"n": "122", "t": "อุบัติเหตุบนถนน"}], "say": [{"zh": "我是泰国游客，我需要帮助。", "th": "ฉันเป็นนักท่องเที่ยวไทย ต้องการความช่วยเหลือ"}, {"zh": "我和旅行团走散了。", "th": "ฉันพลัดหลงกับกรุ๊ปทัวร์"}, {"zh": "请带我去最近的医院。", "th": "ช่วยพาไปโรงพยาบาลที่ใกล้ที่สุด"}, {"zh": "请帮我报警。", "th": "ช่วยแจ้งตำรวจให้หน่อย"}, {"zh": "我的护照丢了。", "th": "พาสปอร์ตหาย"}, {"zh": "请帮我打电话给泰国使领馆。", "th": "ช่วยโทรหาสถานทูต / สถานกงสุลไทยให้หน่อย"}], "office": {"name": "สถานกงสุลใหญ่ ณ นครเฉิงตู", "area": "ดูแลเสฉวนและฉงชิ่ง", "emerg": "+8615708428656", "emergTxt": "+86 157 0842 8656", "tel": "+862866897861", "telTxt": "+86 28 6689 7861", "telNote": "จ.-ศ. 9.30-11.30 น. งานกงสุล กด 1", "zh": "请带我去泰国驻成都总领事馆。", "addr": "12F, Building C, Fund International Plaza, No.6, Hangkong Rd., Chengdu, Sichuan", "near": "桐梓林地铁站 D出口 (地铁1号线)"}, "dca": {"tel": "+6625728442", "txt": "+66 2 572 8442", "line": "@thaiconsular"}, "checked": "17 ธ.ค. 2569", "cases": [{"t": "หลงกลุ่ม", "ic": "🧭", "steps": ["หยุดรอตรงที่หลง หรือกลับไปจุดนัดพบล่าสุด อย่าเดินหาไปไกล", "โทรหาหัวหน้าทัวร์ (เบอร์อยู่ในกลุ่ม LINE ของทริป)", "ทัก SkyTailor ทาง LINE แล้วส่งโลเคชันว่าอยู่ตรงไหน", "ถ้าติดต่อใครไม่ได้ ยื่นประโยคนี้ให้ตำรวจหรือพนักงานแถวนั้นดู"], "zh": [{"zh": "我和旅行团走散了，请帮我联系导游。", "th": "ฉันพลัดหลงกับกรุ๊ปทัวร์ ช่วยติดต่อไกด์ให้หน่อย"}]}, {"t": "พาสปอร์ตหาย", "ic": "🛂", "steps": ["บอกหัวหน้าทัวร์ทันที", "ไปสถานีตำรวจใกล้จุดที่หาย ภายใน 24 ชั่วโมง ขอใบแจ้งความ (报案证明)", "ไปสำนักงานตรวจคนเข้าเมือง (出入境管理局) ขอใบรับรองพาสปอร์ตหาย (护照报失证明)", "ไปสถานกงสุลหรือสถานทูตไทยด้านล่าง ทำเอกสารเดินทางชั่วคราว (ETD) เพื่อกลับไทย", "วันกลับ พกใบแจ้งความ ใบรับรองพาสปอร์ตหาย และ ETD ไปสนามบินด้วย"], "zh": [{"zh": "我的护照在附近丢了，麻烦您给我出具报案（警）证明。", "th": "ยื่นที่สถานีตำรวจ: พาสปอร์ตหายแถวนี้ ขอใบแจ้งความ"}, {"zh": "我护照丢了，现在已经有派出所出的报案（警）证明了，麻烦您给我办理护照报失证明。", "th": "ยื่นที่ตรวจคนเข้าเมือง: มีใบแจ้งความแล้ว ขอใบรับรองพาสปอร์ตหาย"}]}, {"t": "ป่วย หรือบาดเจ็บ", "ic": "🏥", "call": "120", "steps": ["อาการหนัก โทร 120 เรียกรถพยาบาลก่อน", "บอกหัวหน้าทัวร์ เขาช่วยพาไปโรงพยาบาลและพูดจีนให้ได้", "เก็บใบเสร็จและใบรับรองแพทย์ทุกใบ เผื่อใช้เคลมประกันการเดินทาง"], "zh": [{"zh": "我需要看医生，请带我去最近的医院。", "th": "ต้องการพบหมอ ช่วยพาไปโรงพยาบาลที่ใกล้ที่สุด"}]}, {"t": "ของหาย หรือถูกขโมย", "ic": "👜", "call": "110", "steps": ["บอกหัวหน้าทัวร์", "แจ้งตำรวจ (110) หรือสถานีตำรวจใกล้ ๆ ขอใบแจ้งความไว้ เผื่อใช้เคลมประกัน", "บัตรเครดิตหรือมือถือหาย โทรอายัดกับธนาคารและค่ายมือถือทันที"], "zh": [{"zh": "我的东西被偷了，请帮我报警。", "th": "ของถูกขโมย ช่วยแจ้งตำรวจให้หน่อย"}]}, {"t": "กระเป๋าไม่มา", "ic": "🧳", "steps": ["อย่าเพิ่งออกจากสนามบิน", "ไปเคาน์เตอร์สัมภาระของสายการบิน (Lost & Found) ยื่นแท็กกระเป๋าที่ติดมากับบอร์ดดิ้งพาส", "ขอเอกสารแจ้งกระเป๋าหาย เก็บไว้ทุกใบ", "บอกหัวหน้าทัวร์ ให้แจ้งที่อยู่โรงแรมเพื่อส่งกระเป๋าตามมา"], "zh": [{"zh": "我的行李没有到。", "th": "กระเป๋าของฉันไม่มา"}]}, {"t": "เที่ยวบินเลื่อน หรือตกเครื่อง", "ic": "✈️", "steps": ["ไปเคาน์เตอร์สายการบินทันที ถามเที่ยวบินใหม่", "บอกหัวหน้าทัวร์ และทัก SkyTailor ทาง LINE ทีมจะช่วยประสาน", "เก็บบอร์ดดิ้งพาสและใบเสร็จค่าอาหาร ที่พัก เผื่อใช้เคลมประกัน"], "zh": [{"zh": "我误机了，请问怎么改签？", "th": "ตกเครื่อง จะเปลี่ยนเที่ยวบินได้อย่างไร"}]}]}, "know": [{"title": "เน็ตในจีน", "text": "LINE, Google, Facebook ใช้ผ่าน Wi-Fi หรือซิมของจีนไม่ได้ ก่อนบินเปิดโรมมิ่งของซิมไทย หรือซื้อ eSIM ต่างประเทศไว้ จะได้ทักทีม SkyTailor ทาง LINE ได้ตามปกติ"}, {"title": "จ่ายเงิน", "text": "ร้านส่วนใหญ่ในจีนใช้จ่ายผ่านมือถือ โหลดแอป Alipay แล้วผูกบัตร Visa หรือ Mastercard ของไทยได้เลย ไม่ต้องมีเบอร์จีน ทำให้เสร็จก่อนเดินทาง และพกเงินหยวนสดไว้บ้าง"}, {"title": "ขอคืนภาษี (Tax Refund)", "text": "ซื้อร้านที่มีป้าย TAX FREE / 退税商店 ครบ 200 หยวน ในร้านเดียวกันวันเดียวกัน ขอใบ 离境退税申请单 กับใบกำกับภาษี (发票) ของต้องยังไม่ใช้ วันกลับให้ศุลกากร (海关) ที่สนามบินดูของ ใบทั้งสอง และพาสปอร์ต แล้วรับเงินที่จุดคืนภาษี ได้คืนราว 8-11% หักค่าธรรมเนียม"}, {"title": "น้ำดื่ม", "text": "น้ำประปาต้องต้มก่อนดื่ม ดื่มน้ำขวดสะดวกที่สุด"}], "days": [{"title": "ออกเดินทางจากสุวรรณภูมิ", "places": [{"t": "22.00 น.", "n": "สนามบินสุวรรณภูมิ ชั้น 4 ประตู 2 เคาน์เตอร์ C", "en": "Suvarnabhumi Airport", "q": "Suvarnabhumi Airport", "k": "air", "note": "พบหัวหน้าทัวร์ เช็คอินเสฉวนแอร์ไลน์ (3U) โหลดกระเป๋า"}], "meals": {"b": "", "l": "", "d": ""}, "hotel": {"n": "นอนบนเครื่องบิน (บินกลางคืน)"}}, {"title": "ภูเขาสี่ดรุณี · หุบเขาซวงเฉียวโกว", "places": [{"t": "05.15 น.", "n": "สนามบินนานาชาติเฉิงตูเทียนฟู่", "en": "Chengdu Tianfu International Airport", "q": "成都天府国际机场", "k": "air", "note": "บิน 3U3938 ออก 01.10 น. เวลาจีนเร็วกว่าไทย 1 ชั่วโมง"}, {"t": "เช้า", "n": "ภูเขาสี่ดรุณี", "en": "Mount Siguniang", "q": "四姑娘山", "k": "nature", "ride": "นั่งรถราว 5 ชั่วโมง 30 นาที", "note": "ยอดเขาหิมะ 4 ลูกเรียงกัน สูงสุด 6,250 เมตร"}, {"t": "บ่าย", "n": "หุบเขาซวงเฉียวโกว", "en": "Shuangqiao Valley", "q": "双桥沟", "k": "nature", "note": "สูง 3,840 เมตร นั่งรถประจำทางในอุทยาน"}, {"t": "ค่ำ", "n": "เมืองตูเจียงเอี้ยน", "en": "Dujiangyan", "q": "都江堰市", "k": "city", "ride": "นั่งรถราว 4 ชั่วโมง", "note": "เมืองของเขื่อนโบราณ 2,000 ปี มรดกโลก"}], "meals": {"b": "อาหารเช้าแบบกล่อง", "l": "ภัตตาคารอาหารพื้นเมือง", "d": "ภัตตาคารอาหารพื้นเมือง"}, "hotel": {"n": "LAVANDE HOTEL", "q": "Lavande Hotel Dujiangyan", "note": "4 ดาวมาตรฐานจีน หรือเทียบเท่า"}}, {"title": "ตูเจียงเอี้ยน → จิ่วจ้ายโกว", "places": [{"t": "เช้า", "n": "วัดเซิ่งซุ่ย เมืองเหมียนหยาง", "en": "Shengshui Temple Mianyang", "q": "绵阳圣水寺", "k": "temple", "note": "วัดพุทธกว่า 1,300 ปี พระพุทธไสยาสน์ยาว 46 เมตร"}, {"t": "บ่าย", "n": "ภูเขาฟูเล่อ", "en": "Fule Mountain Mianyang", "q": "绵阳富乐山", "k": "nature", "note": "สวนจีนโบราณ ขึ้นหอเจดีย์ฟูเล่อชมเมือง"}, {"t": "ค่ำ", "n": "เมืองจิ่วจ้ายโกว", "en": "Jiuzhaigou", "q": "九寨沟县", "k": "city", "ride": "วันนี้นั่งรถรวมราว 9 ชั่วโมง"}], "meals": {"b": "ห้องอาหารของโรงแรม", "l": "ภัตตาคารอาหารพื้นเมือง", "d": "ภัตตาคารอาหารพื้นเมือง"}, "hotel": {"n": "COURTYARD BY MARRIOTT JIUZHAIGOU", "q": "Courtyard by Marriott Jiuzhaigou", "note": "4 ดาวมาตรฐานจีน หรือเทียบเท่า"}, "notes": ["ผู้จัดทัวร์แจ้งว่าเส้นทางเม่าเสี้ยนมีดินถล่ม จึงเปลี่ยนไปผ่านเมืองเหมียนหยาง (วัดเซิ่งซุ่ย ภูเขาฟูเล่อ) แทนทะเลสาบเต๋อซีและเมืองโบราณซงพาน หัวหน้าทัวร์จะแจ้งเส้นทางจริงอีกครั้ง"]}, {"title": "อุทยานแห่งชาติจิ่วจ้ายโกว", "places": [{"t": "เช้า", "n": "อุทยานแห่งชาติจิ่วจ้ายโกว", "en": "Jiuzhaigou Valley National Park", "q": "九寨沟风景名胜区", "k": "nature", "ride": "นั่งรถราว 1 ชั่วโมง 30 นาที", "note": "มรดกโลกทางธรรมชาติ นั่งรถประจำทางในอุทยาน"}, {"n": "ทะเลสาบยาว", "en": "Long Lake Jiuzhaigou", "q": "九寨沟长海", "k": "nature", "note": "ทะเลสาบใหญ่ที่สุดในอุทยาน ยาวกว่า 7 กม."}, {"n": "ทะเลสาบห้าสี", "en": "Five Flower Lake Jiuzhaigou", "q": "九寨沟五花海", "k": "nature", "note": "ไฮไลท์ของจิ่วจ้ายโกว น้ำไล่สีฟ้า-เขียว"}, {"n": "ทะเลสาบกระจก", "en": "Mirror Lake Jiuzhaigou", "q": "九寨沟镜海", "k": "nature"}, {"n": "ทะเลสาบแรด", "en": "Rhino Lake Jiuzhaigou", "q": "九寨沟犀牛海", "k": "nature"}, {"n": "น้ำตกธารไข่มุก", "en": "Pearl Shoals Waterfall", "q": "九寨沟珍珠滩瀑布", "k": "nature", "note": "สูง 40 เมตร กว้าง 310 เมตร"}], "meals": {"b": "ห้องอาหารของโรงแรม", "l": "บุฟเฟ่ต์ในอุทยาน", "d": "ภัตตาคารอาหารพื้นเมือง"}, "hotel": {"n": "COURTYARD BY MARRIOTT JIUZHAIGOU", "q": "Courtyard by Marriott Jiuzhaigou", "note": "4 ดาวมาตรฐานจีน หรือเทียบเท่า"}, "notes": ["ในอุทยาน ไกด์เลือกจุดตามเวลาและอากาศวันนั้น อาจไม่ครบทุกจุด"]}, {"title": "จิ่วจ้ายโกว → เฉิงตู", "places": [{"t": "เช้า", "n": "นั่งรถกลับเมืองเฉิงตู", "en": "Chengdu", "q": "成都市", "k": "city", "ride": "นั่งรถราว 10 ชั่วโมง"}, {"t": "ค่ำ", "n": "ตึกแฝดเฉิงตู", "en": "Chengdu Twin Towers", "q": "成都金融城双子塔", "k": "city", "note": "แลนด์มาร์กใหม่ของเฉิงตู ถ่ายรูปคู่ตึก"}, {"t": "ค่ำ", "n": "ห้าง Chengdu SKP", "en": "Chengdu SKP", "q": "成都SKP", "k": "shop", "note": "ไฟหน้าห้างเปลี่ยนสีทุก 15 นาที"}], "meals": {"b": "ห้องอาหารของโรงแรม", "l": "ภัตตาคารอาหารพื้นเมือง", "d": "สุกี้หม่าล่า (เมนูพิเศษ)"}, "hotel": {"n": "HOWARD JOHNSON LIFE", "q": "Howard Johnson Chengdu", "note": "5 ดาวมาตรฐานจีน หรือเทียบเท่า"}}, {"title": "เที่ยวเฉิงตู แล้วบินกลับ", "places": [{"t": "เช้า", "n": "ถนนคนเดินตงเจียวจี้อี้", "en": "Eastern Suburb Memory Chengdu", "q": "成都东郊记忆", "k": "shop", "note": "โรงงานเก่าที่กลายเป็นย่านร้านค้า จุดถ่ายรูปกำแพงอิฐ \"เฉิงตู\""}, {"t": "บ่าย", "n": "วัดต้าฉือ", "en": "Daci Temple Chengdu", "q": "成都大慈寺", "k": "temple", "note": "วัดพุทธเก่าแก่กว่า 1,600 ปี"}, {"n": "ถนนคนเดินชุนซีลู่", "en": "Chunxi Road Chengdu", "q": "成都春熙路", "k": "shop"}, {"n": "แพนด้ายักษ์ปีนตึก IFS", "en": "Chengdu IFS", "q": "成都国际金融中心", "k": "city"}, {"n": "ถนนคนเดินไท่กู่หลี่", "en": "Sino-Ocean Taikoo Li Chengdu", "q": "成都远洋太古里", "k": "shop", "note": "มื้อเย็นอิสระที่นี่"}, {"t": "22.05 น.", "n": "สนามบินนานาชาติเฉิงตูเทียนฟู่", "en": "Chengdu Tianfu International Airport", "q": "成都天府国际机场", "k": "air", "note": "บิน 3U3937 ถึงสุวรรณภูมิ 00.10 น. ของอีกวัน"}], "meals": {"b": "ห้องอาหารของโรงแรม", "l": "ภัตตาคารอาหารพื้นเมือง", "d": "อิสระ ที่ถนนคนเดินไท่กู่หลี่"}, "hotel": {"n": ""}}], "flights": [{"day": "ขาไป", "route": "กรุงเทพฯ (BKK) → เฉิงตูเทียนฟู่ (TFU)", "no": "3U3938", "time": "01.10 - 05.15 น. (คืนวันแรก)"}, {"day": "ขากลับ", "route": "เฉิงตูเทียนฟู่ (TFU) → กรุงเทพฯ (BKK)", "no": "3U3937", "time": "22.05 - 00.10 น. (+1 วัน)"}], "airline_en": "Sichuan Airlines", "photos": {"note": "Unsplash, hotlinked + credited, picked by Claude 18 Dec 69 (place checked on each photo page)", "cover": "https://images.unsplash.com/photo-1704980693937-5a72808aec99?ixid=M3wxMTY2NzYzfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTY5NzQ3fA&ixlib=rb-4.1.0&w=1080&q=70&fit=crop&auto=format", "days": ["https://images.unsplash.com/photo-1692796225783-2923440dff19?ixid=M3wxMTY2NzYzfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTY5NzQ4fA&ixlib=rb-4.1.0&w=800&q=70&fit=crop&auto=format", "https://images.unsplash.com/photo-1568015490643-f55ab9a561c4?ixid=M3wxMTY2NzYzfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTY5NzQ4fA&ixlib=rb-4.1.0&w=800&q=70&fit=crop&auto=format", "https://images.unsplash.com/photo-1719665417981-4c0c0f20b4c2?ixid=M3wxMTY2NzYzfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTY5NzQ4fA&ixlib=rb-4.1.0&w=800&q=70&fit=crop&auto=format", "https://images.unsplash.com/photo-1704884569538-60f7bb21fd0f?ixid=M3wxMTY2NzYzfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTY5NzQ3fA&ixlib=rb-4.1.0&w=800&q=70&fit=crop&auto=format", "https://images.unsplash.com/photo-1629817676064-bc02d0180818?ixid=M3wxMTY2NzYzfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTY5NzQ4fA&ixlib=rb-4.1.0&w=800&q=70&fit=crop&auto=format", "https://images.unsplash.com/photo-1765875485300-6af53913bb89?ixid=M3wxMTY2NzYzfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTY5NzQ4fA&ixlib=rb-4.1.0&w=800&q=70&fit=crop&auto=format"], "by": [{"n": "Wenhao Ruan", "u": "https://unsplash.com/@wenhao_ruan?utm_source=sky_helper&utm_medium=referral"}, {"n": "Stephen Mease", "u": "https://unsplash.com/@smeasevt?utm_source=sky_helper&utm_medium=referral"}, {"n": "Daniel Sun", "u": "https://unsplash.com/@danielsun1228?utm_source=sky_helper&utm_medium=referral"}, {"n": "Jon Geng", "u": "https://unsplash.com/@jongeng?utm_source=sky_helper&utm_medium=referral"}, {"n": "kev1n Z", "u": "https://unsplash.com/@kev1nz?utm_source=sky_helper&utm_medium=referral"}, {"n": "Fenghua", "u": "https://unsplash.com/@fenghua1975?utm_source=sky_helper&utm_medium=referral"}]}, "pdf": "program-148-B08398.pdf", "pdfv": "6b2f23dcd95a"};
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function S(v, n){ return v == null || typeof v === 'object' ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, n || 200); }
@@ -418,12 +587,28 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     };
     return out.sos.length ? out : null;
   }
+  /* place photos kept next to the page (business-use licence, credit kept in the programme file) */
+  function photosOf(p){
+    p = p && typeof p === 'object' ? p : {};
+    var f = function(x){ x = S(x, 300); return /^ph-[a-z0-9-]{1,30}\.(jpg|webp)$/.test(x) || /^https:\/\/images\.unsplash\.com\/photo-[A-Za-z0-9-]+\?[A-Za-z0-9=&._%-]*$/.test(x) ? x : ''; };
+    return {cover:f(p.cover), days:A(p.days, 31).map(f), credit:S(p.credit, 200),
+      by:A(p.by, 12).map(function(b){ b = b || {}; var u = S(b.u, 120); return {n:S(b.n, 40), u:/^https:\/\/unsplash\.com\/@[A-Za-z0-9_-]+\?utm_source=[a-z_]+&utm_medium=referral$/.test(u) ? u : ''}; }).filter(function(b){ return b.n; })};
+  }
+  /* Unsplash rule: name each photographer (linked) and Unsplash */
+  function photoCredit(T){
+    var P = T.photos;
+    if (P.by.length) return '<p class="note credit">ภาพ: ' + P.by.map(function(b){ return b.u ? '<a href="' + esc(b.u) + '" target="_blank" rel="noopener">' + esc(b.n) + '</a>' : esc(b.n); }).join(', ') +
+      ' บน <a href="https://unsplash.com/?utm_source=sky_helper&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>';
+    return P.credit ? '<p class="note credit">ภาพ: ' + esc(P.credit) + '</p>' : '';
+  }
+  function bg(f){ return f ? ' style="background-image:url(\'' + f + '\')"' : ''; }
   function norm(t){
     t = t && typeof t === 'object' ? t : {};
     var m = t.meet && typeof t.meet === 'object' ? t.meet : {};
     return {
       name: S(t.name, 60) || 'ทริปของคุณ', sub: S(t.sub, 90),
       depart: /^\d{4}-\d{2}-\d{2}$/.test(S(t.depart)) ? S(t.depart) : '',
+      photos: photosOf(t.photos),
       flights: A(t.flights, 6).map(function(f){ f = f || {}; return {day:S(f.day, 30), route:S(f.route, 60), no:S(f.no, 16), time:S(f.time, 80)}; }).filter(function(f){ return f.route || f.no; }),
       meet: {time:S(m.time, 40), place:S(m.place, 140), spot:S(m.spot, 100), look:S(m.look, 100), steps:A(m.steps, 5).map(function(x){ return S(x, 160); }).filter(Boolean)},
       days: A(t.days, 31).map(function(d){
@@ -439,7 +624,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
       back: /^\d{4}-\d{2}-\d{2}$/.test(S(t.back)) ? S(t.back) : '',
       prog: safeUrl(t.prog), sheetUrl: safeUrl(t.sheetUrl),
       pdf: /^program-[A-Za-z0-9-]{3,40}\.pdf$/.test(S(t.pdf)) ? S(t.pdf) : '',
-      airline: S(t.airline, 60), caseCode: S(t.case, 20),
+      airline: S(t.airline, 60), airlineEn: S(t.airline_en, 40), caseCode: S(t.case, 20),
       country: S(t.country, 30), code3: /^[A-Z]{3}$/.test(S(t.code3)) ? S(t.code3) : '', flag: S(t.flag, 8),
       form: formCfg(t.form), tz: /^[A-Za-z_]+\/[A-Za-z_]+$/.test(S(t.tz)) ? S(t.tz) : '',
       title: S(t.title, 90), len: Math.max(0, Math.min(60, parseInt(t.len, 10) || 0)), help: helpCfg(t.help)
@@ -456,7 +641,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   var KEY = 'skt-helper-v2-' + PAGE;
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-  var state = {view:START, day:0, ticks:{}, lineNote:false, trip:norm(BUILT_IN), fromFile:false, copied:'', card:''};
+  var state = {view:START, day:0, ticks:{}, lineNote:false, trip:norm(BUILT_IN), fromFile:false, copied:'', card:'', tkOpen:false};
   if (PAGE === 'team' && saved.trip && typeof saved.trip === 'object') { var st = norm(saved.trip); if (st.days.length) { state.trip = st; state.fromFile = true; } }
   function tabList(){ return state.trip.help ? TABS.concat('sos') : TABS; }
   var allTicks = saved.ticks && typeof saved.ticks === 'object' ? saved.ticks : {};
@@ -490,12 +675,53 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     var el = document.getElementById('top');
     el.className = state.view === 'home' ? 'top home' : 'top';
     if (state.view === 'drop') {
-      el.innerHTML = '<div><div class="kicker">สำหรับทีม SkyTailor</div><h1>วางไฟล์โปรแกรม</h1></div><img class="logo small" src="' + LOGO + '" width="420" height="198" alt="SkyTailor Travel">';
+      el.innerHTML = '<div><div class="kicker">สำหรับทีม SkyTailor</div><h1>วางไฟล์โปรแกรม</h1></div><img class="logo small" src="' + LOGO + '" width="420" height="176" alt="SkyTailor Travel">';
     } else if (state.view === 'home') {
-      el.innerHTML = '<img class="logo" src="' + LOGO + '" width="420" height="198" alt="SkyTailor Travel by SKT Holiday"><div class="kicker">Sky Helper [BETA]</div><h1>' + HELLO[phase()] + '</h1>';
+      el.innerHTML = '<img class="logo" src="' + LOGO + '" width="420" height="176" alt="SkyTailor Travel by SKT Holiday"><div class="kicker">Sky Helper [BETA]</div><h1>' + HELLO[phase()] + '</h1>';
     } else {
-      el.innerHTML = '<button class="back" data-go="home" aria-label="กลับหน้าแรก">' + I.back + '</button><div><div class="kicker">Sky Helper [BETA]</div><h1>' + TITLES[state.view] + '</h1></div><img class="logo small" src="' + LOGO + '" width="420" height="198" alt="SkyTailor Travel">';
+      el.innerHTML = '<button class="back" data-go="home" aria-label="กลับหน้าแรก">' + I.back + '</button><div class="ttl"><h1>' + TITLES[state.view] + '</h1><div class="kicker">Sky Helper [BETA]</div></div><span class="topsp" aria-hidden="true"></span>';
     }
+  }
+  /* SkyMate floats like iPhone AssistiveTouch: drag it anywhere, it snaps to the nearest side and stays there (Sun, 18 Dec 69) */
+  function mateInit(){
+    if (PAGE !== 'customer' || document.getElementById('skymate')) return;
+    var a = document.createElement('a'), MK = 'skytailor-skymate-pos', pos = null;
+    a.id = 'skymate'; a.className = 'mate'; a.href = LINE_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'SkyMate: ทักทีม SkyTailor ทาง LINE');
+    a.innerHTML = I.chat + '<span>SkyMate</span>';
+    document.body.appendChild(a);
+    try { pos = JSON.parse(localStorage.getItem(MK) || 'null'); } catch (e) { pos = null; }
+    function place(side, y){
+      var h = window.innerHeight, top = Math.max(70, Math.min(h - 170, y));
+      a.style.top = top + 'px'; a.style.bottom = 'auto';
+      a.style.left = side === 'l' ? '10px' : 'auto'; a.style.right = side === 'l' ? 'auto' : '10px';
+      pos = {side: side, y: top};
+    }
+    if (pos && (pos.side === 'l' || pos.side === 'r') && typeof pos.y === 'number') place(pos.side, pos.y);
+    var drag = null, moved = false;
+    a.addEventListener('pointerdown', function(e){
+      var r = a.getBoundingClientRect(); drag = {x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top}; moved = false;
+      try { a.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    a.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      if (!moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
+      moved = true; a.classList.add('drag');
+      a.style.left = (e.clientX - drag.dx) + 'px'; a.style.top = (e.clientY - drag.dy) + 'px'; a.style.right = 'auto'; a.style.bottom = 'auto';
+      e.preventDefault();
+    });
+    function end(e){
+      if (!drag) return;
+      if (moved) {
+        var r = a.getBoundingClientRect();
+        place(r.left + r.width / 2 < window.innerWidth / 2 ? 'l' : 'r', r.top);
+        try { localStorage.setItem(MK, JSON.stringify(pos)); } catch (x) {}
+      }
+      a.classList.remove('drag'); drag = null;
+    }
+    a.addEventListener('pointerup', end); a.addEventListener('pointercancel', end);
+    a.addEventListener('click', function(e){ if (moved) { e.preventDefault(); moved = false; } });
+    window.addEventListener('resize', function(){ if (pos) place(pos.side, pos.y); });
   }
   function renderTabs(){
     var nav = document.getElementById('tabsnav'), bar = document.getElementById('teambar');
@@ -505,10 +731,16 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
       bar.innerHTML = '<div class="seg" role="group" aria-label="หน้าของทีม"><button data-go="drop" aria-pressed="' + (state.view === 'drop') + '">วางไฟล์</button><button data-go="home" aria-pressed="' + (state.view !== 'drop') + '">ดูหน้าลูกค้า</button></div>';
     }
     var tl = tabList(), tb = document.getElementById('tabs');
-    tb.style.gridTemplateColumns = 'repeat(' + tl.length + ',1fr)';
-    tb.innerHTML = tl.map(function(v){
+    /* Home sits raised in the middle of the bar (Envato kit centre button; Sun 18 Dec 69: SkyMate floats instead) */
+    var others = tl.filter(function(v){ return v !== 'home'; }), half = Math.ceil(others.length / 2);
+    var order = others.slice(0, half).concat('home', others.slice(half));
+    var cells = order.map(function(v){
+      if (v === 'home') return '<button class="tab hometab" data-go="home"' + (state.view === 'home' ? ' aria-current="page"' : '') + '><span class="bub">' + I.home + '</span><span>' + NAMES.home + '</span></button>';
       return '<button class="tab' + (v === 'sos' ? ' sos' : '') + '" data-go="' + v + '"' + (state.view === v ? ' aria-current="page"' : '') + '>' + I[v] + '<span>' + NAMES[v] + '</span></button>';
-    }).join('');
+    });
+    nav.classList.add('withmate');
+    tb.style.gridTemplateColumns = 'repeat(' + cells.length + ',1fr)';
+    tb.innerHTML = cells.join('');
   }
   function linkTile(v, url, name, desc){
     return '<a class="tile" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="ico">' + I[v] + '</span><span><b>' + name + '</b><small>' + desc + '</small></span><span class="go">' + I.go + '</span></a>';
@@ -569,7 +801,8 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     var top = '';
     if (ph === 'before') {
       var ids = packItems(), done = ids.filter(function(id){ return state.ticks[id]; }).length;
-      top = '<div class="row"><span class="big num">' + countdown() + '</span>' +
+      var dl = Math.round((d - t) / 86400000);
+      top = '<div class="row">' + (dl > 0 ? '<span class="cd"><b>' + dl + '</b><span>วัน<br>ก่อนเดินทาง</span></span>' : '<span class="big num">' + countdown() + '</span>') +
         (ids.length ? '<button data-go="pack">เตรียมของแล้ว ' + done + '/' + ids.length + '</button>' : '') + '</div>' +
         (ids.length ? '<div class="bar" aria-hidden="true"><i style="width:' + Math.round(done / ids.length * 100) + '%"></i></div>' : '');
     } else if (ph === 'during' || ph === 'return') {
@@ -582,22 +815,79 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     }
     return '<div class="live">' + top + '</div>';
   }
+  /* big number on top (Sun's mix, 18 Dec 69): days to go before the trip, the day number during it */
+  /* English airline name keeps the 2-letter code from the Thai name, e.g. Sichuan Airlines (3U) (Sun, 18 Dec 69) */
+  function airName(T) {
+    if (!T.airlineEn) return T.airline;
+    var m = /\(([A-Z0-9]{2})\)/.exec(T.airline || '');
+    return m && T.airlineEn.indexOf('(') < 0 ? T.airlineEn + ' (' + m[1] + ')' : T.airlineEn;
+  }
+  function hero(ph){
+    var T = state.trip, d = departDate(), t = new Date(); t.setHours(0, 0, 0, 0);
+    var k = '<span class="k">ทริป' + esc(T.country || T.name || '') + 'ของคุณ</span>';
+    if (ph === 'before' && d) {
+      var dl = Math.round((d - t) / 86400000);
+      return '<section class="hero' + (T.photos.cover ? ' photo' : '') + '" aria-label="นับถอยหลัง"' + bg(T.photos.cover) + '>' + k + (dl > 0 ? '<span class="big num">' + dl + '</span><span class="u">วันก่อนเดินทาง</span>' : '<span class="big word">วันนี้</span><span class="u">ออกเดินทาง</span>') + '</section>';
+    }
+    if (ph === 'during' && d) {
+      var n = Math.round((t - d) / 86400000) + 1, len = Math.round((backDate() - d) / 86400000) + 1;
+      var ph = T.photos.days[n - 1] || T.photos.cover;     /* during the trip: today's photo */
+      return '<section class="hero' + (ph ? ' photo' : '') + '" aria-label="วันที่ของทริป"' + bg(ph) + '>' + k + '<span class="big num">' + n + '</span><span class="u">จาก ' + len + ' วันของทริป</span></section>';
+    }
+    return '';
+  }
+  function packRow(){
+    var ids = packItems(), done = ids.filter(function(id){ return state.ticks[id]; }).length;
+    if (!ids.length) return '';
+    var pc = Math.round(done / ids.length * 100);
+    return '<button class="packrow" data-go="pack" aria-label="เตรียมของ ' + done + ' จาก ' + ids.length + ' อย่าง"><span class="ring" style="--p:' + pc + '" aria-hidden="true"><span>' + done + '/' + ids.length + '</span></span>' +
+      '<span class="pt"><b>เตรียมของ</b><small>' + (done === ids.length ? 'ครบแล้ว พร้อมเดินทาง' : 'เตรียมแล้ว ' + done + ' จาก ' + ids.length + ' อย่าง') + '</small></span><span class="go" aria-hidden="true">' + I.go + '</span></button>';
+  }
+
+  /* flight number + take-off time under the ticket dates, from the tour's programme (Envato kit boarding pass, Sun 18 Dec 69) */
+  function fltLine(f){
+    if (!f || !f.no) return '';
+    var t = /(\d{1,2})[.:](\d{2})/.exec(f.time || '');
+    return '<small class="flt">' + esc(f.no) + (t ? '<i>' + t[1].padStart(2, '0') + '.' + t[2] + (/คืนวันแรก/.test(f.time) ? ' (+1)' : '') + '</i>' : '') + '</small>';
+  }
+  /* during the trip, home shows today's stops and tonight's hotel (Envato kit "Today Schedule", Sun 18 Dec 69) */
+  function todayBox(){
+    var T = state.trip, d0 = departDate(); if (!d0 || !T.days.length) return '';
+    var t = new Date(); t.setHours(0, 0, 0, 0); var i = Math.round((t - d0) / 86400000);
+    if (i < 0 || i >= T.days.length) return '';
+    var d = T.days[i], stops = d.places.slice(0, 4);
+    return '<section class="card today" aria-label="วันนี้"><div><p class="when">วันนี้ · Day ' + (i + 1) + '</p><h2>' + esc(d.title || 'วันที่ ' + (i + 1)) + '</h2></div>' +
+      (stops.length ? '<ol class="tdl">' + stops.map(function(p){
+        return '<li><span class="tt">' + (p.t ? esc(p.t.replace(/\s*น\.$/, '')) : (p.k === 'air' ? I.plane : I.pin)) + '</span><span class="tn">' + esc(p.n) + '</span></li>';
+      }).join('') + '</ol>' : '') +
+      '<button class="btn" data-today="' + i + '">' + I.trip + 'ดูโปรแกรมวันนี้ทั้งวัน</button></section>' +
+      (d.hotel ? '<section class="card stay"><div><p class="when">ที่พักคืนนี้</p><h3>' + esc(d.hotel) + '</h3>' + (d.hotelNote ? '<p class="sub">' + esc(d.hotelNote) + '</p>' : '') + '</div>' + mapLinks(d.hotelQ, d.hotelQ) + '</section>' : '');
+  }
   function home(){
     var T = state.trip, d = departDate(), ph = phase(), b = state.trip.back ? backDate() : null;
     var to = T.code3 ? '<span class="flag" aria-hidden="true">' + esc(T.flag) + '</span>' + T.code3 : esc(T.name);
-    return '' +
-    '<section class="ticket" aria-label="ทัวร์ที่จองไว้">' +
+    var mini = '<section class="ticket" aria-label="ทัวร์ที่จองไว้"><button class="tk-mini" data-act="tk" aria-expanded="false" aria-label="ดูตั๋วฉบับเต็ม">' +
+        '<span class="codes">THA' + I.plane + (T.code3 ? '<span class="flag" aria-hidden="true">' + esc(T.flag) + '</span>' + T.code3 : esc(T.name)) + '</span>' +
+        '<span class="d">ไป<b>' + (d ? thDate(d, false) : 'ยังไม่ระบุ') + '</b></span>' +
+        '<span class="t">' + esc(T.title || T.country || '') + (T.len ? ' · ' + T.len + ' วัน' : '') + '</span>' +
+        '<span class="more" aria-hidden="true"><i class="chev"></i></span></button>' +
+        (ph === 'before' || ph === 'during' ? '' : liveStrip(ph)) + '</section>';
+    return '' + hero(ph) + (!state.tkOpen ? mini :
+    '<section class="ticket open" aria-label="ทัวร์ที่จองไว้">' +
       '<div class="ticket-head"><span>บัตรทริปของคุณ</span><span class="tag">' + tagText() + '</span></div>' +
       '<div class="route"><span class="end">THA<small>ไทย</small></span><span class="path">' + I.plane + '</span>' +
         '<span class="end to">' + to + '<small>' + (T.code3 ? esc(T.country) : 'ปลายทาง') + (T.len ? ' · ' + T.len + ' วัน' : '') + '</small></span></div>' +
       (T.title ? '<h2 class="tt">' + esc(T.title) + '</h2>' : (T.country ? '' : (T.sub ? '<p class="sub">' + esc(T.sub) + '</p>' : ''))) +
       '<div class="stitch"></div>' +
-      '<div class="stub"><div><span>ไป</span><b>' + (d ? thDate(d, false) : 'ยังไม่ระบุ') + '</b></div>' +
-        (b ? '<div><span>กลับ</span><b>' + thDate(b, false) + '</b></div>' : '') +
-        (T.airline ? '<div><span>สายการบิน</span><b>' + esc(T.airline) + '</b></div>' : '') + '</div>' +
-      liveStrip(ph) +
-    '</section>' + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
+      '<div class="stub"><div><span>ไป</span><b>' + (d ? thDate(d, false) : 'ยังไม่ระบุ') + '</b>' + fltLine(T.flights[0]) + '</div>' +
+        (b ? '<div><span>กลับ</span><b>' + thDate(b, false) + '</b>' + (T.flights.length > 1 ? fltLine(T.flights[T.flights.length - 1]) : '') + '</div>' : '') +
+        (T.airlineEn || T.airline ? '<div><span>สายการบิน</span><b>' + esc(airName(T)) + '</b></div>' : '') + '</div>' +
+      '<div class="barcode" aria-hidden="true"></div>' +
+      '<button class="tk-fold" data-act="tk" aria-expanded="true" aria-label="ย่อตั๋ว"><i class="chev up" aria-hidden="true"></i></button>' +
+      (ph === 'before' || ph === 'during' ? '' : liveStrip(ph)) +
+    '</section>') + (ph === 'before' ? packRow() : '') + (ph === 'during' ? todayBox() : '') + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
     /* no tiles here: the bottom tabs already go to โปรแกรม / เตรียมตัว / นัดพบ (Sun, 17 Dec 69) */
+    (T.photos.cover ? photoCredit(T) : '') +
     (PAGE === 'customer' ? offlineLine() + instSection()
      : '<button class="btn" data-act="line">ถามทีม SkyTailor ทาง LINE</button>') +
     (state.lineNote ? '<p class="note box" role="status">ปุ่มนี้ยังเป็นตัวอย่าง ในของจริงจะเปิดแชต LINE ของ SkyTailor</p>' : '') +
@@ -693,7 +983,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     var a = '';
     if (q) a += '<a class="mlink" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">' + I.pin + 'Google Maps</a>';
     if (q && isIOS()) a += '<a class="mlink" href="https://maps.apple.com/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">' + I.pin + 'Apple Maps</a>';
-    if (en) a += '<a class="mlink" href="https://www.tripadvisor.co.th/Search?q=' + encodeURIComponent(en) + '" target="_blank" rel="noopener">' + I.owl + 'TripAdvisor</a>';
+    if (en) a += '<a class="mlink" href="https://www.tripadvisor.com/Search?q=' + encodeURIComponent(en) + '" target="_blank" rel="noopener">' + I.owl + 'TripAdvisor</a>';
     return a ? '<div class="mlinks">' + a + '</div>' : '';
   }
   /* the whole day as one Google Maps route (start, stops, end; Google takes up to 9 stops in between) */
@@ -715,25 +1005,59 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
         '<p class="note">' + (inapp ? 'เปิดจากไอคอน Sky Helper บนหน้าจอ แอปจะบันทึกไฟล์ไว้ให้เอง' : 'แอปกำลังบันทึกไฟล์ไว้ให้ เปิดหน้านี้ตอนมีเน็ตสักครู่') + '</p>') +
     '</section>';
   }
+  /* one line under the day title (Sun's Pinterest pick "Day 3: Scenic Views · 12 km · 9h"): stops · total ride · hotel */
+  function daySum(d){
+    var stops = d.places.filter(function(p){ return p.k !== 'air'; }).length, mins = 0;
+    d.places.forEach(function(p){
+      var h = /(\d+)\s*ชั่วโมง/.exec(p.ride || ''), m = /(\d+)\s*นาที/.exec(p.ride || '');
+      mins += (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0);
+    });
+    var out = [];
+    if (stops) out.push('<span>' + I.pin + stops + ' จุด</span>');
+    if (mins) out.push('<span>' + I.car + 'นั่งรถรวม ~' + (mins >= 60 ? Math.floor(mins / 60) + ' ชม.' : '') + (mins % 60 ? ' ' + (mins % 60) + ' นาที' : '') + '</span>');
+    return out.length ? '<p class="sum">' + out.join('') + '</p>' : '';
+  }
+  /* all days on one rail, tap a day to open it (Envato kit "Your Itinerary", Sun 18 Dec 69) */
+  function thShort(dt){ return dt.getDate() + ' ' + MONTHS[dt.getMonth()]; }
+  function overview(T){
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    return '<ol class="ovl" aria-label="ภาพรวมทุกวัน">' + T.days.map(function(d, i){
+      var dt = dayDate(i), cls = dt ? (dt < today ? 'done' : (+dt === +today ? 'today' : '')) : '';
+      var stops = d.places.filter(function(p){ return p.k !== 'air'; }), show = stops.slice(0, 4);
+      return '<li class="' + cls + '"><span class="rail" aria-hidden="true"><b>' + (cls === 'done' ? I.tick : i + 1) + '</b><i></i></span>' +
+        '<button class="ovd' + (T.photos.days[i] ? ' hasph' : '') + '" data-day="' + i + '"><span class="ovt"><p class="when">Day ' + (i + 1) + (dt ? ' · ' + thDate(dt, false) : '') + (cls === 'today' ? ' · วันนี้' : '') + '</p>' +
+        '<h3>' + esc(d.title || 'วันที่ ' + (i + 1)) + '</h3>' +
+        (show.length ? '<ul>' + show.map(function(p){ return '<li><span>' + esc(p.n) + '</span></li>'; }).join('') + '</ul>' : '') +
+        (stops.length > 4 ? '<span class="more">+ อีก ' + (stops.length - 4) + ' จุด</span>' : '') + '</span>' +
+        (T.photos.days[i] ? '<span class="ph"' + bg(T.photos.days[i]) + ' aria-hidden="true"></span>' : '') + '</button></li>';
+    }).join('') + '</ol>' + pdfCard(T) + photoCredit(T);
+  }
   function trip(){
     var T = state.trip;
     if (!T.days.length) return '<section class="card"><h2>' + esc(T.name) + '</h2><p class="sub">โปรแกรมทัวร์ทั้งหมด แต่ละวันไปที่ไหน กินอะไร พักที่ไหน อยู่ในไฟล์นี้</p></section>' +
       (T.prog || T.pdf ? pdfCard(T) : '<p class="note box" data-i="info">ยังไม่มีโปรแกรมรายวันของทริปนี้</p>');
-    var n = Math.min(state.day, T.days.length - 1), d = T.days[n], dt = dayDate(n), last = n === T.days.length - 1, k = 0;
-    var meals = [['เช้า', d.meals.b], ['กลางวัน', d.meals.l], ['เย็น', d.meals.d]].filter(function(m){ return m[1]; });
-    return '' +
-    '<div class="chips" role="group" aria-label="เลือกวัน">' + T.days.map(function(_, i){
+    var chips = '<div class="chips" role="group" aria-label="เลือกวัน"><button class="chip" id="daychipov" data-day="-1" aria-pressed="' + (state.day < 0) + '">ภาพรวม</button>' + T.days.map(function(_, i){
       var di = dayDate(i);
-      return '<button class="chip" id="daychip' + i + '" data-day="' + i + '" aria-pressed="' + (i === n) + '">วันที่ ' + (i + 1) + (di ? ' · ' + di.getDate() + ' ' + MONTHS[di.getMonth()] : '') + '</button>';
-    }).join('') + '</div>' +
+      return '<button class="chip" id="daychip' + i + '" data-day="' + i + '" aria-pressed="' + (i === state.day) + '" aria-label="วันที่ ' + (i + 1) + '">Day ' + (i + 1) + (di ? ' · ' + di.getDate() + ' ' + MONTHS[di.getMonth()] : '') + '</button>';
+    }).join('') + '</div>';
+    var b0 = T.back ? backDate() : null, d0 = departDate();
+    var head = '<section class="trhead"><div><h2>' + esc(T.title || T.name) + '</h2><p>' + (d0 ? thShort(d0) + (b0 ? ' – ' + thShort(b0) : '') : '') + (T.len ? ' · <b>' + T.len + ' วัน</b>' : '') + '</p></div>' +
+      (T.photos.cover ? '<span class="ph"' + bg(T.photos.cover) + ' role="img" aria-label="ภาพปลายทาง"></span>' : '') + '</section>';
+    chips = head + chips;
+    if (state.day < 0) return chips + overview(T);
+    var n = Math.min(state.day, T.days.length - 1), d = T.days[n], dt = dayDate(n), last = n === T.days.length - 1, k = 0;
+    var today = new Date(); today.setHours(0, 0, 0, 0); var past = !!(dt && dt < today);
+    var meals = [['เช้า', d.meals.b], ['กลางวัน', d.meals.l], ['เย็น', d.meals.d]].filter(function(m){ return m[1]; });
+    return chips +
+    (T.photos.days[n] ? '<div class="dayph"' + bg(T.photos.days[n]) + ' role="img" aria-label="ภาพของวันนี้"></div>' : '') +
     '<section class="card dayhead">' +
-      '<div><p class="when">วันที่ ' + (n + 1) + (dt ? ' · ' + thDate(dt, false) : '') + '</p>' +
-      '<h2>' + esc(d.title || 'วันที่ ' + (n + 1)) + '</h2></div>' +
-      (d.places.length ? '<ol class="route">' + d.places.map(function(p){
+      '<div><p class="when">Day ' + (n + 1) + (dt ? ' · ' + thDate(dt, false) : '') + '</p>' +
+      '<h2>' + esc(d.title || 'วันที่ ' + (n + 1)) + '</h2>' + daySum(d) + '</div>' +
+      (d.places.length ? '<ol class="dayroute">' + d.places.map(function(p){
         var air = p.k === 'air'; if (!air) k++;
-        return (p.ride ? '<li class="ride">' + I.car + esc(p.ride) + '</li>' : '') +
-          '<li class="stop"><span class="n' + (air ? ' air' : '') + '">' + (air ? I.plane : k) + '</span><div>' +
-          (p.t || p.k ? '<p class="st">' + (p.t ? '<b>' + esc(p.t) + '</b>' : '') + (p.k ? '<span class="kind">' + KIND[p.k] + '</span>' : '') + '</p>' : '') +
+        return (p.ride ? '<li class="ride"><span class="tm"></span><span class="rt">' + I.car + esc(p.ride) + '</span></li>' : '') +
+          '<li class="stop' + (past ? ' done' : '') + '"><span class="tm">' + (past ? I.tick : '') + (p.t ? esc(p.t.replace(/\s*น\.$/, '')) : (air ? '' : '<span class="k">จุดที่ ' + k + '</span>')) + (air ? I.plane : '') + '</span><div>' +
+          (p.k ? '<p class="st"><span class="kind">' + KIND[p.k] + '</span></p>' : '') +
           '<h3>' + esc(p.n) + '</h3>' + (p.en ? '<p class="en">' + esc(p.en) + '</p>' : '') +
           (p.note ? '<p class="pn">' + esc(p.note) + '</p>' : '') + mapLinks(p.q, air ? '' : p.en) + '</div></li>';
       }).join('') + '</ol>' : '') +
@@ -746,8 +1070,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     (n === 0 ? '<button class="btn" data-go="meet">' + I.meet + 'ดูจุดนัดพบวันเดินทาง</button>' : '') +
     '<div class="pair"><button class="btn" data-day="' + (n - 1) + '"' + (n === 0 ? ' disabled' : '') + '>วันก่อนหน้า</button>' +
     '<button class="btn main" data-day="' + (n + 1) + '"' + (last ? ' disabled' : '') + '>วันถัดไป</button></div>' +
-    pdfCard(T) +
-    '<p class="note box" data-i="info">สรุปจากไฟล์โปรแกรมของผู้จัดทัวร์ ลำดับสถานที่อาจเปลี่ยนตามหน้างาน ร้านอาหารผู้จัดทัวร์ไม่ระบุชื่อ' + (d.hotel ? ' โรงแรมอาจเป็นโรงแรมระดับเดียวกัน' : '') + '</p>';
+    '<p class="note box" data-i="info">สรุปจากไฟล์โปรแกรมของผู้จัดทัวร์ ลำดับสถานที่อาจเปลี่ยนตามหน้างาน ร้านอาหารผู้จัดทัวร์ไม่ระบุชื่อ' + (d.hotel ? ' โรงแรมอาจเป็นโรงแรมระดับเดียวกัน' : '') + '</p>' + (T.photos.days[n] ? photoCredit(T) : '');
   }
 
   function packItems(){
@@ -1060,9 +1383,9 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   function render(keepScroll){
     renderTop(); renderTabs();
     document.getElementById('view').innerHTML = RENDER[state.view]() +
-      (PAGE === 'customer' ? '<a class="mate" href="' + LINE_URL + '" target="_blank" rel="noopener" aria-label="SkyMate: ทักทีม SkyTailor ทาง LINE">' + I.chat + '<span>SkyMate</span></a>' : '') + sosCard() + showBig();
+      sosCard() + showBig();
     if (!keepScroll) window.scrollTo(0, 0);
-    if (state.view === 'trip') { var c = document.getElementById('daychip' + state.day); if (c && c.scrollIntoView) c.scrollIntoView({block:'nearest', inline:'center'}); }
+    if (state.view === 'trip') { var c = document.getElementById(state.day < 0 ? 'daychipov' : 'daychip' + state.day); if (c && c.scrollIntoView) c.scrollIntoView({block:'nearest', inline:'center'}); }
   }
   function go(v){
     if (VIEWS.indexOf(v) < 0) v = START;
@@ -1080,7 +1403,8 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
     if (d.go) { go(d.go); return; }
     if (d.show !== undefined) { state.show = d.show; render(true); return; }
     if (d.card !== undefined) { state.card = d.card; render(true); if (d.card) { var sh = document.querySelector('.sheet-in'); if (sh) sh.scrollTop = 0; } return; }
-    if (d.day !== undefined) { var n = +d.day; if (n >= 0 && n < state.trip.days.length) { state.day = n; render(true); } return; }
+    if (d.today !== undefined) { state.day = +d.today; go('trip'); return; }
+    if (d.day !== undefined) { var n = +d.day; if (n >= -1 && n < state.trip.days.length) { var fromOv = state.day < 0 && n >= 0; state.day = n; render(!fromOv); } return; }
     if (d.tick) { state.ticks[d.tick] = !state.ticks[d.tick]; save(); render(true); var again = document.getElementById('chk-' + d.tick); if (again) again.focus({preventScroll:true}); return; }
     if (d.act === 'install') {
       var e = INST.evt; if (!e) return;
@@ -1094,6 +1418,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
       try { navigator.clipboard.writeText(pageUrl()).then(function(){ fin('ok'); }, function(){ fin('fail'); }); } catch (x) { fin('fail'); }
       return;
     }
+    if (d.act === 'tk') { state.tkOpen = !state.tkOpen; render(true); var tb = document.querySelector('[data-act="tk"]'); if (tb) tb.focus({preventScroll:true}); return; }
     if (d.act === 'line') { state.lineNote = true; render(true); return; }
     if (d.rate) { var kv = d.rate.split('-'); fb[kv[0]] = +kv[1]; fbSave(); render(true); var sb = document.querySelector('[data-rate="' + d.rate + '"]'); if (sb) sb.focus({preventScroll:true}); return; }
     if (d.ok) { fb.ok = d.ok; fbSave(); render(true); return; }
@@ -1184,6 +1509,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
   var first = location.hash.slice(1);
   if (VIEWS.indexOf(first) >= 0 && (first !== 'sos' || state.trip.help)) state.view = first;
   render(false);
+  mateInit();
   /* keep this page on the phone for when there is no internet (sw.js sits next to the page on the site) */
   if (PAGE === 'customer' && location.protocol === 'https:' && 'serviceWorker' in navigator) {
     try {
