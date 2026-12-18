@@ -492,8 +492,11 @@ html.dark .tk-mini .t{color:var(--muted)}
 .tk-in .stitch{margin:14px -18px 0}
 .tk-in .barcode{margin-bottom:4px}
 .tk-tog{display:grid;place-items:center;align-self:center;width:64px;height:30px;margin:10px auto 0;border:0;background:transparent;color:var(--accent-ink);padding:0}
-.tk-tog .chev{transition:transform .32s ease;margin:-6px 0 0}
-.tcard.open .tk-tog .chev{transform:rotate(-135deg);margin:6px 0 0}
+.tcard{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.tcard.open{animation:none}   /* the old drop-in animation made the card jump up a little on every tap */
+.tk-tog{-webkit-tap-highlight-color:transparent;outline:none}
+.tk-tog .chev{margin:0;transform:translateY(-3px) rotate(45deg);transition:transform .32s ease}
+.tcard.open .tk-tog .chev{transform:translateY(3px) rotate(-135deg)}
 @media (prefers-reduced-motion:reduce){.tk-body,.tk-in,.tk-tog .chev{transition:none}}
 .barcode{opacity:.85;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px,var(--ink) 12px 13px,transparent 13px 16px)}
 html.lock,html.lock body{overflow:hidden}
@@ -1524,8 +1527,20 @@ html.lock,html.lock body{overflow:hidden}
     render(false);
   }
 
+  function tkToggle(tc){   /* no re-render: the card stays put and only its lower part slides */
+    if (!tc) return;
+    state.tkOpen = !state.tkOpen;
+    var bd = document.getElementById('tkbody'), tg = tc.querySelector('.tk-tog');
+    tc.classList.toggle('open', state.tkOpen);
+    if (bd) { if (state.tkOpen) bd.removeAttribute('aria-hidden'); else bd.setAttribute('aria-hidden', 'true'); }
+    if (tg) { tg.setAttribute('aria-expanded', String(state.tkOpen)); tg.setAttribute('aria-label', state.tkOpen ? 'ย่อ Travel card' : 'ดู Travel card ฉบับเต็ม'); tg.blur(); }
+  }
   document.addEventListener('click', function(ev){
     var k = ev.target.closest && ev.target.closest('a[data-keep]'); if (k) { keepPdf(); return; }
+    /* tap anywhere on the Travel card opens / closes it (Sun 18 Dec 69), except its links */
+    var tcd = ev.target.closest && ev.target.closest('.tcard');
+    var tbn = ev.target.closest && ev.target.closest('button');
+    if (tcd && !ev.target.closest('a') && (!tbn || tbn.classList.contains('tk-tog'))) { tkToggle(tcd); return; }
     var b = ev.target.closest('button'); if (!b || b.disabled) return;
     var d = b.dataset;
     if (d.go) { go(d.go); return; }
@@ -1548,14 +1563,6 @@ html.lock,html.lock body{overflow:hidden}
     if (d.act === 'copylink') {
       var fin = function(t){ INST.copied = t; render(true); };
       try { navigator.clipboard.writeText(pageUrl()).then(function(){ fin('ok'); }, function(){ fin('fail'); }); } catch (x) { fin('fail'); }
-      return;
-    }
-    if (d.act === 'tk') {   /* no re-render: the card stays put and only its lower part slides */
-      state.tkOpen = !state.tkOpen;
-      var tc = b.closest('.tcard'), bd = document.getElementById('tkbody');
-      if (tc) tc.classList.toggle('open', state.tkOpen);
-      if (bd) { if (state.tkOpen) bd.removeAttribute('aria-hidden'); else bd.setAttribute('aria-hidden', 'true'); }
-      b.setAttribute('aria-expanded', String(state.tkOpen)); b.setAttribute('aria-label', state.tkOpen ? 'ย่อ Travel card' : 'ดู Travel card ฉบับเต็ม');
       return;
     }
     if (d.act === 'line') { state.lineNote = true; render(true); return; }
