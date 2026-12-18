@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เกาหลี · SkyTailor</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="Sky Helper">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F3EFE1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* Layout idea: one phone-width column. The booked trip sits on a tailor's ticket (stitched dashed line),
+   three big one-job tiles sit under it, and every helper asks one thing per screen, answered by a tap. */
+:root{
+  /* One look by choice: the brand logo sits on near-black with gold and cream, so the page does too. */
+  --bg:#222222; --surface:#2C2C2B; --surface-2:#333331;
+  --ink:#FFFEEC; --muted:#B9B8AB; --line:#474743;
+  --accent:#C5A12D; --accent-ink:#D4B140; --accent-soft:#3B341D;
+  --btn-bg:#C5A12D; --btn-ink:#1C1C1C;
+  --good:#6FCFA6; --good-soft:#23372F;
+  --font-display:'Bai Jamjuree','IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans Thai','Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.25}
+.num{font-family:var(--font-display);font-variant-numeric:tabular-nums}
+
+.strip{background:#161616;color:var(--muted);border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;padding:8px 16px;text-align:center}
+.strip b{color:var(--accent)}
+.app{max-width:460px;margin:0 auto;padding:0 16px calc(150px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+
+.top{display:flex;align-items:center;gap:12px;padding-top:18px;min-height:62px}
+.top.home{flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px}
+.logo{display:block;height:104px;width:auto;margin-left:-14px}
+.logo.small{height:44px;margin:0 0 0 auto;flex:none}
+.kicker{font-family:var(--font-display);font-weight:600;letter-spacing:.12em;font-size:12.5px;color:var(--accent-ink)}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--accent-ink);text-transform:uppercase}
+.top h1{font-size:24px;font-weight:700}
+.back{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.back svg{width:22px;height:22px}
+
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px dashed var(--accent);color:var(--accent-ink);border-radius:4px;padding:0 7px;line-height:1.7;white-space:nowrap}
+
+/* the trip ticket */
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.ticket h2{font-size:30px;font-weight:700;letter-spacing:.01em}
+.ticket .sub{color:var(--muted)}
+.stitch{border-top:2px dashed var(--line);margin:2px -18px;position:relative}
+.stitch::before,.stitch::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.stitch::before{left:-10px}.stitch::after{right:-10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facts span{display:block;color:var(--muted);font-size:13px}
+.facts b{font-family:var(--font-display);font-size:19px;font-weight:600}
+.facts .count b{color:var(--accent-ink)}
+
+.ask{font-size:19px;font-weight:600}
+.tiles{display:flex;flex-direction:column;gap:12px}
+.tile{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;align-items:center;gap:14px;width:100%;min-height:84px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.tile:hover{border-color:var(--accent)}
+a.tile{color:inherit;text-decoration:none}
+a.btn{display:flex;text-align:center;text-decoration:none;color:var(--ink)}
+.ticket{border-top:3px solid var(--accent)}
+.tile .ico{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.tile .ico svg{width:28px;height:28px}
+.tile b{display:block;font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.3}
+.tile small{display:block;color:var(--muted);font-size:14.5px;line-height:1.45}
+.tile .go{color:var(--muted)}
+.tile .go svg{width:22px;height:22px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-family:var(--font-display);font-weight:600;font-size:17px;text-align:center}
+.btn.main{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.note{color:var(--muted);font-size:14px;line-height:1.5}
+.note.box{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+
+/* day plan */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:48px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-family:var(--font-display);font-weight:600;font-size:16px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.card h2{font-size:23px}
+.card .when{color:var(--muted);font-size:14.5px}
+.stops{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.stops li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.stops li:first-child{border-top:0;padding-top:0}
+.stops .part{font-family:var(--font-display);font-weight:600;color:var(--accent-ink);font-size:15px;padding-top:2px}
+.info{display:flex;flex-direction:column;gap:8px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:15.5px}
+.info div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
+.info span{color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* packing */
+.progress{display:flex;flex-direction:column;gap:6px}
+.progress .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress .bar i{display:block;height:100%;background:var(--good);border-radius:999px;transition:width .2s}
+.group h3{font-size:16px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.checks{display:flex;flex-direction:column;gap:8px}
+.check{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.check .boxmark{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.check .boxmark svg{width:18px;height:18px}
+.check[aria-checked="true"]{background:var(--good-soft);border-color:var(--good)}
+.check[aria-checked="true"] .boxmark{background:var(--good);border-color:var(--good);color:#1C1C1C}
+.check[aria-checked="true"] .txt{text-decoration:line-through;text-decoration-color:var(--good)}
+
+/* airport */
+.steps-dots{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
+.steps-dots i{width:28px;height:6px;border-radius:999px;background:var(--line)}
+.steps-dots i.on{background:var(--accent)}
+.choice{display:flex;flex-direction:column;gap:12px}
+.pick{width:100%;min-height:84px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.pick:hover{border-color:var(--accent)}
+.pick b{display:block;font-family:var(--font-display);font-size:20px;font-weight:600}
+.pick small{display:block;color:var(--muted);font-size:14.5px}
+.result{border-color:var(--accent)}
+.result .way{font-size:24px}
+.result ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+
+/* trip switch, join tour day, team screen */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{min-height:48px;border:0;border-radius:10px;background:transparent;text-align:center;font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink)}
+.places{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.places li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line);align-items:start}
+.places li:first-child{border-top:0;padding-top:0}
+.places .n{width:30px;height:30px;border-radius:50%;border:1px solid var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:15px}
+.more{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px}
+.team{border:1px dashed var(--accent);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.team h3{font-size:17px;color:var(--accent-ink)}
+.lbl{font-family:var(--font-display);font-weight:600;font-size:17px;display:block;margin-bottom:8px}
+textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;line-height:1.55;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+.err{color:#F3A892;font-weight:600}
+.okmsg{background:var(--good-soft);border:1px solid var(--good);border-radius:12px;padding:10px 14px;font-size:15px}
+
+.teambar{padding-top:12px}
+.teambar[hidden],.tabs[hidden]{display:none}
+
+/* bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px))}
+.tabs div{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{border:0;background:transparent;min-height:60px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;color:var(--muted);text-align:center}
+.tab svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--accent-ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* added for the real-document build */
+.info div{grid-template-columns:76px minmax(0,1fr)}
+.info b.none{color:var(--muted);font-weight:400}
+.know{display:flex;flex-direction:column;gap:10px}
+.know div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.know b{display:block;font-family:var(--font-display);font-weight:600;color:var(--accent-ink);font-size:15.5px}
+.know p{font-size:15.5px}
+.flights{display:flex;flex-direction:column;gap:8px}
+.flights div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;font-size:15.5px}
+.flights span{color:var(--muted)}
+.team ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15.5px}
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:170px;padding:20px;border:2px dashed var(--accent);border-radius:16px;background:var(--surface);text-align:center;cursor:pointer}
+.dropzone b{font-family:var(--font-display);font-size:19px;font-weight:600}
+.dropzone small{color:var(--muted);font-size:14.5px}
+.dropzone:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.dropzone input{position:absolute;opacity:0;width:1px;height:1px}
+.dropzone.off{border-color:var(--line);cursor:default;opacity:.6}
+.field{display:block;width:100%;min-height:54px;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.busy{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;font-size:15px}
+.or{color:var(--muted);font-size:14px;text-align:center}
+
+/* Sun's brief, 17 Dec 69: centered logo, greeting by trip phase, SkyMate contact circle, feedback */
+.top.home{align-items:center;text-align:center}
+.top.home .logo{margin:0 auto}
+.top.home h1{font-size:26px;margin-top:6px}
+.top.home .kicker{margin-top:2px}
+.star.emo{font-size:28px;line-height:1;padding:0}
+.star.emo[aria-pressed="true"]{transform:scale(1.08)}
+.ticket .air{color:var(--ink);font-size:15.5px}
+.ticket .air span{color:var(--muted)}
+.hello{background:var(--good-soft);border:1px solid var(--good);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.hello b{font-family:var(--font-display);font-size:18px}
+.mini svg{width:20px;height:20px;flex:none}
+.mini{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);font-weight:600;font-size:15px;text-decoration:none;min-height:44px}
+.mate{position:fixed;right:max(16px,calc(50% - 214px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;background:var(--btn-bg);color:var(--btn-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:5}
+.mate svg{width:26px;height:26px}
+.mate span{font-family:var(--font-display);font-weight:700;font-size:10.5px;line-height:1.1}
+.fb{display:flex;flex-direction:column;gap:14px}
+.rate{display:flex;flex-direction:column;gap:8px}
+.rate .lbl{margin:0;font-size:16px}
+.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.star{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-align:center;font-family:var(--font-display);font-weight:700;font-size:18px}
+.star[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+.rate small{color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.fb textarea{min-height:110px}
+
+/* boarding pass ticket (Sun, 17 Dec 69: "มันดูทื่อไป") */
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.route .end{font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1.15;letter-spacing:.04em}
+.route .end small{display:block;font-family:var(--font-body);font-weight:400;font-size:12.5px;letter-spacing:0;color:var(--muted);margin-top:2px}
+.route .end.to{text-align:right}
+.route .flag{font-size:20px;margin-right:4px}
+.route .path{position:relative;height:24px;display:grid;place-items:center}
+.route .path::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--accent)}
+.route .path svg{position:relative;width:24px;height:24px;color:var(--accent-ink);background:var(--surface);padding:0 3px;box-sizing:content-box}
+.ticket h2.tt{font-size:21px;font-weight:600;line-height:1.35}
+.stub{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px}
+.stub span{display:block;color:var(--muted);font-size:12.5px}
+.stub b{font-family:var(--font-display);font-size:16.5px;font-weight:600;line-height:1.3;display:block}
+.ticket .stitch{margin:4px -18px}
+.live{margin:4px -18px -18px;padding:14px 18px 16px;background:var(--accent-soft);border-top:1px solid var(--line);border-radius:0 0 16px 16px;display:flex;flex-direction:column;gap:8px}
+.live .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.live .big{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--accent-ink)}
+.live .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.live .bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.live button,.live a{border:1px solid var(--accent);background:transparent;color:var(--accent-ink);border-radius:999px;min-height:40px;padding:4px 14px;font-family:var(--font-display);font-weight:600;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.live .clock{color:var(--muted);font-size:14px}
+.live .clock b{color:var(--ink);font-family:var(--font-display)}
+
+
+/* "can't reach anyone" card (Sun, 17 Dec 69): big tap-to-call buttons, a card to show a driver, offline */
+.sos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.call{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:76px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);text-decoration:none}
+.call b{font-family:var(--font-display);font-size:28px;font-weight:700;line-height:1.15;color:var(--accent-ink)}
+.call span{color:var(--muted);font-size:14.5px}
+.call.wide{width:100%}
+.call.hot{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.call.hot b{color:var(--btn-ink);font-size:22px}.call.hot span{color:#3a3220}
+.card h3{font-family:var(--font-display);font-size:18px;color:var(--ink)}
+.office .addr{font-size:15px;color:var(--muted)}
+.says{display:flex;flex-direction:column;gap:8px}
+.say{display:block;width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+.say b{display:block;font-size:21px;font-weight:600;line-height:1.35}
+.say span{color:var(--muted);font-size:14.5px}
+.cases{display:flex;flex-direction:column;gap:8px}
+.case{border:1px solid var(--line);border-radius:14px;background:var(--surface-2);overflow:hidden}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:10px 16px;background:none;border:0;color:var(--ink);font-size:17px;font-weight:600;text-align:left}
+.case-head i{flex:none;width:10px;height:10px;border-right:2.5px solid var(--accent-ink);border-bottom:2.5px solid var(--accent-ink);transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+.case-head[aria-expanded="true"] i{transform:translateY(3px) rotate(225deg)}
+.case-body{display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}
+.case-body ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.5}
+.case-body .say{background:var(--surface)}
+/* Day by day, Wanderlog style (Sun 18 Dec 69): numbered stops, ride time between, map + TripAdvisor per place */
+.dayhead .sub{color:var(--muted);font-size:14.5px}
+.dayroute{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;align-self:stretch;width:100%}
+.dayroute .ride:first-child{padding-top:0}
+.dayroute .ride:first-child+.stop{border-top:0;padding-top:2px}
+.dayroute .stop{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.dayroute .stop:first-child{border-top:0;padding-top:2px}
+.dayroute .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1d1a12;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:15px}
+.dayroute .n.air{background:var(--surface-2);color:var(--accent-ink);border:1px solid var(--accent)}
+.dayroute .st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:0 0 2px}
+.dayroute .st b{color:var(--accent-ink);font-weight:600}
+.dayroute .kind{border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.6}
+.dayroute h3{font-family:var(--font-display);font-size:18px;line-height:1.35;margin:0;color:var(--ink)}
+.dayroute .en{font-size:13.5px;color:var(--muted);margin:0}
+.dayroute .pn{font-size:15px;margin:4px 0 0}
+.dayroute .ride{display:flex;align-items:center;gap:8px;padding:2px 0 10px 46px;color:var(--muted);font-size:13.5px}
+.dayroute .n svg{width:16px;height:16px}
+.dayroute .ride svg{width:16px;height:16px;flex:none}
+.mlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mlink{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
+.mlink svg{width:15px;height:15px;flex:none;color:var(--accent-ink)}
+.meals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.meals div{background:var(--surface-2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.meals span{color:var(--muted);font-size:12.5px}
+.stay h3{font-family:var(--font-display);font-size:17px;margin:0}
+.stay .when{margin:0}
+/* Sun's mix, 18 Dec 69 (3 layouts, same SkyTailor colours): home = big countdown + small cream ticket that
+   opens into the full boarding pass; day view = time column on the left. */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:2px 0 0}
+.hero .k{font-size:13px;letter-spacing:.14em;color:var(--accent-ink)}
+.hero .big{font-family:var(--font-display);font-weight:600;font-size:108px;line-height:.95;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.hero .big.word{font-size:44px;line-height:1.2;padding:10px 0 4px}
+.hero .u{font-size:16px;color:var(--muted)}
+.ticket{--ink:#222222;--muted:#6E6858;--line:#DDD4BC;--surface:#F7F1DF;--accent-ink:#8C6F12;--accent-soft:#EFE5C6;
+  background:var(--surface);color:var(--ink);border:0;border-top:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ticket .route .end{font-weight:600;font-size:34px;letter-spacing:.06em}
+.ticket .route .end small{font-size:12px;letter-spacing:.08em}
+.ticket .route .path::before{border-top:1.5px dashed var(--accent)}
+.ticket .tag{border-color:var(--accent-ink)}
+.ticket h2.tt{font-weight:500;font-size:20px}
+.ticket .stub span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.ticket .stub b{font-weight:500}
+.ticket .stitch::before,.ticket .stitch::after{border:0}
+.ticket.open{animation:tkdrop .28s ease-out}
+@keyframes tkdrop{from{opacity:.4;transform:translateY(-10px) scaleY(.96);transform-origin:top}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ticket.open{animation:none}}
+.tk-mini{width:100%;text-align:left;background:transparent;border:0;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:16px 18px;color:var(--ink);font:inherit}
+.tk-mini .codes{font-family:var(--font-display);font-weight:600;font-size:26px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.tk-mini .codes svg{width:20px;height:20px;color:var(--accent-ink)}
+.tk-mini .flag{font-size:18px}
+.tk-mini .d{font-size:12px;color:var(--muted);text-align:right;line-height:1.35;letter-spacing:.06em}
+.tk-mini .d b{display:block;color:var(--ink);font-size:15px;letter-spacing:0;font-family:var(--font-display);font-weight:600}
+.tk-mini .t{font-size:15px;color:#4d483c}
+.tk-mini{padding-bottom:0}
+.tk-mini .more{grid-column:1/-1;justify-self:center;display:grid;place-items:center;width:44px;height:22px;margin:28px 0 -16px;color:var(--accent-ink)}
+.tk-fold{display:flex;justify-content:center;align-items:center;align-self:center;width:64px;margin:18px 0 -16px;min-height:22px;border:0;background:transparent;color:var(--accent-ink);font:inherit;font-size:13.5px;font-weight:600}
+.chev{display:inline-block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-5px 0 0}
+.chev.up{transform:rotate(-135deg);margin:5px 0 0}
+.barcode{height:24px;margin-top:2px;border-radius:2px;opacity:.7;
+  background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 8px,#222 8px 11px,transparent 11px 12px,#222 12px 13px,transparent 13px 16px)}
+.live{border-top:1px dashed var(--line)}
+.packrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);font:inherit}
+.packrow b{font-family:var(--font-display);font-weight:600;white-space:nowrap}
+.packrow .bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.packrow .bar i{display:block;height:100%;background:var(--accent)}
+.packrow span{color:var(--accent-ink);font-weight:600;white-space:nowrap}
+.chips{gap:8px}
+.chip{min-height:42px;padding:4px 14px;font-weight:500;font-size:14.5px}
+.chip[aria-pressed="true"]{background:#F7F1DF;color:#222;border-color:#F7F1DF}
+.dayhead{background:transparent;border:0;padding:0}
+.dayhead h2{font-weight:600}
+.dayhead .sum{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13.5px;margin-top:6px}
+.dayhead .sum span{display:inline-flex;align-items:center;gap:6px}
+.dayhead .sum svg{width:15px;height:15px;color:var(--accent-ink)}
+.dayroute .stop,.dayroute .ride{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:0;border-top:0}
+.dayroute .tm{border-right:1.5px solid var(--accent);padding:3px 12px 18px 0;text-align:right;color:var(--accent-ink);font-family:var(--font-display);font-weight:600;font-size:15px;line-height:1.3;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.dayroute .tm svg{width:16px;height:16px}
+.dayroute .tm .k{font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--muted)}
+.dayroute .stop>div{padding-bottom:18px}
+.dayroute .ride .tm{padding-bottom:12px}
+.dayroute .ride .rt{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;padding-bottom:12px}
+.dayroute .ride .rt svg{width:16px;height:16px;flex:none}
+.dayroute .stop:last-child .tm{border-right-color:transparent}
+.dayroute .mlinks,.stay .mlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dayroute .mlink,.stay .mlink{flex-direction:column;gap:3px;min-height:54px;padding:6px 2px;border-radius:14px;font-size:12px;white-space:nowrap}
+.dayroute .mlink svg,.stay .mlink svg{width:17px;height:17px}
+.dayroute h3{font-weight:600}
+.dayroute .done .tm{color:var(--muted)}
+/* Envato kit ideas (Sun 18 Dec 69 "this one is great"): pack ring, day overview timeline, SkyMate in the tab bar */
+.packrow{gap:14px;min-height:72px;padding:10px 16px 10px 12px}
+.packrow .ring{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.packrow .ring span{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--accent-ink);font-family:var(--font-display);font-weight:600;font-size:13px}
+.packrow .pt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.packrow .pt small{color:var(--muted);font-size:13px;font-weight:400}
+.packrow .go{display:flex;color:var(--muted)}
+.packrow .go svg{width:18px;height:18px}
+.ovl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ovl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}
+.ovl .rail{display:flex;flex-direction:column;align-items:center}
+.ovl .rail b{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1d1a12;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:15px;flex:none}
+.ovl .rail i{flex:1;width:1.5px;background:var(--accent);opacity:.5;margin:4px 0}
+.ovl li:last-child .rail i{visibility:hidden}
+.ovl .rail b svg{width:16px;height:16px}
+.ovl .done .rail b{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.ovl .today .rail b{box-shadow:0 0 0 4px rgba(197,161,45,.25)}
+.ovd{width:100%;margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px}
+.ovd .when{margin:0}
+.ovd h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:17px;line-height:1.35}
+.ovd ul{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.ovd li{display:flex;gap:6px;align-items:baseline;color:var(--muted);font-size:13.5px;line-height:1.4;min-width:0}
+.ovd li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
+.ovd li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovd .more{color:var(--accent-ink);font-size:13px;font-weight:600}
+.tabs.withmate div{align-items:end}
+.tab.matetab{color:var(--accent-ink);font-weight:600;text-decoration:none;justify-content:flex-end}
+.tab.matetab .bub{width:58px;height:58px;margin-top:-30px;margin-bottom:2px;border-radius:50%;background:var(--btn-bg);color:var(--btn-ink);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.4);border:4px solid var(--surface)}
+.tab.matetab .bub svg{width:26px;height:26px}
+.stub .flt{display:block;margin-top:2px;color:var(--accent-ink);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.stub .flt i{display:block;font-style:normal;font-weight:400;color:var(--muted)}
+.today .tdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.today .tdl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.today .tdl li:first-child{border-top:0;padding-top:2px}
+.today .tt{color:var(--accent-ink);font-family:var(--font-display);font-weight:600;font-size:15px;display:flex}
+.today .tt svg{width:17px;height:17px}
+.today .tn{font-size:15px;line-height:1.4}
+.tab.hometab{text-decoration:none;justify-content:flex-end;color:#222}
+.tab.hometab .bub{width:58px;height:58px;margin-top:-30px;margin-bottom:2px;border-radius:50%;background:#222;color:#E2BE48;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.3);border:4px solid #FFFFFF}
+.tab.hometab .bub svg{width:26px;height:26px}
+.tab.hometab[aria-current="page"] .bub{background:#C5A12D;color:#222}
+.tab.hometab[aria-current="page"] .bub svg,.tab.hometab .bub svg{color:inherit}
+.mate{position:fixed;right:10px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:rgba(34,34,34,.92);color:#E2BE48;
+  box-shadow:0 8px 20px rgba(0,0,0,.28);z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;transition:left .2s,right .2s,top .2s,transform .15s}
+.mate span{color:#FFFEEC;font-size:9.5px}
+.mate.drag{transition:none;transform:scale(1.08);opacity:.9}
+/* ช่วยด่วน as tiles + one flashcard at a time (Sun 18 Dec 69: less scrolling, no repeats) */
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 8px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:15px;font-weight:600;line-height:1.3;text-align:center}
+.topic .ic{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:23px;line-height:1}
+.sheet{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;border-top:3px solid var(--accent);padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.sheet-top{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:12px}
+.sheet-top .ic{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:23px;line-height:1}
+.sheet-top h2{font-size:21px;margin:0}
+.sheet-top button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;display:grid;place-items:center}
+.sheet ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.sheet .count{text-align:center;color:var(--muted);font-size:13.5px;margin:0}
+/* good-to-know cards side by side, swipe sideways */
+.know{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.know::-webkit-scrollbar{display:none}
+.know div{scroll-snap-align:start}
+.showbig{position:fixed;inset:0;z-index:20;background:#FFFEF5;color:#111;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));overflow:auto}
+.showbig .zh{font-size:40px;font-weight:700;line-height:1.35;word-break:break-all}
+.showbig .en{font-size:20px;line-height:1.45}
+.showbig .th{font-size:16px;color:#555}
+.showbig button{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:1px solid #bbb;background:#fff;color:#111;font-size:26px;text-align:center}
+.tab.sos{color:#F3A892}
+.tab.sos[aria-current="page"]{color:#F3A892}
+
+/* icons in front of notes and buttons (Nina, 17 Dec 69) */
+/* install helper (Sun, 17 Dec 69: "make it easier for them") */
+.inst{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.inst-head{display:flex;align-items:center;gap:12px}
+.inst-head img{width:52px;height:52px;border-radius:12px;flex:none;border:1px solid var(--line)}
+.inst-head b{display:block;font-family:var(--font-display);font-weight:600;font-size:17px;line-height:1.35}
+.inst-head span{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.inst-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.inst-steps li{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.45}
+.inst-steps .n{width:26px;height:26px;border-radius:50%;border:1px solid var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:14px;flex:none}
+.inst-steps .ic{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.inst-steps .ic svg{width:22px;height:22px;display:block}
+.inst-steps q{quotes:"“" "”";font-weight:600;color:var(--ink)}
+.inst .small{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0;text-align:center}
+.inst .done{display:flex;align-items:center;gap:10px;color:var(--good);font-weight:600}
+.kept{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;color:var(--good);font-size:14.5px;font-weight:600}
+.kept svg{width:20px;height:20px;flex:none}
+.inst .done svg{width:22px;height:22px;flex:none}
+.inst .url{font-size:13px;word-break:break-all;background:var(--surface-2);border-radius:8px;padding:8px 10px;user-select:all;-webkit-user-select:all}
+.note.box[data-i]{position:relative;padding-left:46px}
+.note.box[data-i]::before{content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:21px;height:21px;background:var(--accent-ink);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.note.box[data-i="doc"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013h6M9%2017h4%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="down"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%204v11M7%2010l5%205%205-5M5%2020h14%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="info"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%2011v6M12%207.5h.01%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="phone"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%2210%22%20height%3D%2218%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M11%2018h2%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="clock"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="chat"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v11H9l-5%204z%22%2F%3E%3Cpath%20d%3D%22M8%209.5h8M8%2012.5h5%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="warn"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l9%2016H3z%22%2F%3E%3Cpath%20d%3D%22M12%2010v4M12%2017h.01%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="pin"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s-6.5-5.6-6.5-10.5a6.5%206.5%200%200%201%2013%200C18.5%2015.4%2012%2021%2012%2021z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210.5%22%20r%3D%222.3%22%2F%3E%3C%2Fsvg%3E")}
+.note.box[data-i="bag"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M9%207V5a2%202%200%200%201%202-2h2a2%202%200%200%201%202%202v2%22%2F%3E%3C%2Fsvg%3E")}
+.btn svg{width:22px;height:22px;flex:none}
+
+
+/* ===== Kit look (Sun 18 Dec 69: Envato "AI Travel Planner" kit's styles, layout, menu and pictures, in SkyTailor colours).
+   Their pale green page -> cream, their white cards -> white, their deep green -> charcoal, highlights -> gold. ===== */
+:root{--bg:#F3EFE1;--surface:#FFFFFF;--surface-2:#FAF6EA;--ink:#222222;--muted:#77715F;--line:#E5DDC6;
+  --accent:#C5A12D;--accent-ink:#8C6F12;--accent-soft:#F4EBCD;--btn-bg:#222222;--btn-ink:#FFFEEC;--good:#3E8C68;--good-soft:#E4F2EA;color-scheme:light}
+body{background:var(--bg)}
+.strip{background:#222;color:#E9E4D0}
+.card,.tile,.check,.ovd,.packrow,.note.box{border-color:transparent;box-shadow:0 2px 12px rgba(34,34,34,.06)}
+.card,.ovd{border-radius:22px}
+.card.dayhead{background:var(--surface);padding:20px 18px}
+h1,h2,h3,.when,.kicker{text-wrap:balance}
+p,li,.pn,.sub,.note{text-wrap:pretty}
+#view{overflow-wrap:break-word}
+.dayroute h3{font-size:17px}
+.ib svg{width:17px;height:17px;vertical-align:-3px;color:var(--accent-ink)}
+.top.home{position:relative}
+.top.home .themebtn{position:absolute;top:10px;right:0;width:44px;height:44px}
+.themebtn svg{width:21px;height:21px;color:var(--accent-ink)}
+/* ===== Night mode (Sun 18 Dec 69): the brand's own near-black, cream text, gold. ===== */
+html.dark{--bg:#222222;--surface:#2C2C2B;--surface-2:#333331;--ink:#FFFEEC;--muted:#B9B8AB;--line:#474743;
+  --accent:#C5A12D;--accent-ink:#D9B94A;--accent-soft:#3B341D;--btn-bg:#C5A12D;--btn-ink:#1C1C1C;--good:#6FCFA6;--good-soft:#23372F;color-scheme:dark}
+html.dark .top.home .logo.dk{height:70px;margin:10px auto 6px}
+html.dark .card,html.dark .tile,html.dark .check,html.dark .ovd,html.dark .packrow,html.dark .note.box,html.dark .back,html.dark .trhead{border:1px solid var(--line);box-shadow:none}
+html.dark .ticket{--surface:#2C2C2B;--ink:#FFFEEC;--muted:#B9B8AB;--line:#474743;--accent-ink:#D9B94A;--accent-soft:#3B341D;border:1px solid var(--line);box-shadow:none}
+html.dark .ticket .ticket-head{background:#1A1A19}
+html.dark .chip[aria-pressed="true"]{background:#C5A12D;color:#1C1C1C;border-color:#C5A12D}
+html.dark .tabs{background:#2C2C2B;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+html.dark .tab.hometab{color:var(--ink)}
+html.dark .tab.hometab .bub{background:#1A1A19;border-color:#2C2C2B}
+html.dark .tab.hometab[aria-current="page"] .bub{background:#C5A12D;color:#1C1C1C}
+html.dark .mate{background:rgba(26,26,25,.95);border:1px solid #474743}
+html.dark .pdfv-pages img{box-shadow:none}
+html.dark .tab[aria-current="page"]{color:var(--ink)}
+html.dark .tk-mini .t{color:var(--muted)}
+/* ===== Travel card (one card, slides open) ===== */
+.tcard{padding:18px 18px 10px;gap:0}
+.tcard .ticket-head{margin:-18px -18px 0}
+.tk-sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:16px 0 2px}
+.tk-sum .codes{font-family:var(--font-display);font-weight:600;font-size:26px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.tk-sum .codes svg{width:20px;height:20px;color:var(--accent-ink)}
+.tk-sum .flag{font-size:18px}
+.tk-sum .d{font-size:12px;color:var(--muted);text-align:right;line-height:1.35;letter-spacing:.06em}
+.tk-sum .d b{display:block;color:var(--ink);font-size:15px;letter-spacing:0;font-family:var(--font-display);font-weight:600}
+.tk-sum .t{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.tk-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.tcard.open .tk-body{grid-template-rows:1fr}
+.tk-in{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .25s ease}
+.tcard.open .tk-in{opacity:1}
+.tk-in .stitch{margin:14px -18px 0}
+.tk-in .barcode{margin-bottom:4px}
+.tk-tog{display:grid;place-items:center;align-self:center;width:64px;height:30px;margin:10px auto 0;border:0;background:transparent;color:var(--accent-ink);padding:0}
+.tk-tog .chev{transition:transform .32s ease;margin:-6px 0 0}
+.tcard.open .tk-tog .chev{transform:rotate(-135deg);margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.tk-body,.tk-in,.tk-tog .chev{transition:none}}
+.barcode{opacity:.85;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px,var(--ink) 12px 13px,transparent 13px 16px)}
+html.lock,html.lock body{overflow:hidden}
+.pdfv{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px calc(24px + env(safe-area-inset-bottom,0px))}
+.pdfv-bar{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;margin:0 -12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bg)}
+.pdfv-bar .ttl{text-align:center}
+.pdfv-bar h1{font-size:17px;margin:0}
+.pdfv-bar .kicker{font-size:12px}
+.pdfv-pages{display:flex;flex-direction:column;gap:10px;max-width:720px;margin:0 auto}
+.pdfv-pages img{display:block;width:100%;height:auto;border-radius:10px;background:var(--surface);box-shadow:0 2px 12px rgba(34,34,34,.08)}
+.pdfv-end{display:flex;flex-direction:column;gap:10px;max-width:720px;margin:16px auto 0}
+.dayroute .stop:last-child>div,.dayroute .stop:last-child .tm{padding-bottom:4px}
+.note.box{background:var(--surface);border:0}
+.btn{background:var(--surface);border-color:var(--line);border-radius:999px}
+.btn.main{background:var(--btn-bg);color:var(--btn-ink)}
+.back{background:var(--surface);border:0;box-shadow:0 2px 10px rgba(34,34,34,.08);color:var(--ink);text-decoration:none}
+.top:not(.home){display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px}
+.top .ttl{text-align:center}
+.top .ttl h1{font-size:19px;font-weight:600}
+.top .ttl .kicker{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.topsp{width:48px;height:48px}
+.top.home .logo{height:62px;margin:16px auto 8px}
+/* home hero = their "AI Suggestion" photo card */
+.hero{background:#222 linear-gradient(160deg,#2c2a24,#1b1b1a);border-radius:26px;padding:22px 20px 20px;align-items:flex-start;text-align:left;min-height:220px;justify-content:flex-end;color:#FFFEEC;box-shadow:0 10px 26px rgba(34,34,34,.18);background-size:cover;background-position:center;position:relative;overflow:hidden}
+.hero.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 35%,rgba(0,0,0,.72))}
+.hero>*{position:relative}
+.hero .k{color:#F0DC93;font-size:12.5px;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:999px;position:absolute;top:16px;left:16px;letter-spacing:.06em}
+.hero .big{color:#E2BE48;font-size:92px}
+.hero .u{color:#FFFEEC;font-size:16px}
+/* ticket = their boarding pass card: charcoal band on top, white body */
+.ticket{--surface:#FFFFFF;--line:#E5DDC6;box-shadow:0 2px 14px rgba(34,34,34,.08);border-radius:22px}
+.ticket .ticket-head{background:#222;color:#FFFEEC;margin:-18px -18px 0;padding:14px 18px;border-radius:22px 22px 0 0}
+.ticket .ticket-head .tag{border:0;background:#C5A12D;color:#222;border-radius:999px;padding:1px 10px}
+.ticket .stitch::before,.ticket .stitch::after{background:var(--bg)}
+/* pills like their Itinerary / Overview / Map tabs */
+.chip{background:transparent;border-color:transparent;color:var(--muted)}
+.chip[aria-pressed="true"]{background:#222;color:#FFFEEC;border-color:#222}
+/* programme header card */
+.trhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border-radius:22px;padding:14px;box-shadow:0 2px 12px rgba(34,34,34,.06)}
+.trhead h2{font-size:18px;font-weight:600;line-height:1.35}
+.trhead p{color:var(--muted);font-size:14px;margin-top:4px}
+.trhead p b{color:var(--accent-ink)}
+.trhead .ph{width:118px;height:84px;border-radius:16px;background:#ddd center/cover}
+.ovd.hasph{flex-direction:row;align-items:stretch;gap:12px}
+.ovd .ovt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ovd .ph{flex:none;width:92px;height:92px;align-self:flex-start;border-radius:14px;background:#ddd center/cover}
+.ovd.hasph ul{grid-template-columns:1fr}
+.ovl .rail b{color:#222}
+.ovl .done .rail b{background:#fff}
+.dayph{height:170px;border-radius:22px;background:#ddd center/cover;box-shadow:0 2px 12px rgba(34,34,34,.08)}
+.credit{font-size:12px;text-align:center}
+.credit a{color:inherit}
+/* menu = their white bottom bar with the raised round button */
+.tabs{background:#FFFFFF;border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(34,34,34,.08)}
+.tab{color:#9A937F}
+.tab[aria-current="page"]{color:#222}
+.tab[aria-current="page"] svg{color:var(--accent-ink)}
+.tab.matetab{color:#222}
+.tab.matetab .bub{background:#222;color:#E2BE48;border-color:#FFFFFF}
+.hello{background:var(--surface);border:0;border-left:4px solid var(--good);box-shadow:0 2px 12px rgba(34,34,34,.06)}
+.packrow .ring span{background:var(--surface)}
+.packrow{background:var(--surface)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="teambar" id="teambar" hidden></div>
+  <header class="top" id="top"></header>
+  <main id="view" style="display:flex;flex-direction:column;gap:18px"></main>
+</div>
+<nav class="tabs" id="tabsnav" aria-label="เมนูหลัก"><div id="tabs"></div></nav>
+<script>
+(function(){
+  var SELF_JS = document.currentScript ? document.currentScript.textContent : '';
+  var I = {
+    menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
+    moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+    sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',
+    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    trip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/></svg>',
+    pack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 11v5M15 11v5"/></svg>',
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',
+    go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    meet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>',
+    plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-1.7l-8-4.8V3.8a1.5 1.5 0 0 0-3 0V9l-8 4.8v1.7l8-2.4v5.1l-2.2 1.6V21L11.5 20l3.7 1v-1.2L13 18.2v-5.1z" transform="rotate(90 12 12)"/></svg>',
+    chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+    sos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><path d="M7 19v1M17 19v1M5 11h14"/></svg>',
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>',
+    addhome:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+    kebab:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></svg>',
+    install:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>',
+    out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>',
+    link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>',
+    owl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12.5" r="3.5"/><circle cx="16.5" cy="12.5" r="3.5"/><path d="M4 8.5c2.5-1.5 5.5-2 8-2s5.5.5 8 2M12 16l-1.5 2h3z"/></svg>',
+    route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>',
+    tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  var MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var DAYNAMES = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+  var PAGE = 'customer';
+  var LINE_URL = 'https://line.me/R/ti/p/%40skytailortravel';
+  var LINE_MSG = 'https://line.me/R/oaMessage/%40skytailortravel/?';   /* opens our LINE OA chat with the text typed in */
+  var LOGO = 'data:image/png;base64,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'; /* gold Sky + dark Tailor, for light backgrounds (kit look, 18 Dec 69) */
+  var LOGO_DK = 'data:image/png;base64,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';   /* gold Sky + cream Tailor on #222, for night mode */
+  /* The trip this page opens on. On the customer test page it was read from a real preparation sheet and programme.
+     Values that come from a document or from Claude are always escaped before they reach the page. */
+  var BUILT_IN = {"name": "เกาหลี", "sub": "6 วัน", "depart": "2027-01-21", "case": "SKTT-099-2701", "country": "เกาหลีใต้", "code3": "KOR", "flag": "🇰🇷", "tz": "Asia/Seoul", "title": "", "len": 6, "airline": "", "back": "2027-01-26", "prog": "https://uptour.net/pdf/897/007-B10939.pdf", "sheetUrl": "", "sheet": false, "prep": [{"group": "สำหรับทริปนี้ (ม.ค.)", "items": ["เสื้อกันหนาวตัวหนา หรือเสื้อขนเป็ด", "ถุงมือ ผ้าพันคอ หมวกไหมพรม", "ลิปมัน โลชั่น (อากาศหนาวมักแห้ง)", "รองเท้าใส่สบาย สำหรับเดินทั้งวัน"]}, {"group": "เอกสาร", "items": ["พาสปอร์ตตัวจริง อายุเหลือมากกว่า 6 เดือน", "สำเนาพาสปอร์ต หรือรูปในมือถือ", "วีซ่าหรือเอกสารเข้าประเทศ ถ้าโปรแกรมทัวร์บอกว่าต้องมี"]}, {"group": "เงินและมือถือ", "items": ["เงินบาทสำหรับค่าทิปตามโปรแกรมทัวร์", "เงินสกุลท้องถิ่น หรือบัตรที่ใช้ต่างประเทศได้", "มือถือ สายชาร์จ แบตสำรอง (ใส่กระเป๋าถือขึ้นเครื่อง)", "ปลั๊กแปลงไฟ", "ซิมหรือแพ็กเกจเน็ตต่างประเทศ"]}, {"group": "กระเป๋า", "items": ["ดูน้ำหนักกระเป๋าที่สายการบินให้ในโปรแกรมทัวร์", "ของเหลวในกระเป๋าถือ ขวดละไม่เกิน 100 มล.", "ยาประจำตัว ใส่กระเป๋าถือ", "เสื้อผ้าตามอากาศของปลายทาง"]}, {"group": "แจ้งทีมก่อนเดินทาง", "items": ["ถ้าทานเจ มังสวิรัติ แพ้อาหาร หรือต้องการความช่วยเหลือพิเศษ แจ้งทีมทาง LINE"]}], "help": null, "know": [], "pdf": "program-007-B10939.pdf", "pdfv": "86f7736390a2", "pdfn": 17};
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function S(v, n){ return v == null || typeof v === 'object' ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, n || 200); }
+  function A(v, n){ return Array.isArray(v) ? v.slice(0, n) : []; }
+  /* Only https links to the programme host (uptour) or Google Drive open from this page. */
+  function safeUrl(v){ v = S(v, 400); return /^https:\/\/(drive\.google\.com|docs\.google\.com|(www\.)?uptour\.net|tourfiles\.vm101\.net)\/[^\s"'<>]+$/i.test(v) ? v : ''; }
+  function pdfBtn(url, label, main){ return '<a class="btn' + (main ? ' main' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + I.doc + label + '</a>'; }
+  /* Optional: the review form the answers are also saved to (a Google Form's formResponse URL + entry names). */
+  function formCfg(f){
+    if (!f || typeof f !== 'object' || !/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(S(f.action, 200))) return null;
+    var o = {action:S(f.action, 200)};
+    ['case','a','t','text','ok'].forEach(function(k){ o[k] = /^entry\.\d+$/.test(S(f[k])) ? S(f[k]) : ''; });
+    return o;
+  }
+  function tel(v){ v = S(v, 20); return /^\+?\d{3,15}$/.test(v) ? v : ''; }
+  /* one stop of a day: plain text (old drop screen) or {t, n, en, q, k, note, ride} from data/programmes */
+  function placeCfg(p){
+    if (!p || typeof p !== 'object') return {t:'', n:S(p, 110), en:'', q:'', k:'', note:'', ride:''};
+    return {t:S(p.t, 20), n:S(p.n, 110), en:S(p.en, 90), q:S(p.q, 90), k:/^(air|nature|city|temple|shop|food)$/.test(S(p.k)) ? S(p.k) : '',
+      note:S(p.note, 160), ride:S(p.ride, 60)};
+  }
+  function helpCfg(h){
+    if (!h || typeof h !== 'object') return null;
+    var o = h.office && typeof h.office === 'object' ? h.office : {}, d = h.dca && typeof h.dca === 'object' ? h.dca : {};
+    var out = {
+      sos: A(h.sos, 6).map(function(x){ x = x || {}; return {n:tel(x.n), t:S(x.t, 30)}; }).filter(function(x){ return x.n; }),
+      say: A(h.say, 10).map(function(x){ x = x || {}; return {zh:S(x.zh, 80), th:S(x.th, 90)}; }).filter(function(x){ return x.zh; }),
+      office: {name:S(o.name, 60), area:S(o.area, 60), emerg:tel(o.emerg), emergTxt:S(o.emergTxt, 24), tel:tel(o.tel), telTxt:S(o.telTxt, 24),
+        telNote:S(o.telNote, 80), zh:S(o.zh, 60), addr:S(o.addr, 160), near:S(o.near, 60)},
+      dca: {tel:tel(d.tel), txt:S(d.txt, 24), line:/^@[a-z0-9._-]{2,30}$/.test(S(d.line)) ? S(d.line) : ''},
+      checked: S(h.checked, 30),
+      cases: A(h.cases, 8).map(function(c){
+        c = c || {};
+        return {t:S(c.t, 40), ic:S(c.ic, 4), call:tel(c.call), steps:A(c.steps, 6).map(function(x){ return S(x, 160); }).filter(Boolean),
+          zh:A(c.zh, 3).map(function(x){ x = x || {}; return {zh:S(x.zh, 90), th:S(x.th, 90)}; }).filter(function(x){ return x.zh; })};
+      }).filter(function(c){ return c.t && c.steps.length; })
+    };
+    return out.sos.length ? out : null;
+  }
+  /* place photos kept next to the page (business-use licence, credit kept in the programme file) */
+  function photosOf(p){
+    p = p && typeof p === 'object' ? p : {};
+    var f = function(x){ x = S(x, 300); return /^ph-[a-z0-9-]{1,30}\.(jpg|webp)$/.test(x) || /^https:\/\/images\.unsplash\.com\/photo-[A-Za-z0-9-]+\?[A-Za-z0-9=&._%-]*$/.test(x) ? x : ''; };
+    return {cover:f(p.cover), days:A(p.days, 31).map(f), credit:S(p.credit, 200),
+      by:A(p.by, 12).map(function(b){ b = b || {}; var u = S(b.u, 120); return {n:S(b.n, 40), u:/^https:\/\/unsplash\.com\/@[A-Za-z0-9_-]+\?utm_source=[a-z_]+&utm_medium=referral$/.test(u) ? u : ''}; }).filter(function(b){ return b.n; })};
+  }
+  /* Unsplash rule: name each photographer (linked) and Unsplash */
+  function photoCredit(T){
+    var P = T.photos;
+    if (P.by.length) return '<p class="note credit">ภาพ: ' + P.by.map(function(b){ return b.u ? '<a href="' + esc(b.u) + '" target="_blank" rel="noopener">' + esc(b.n) + '</a>' : esc(b.n); }).join(', ') +
+      ' บน <a href="https://unsplash.com/?utm_source=sky_helper&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>';
+    return P.credit ? '<p class="note credit">ภาพ: ' + esc(P.credit) + '</p>' : '';
+  }
+  function bg(f){ return f ? ' style="background-image:url(\'' + f + '\')"' : ''; }
+  function norm(t){
+    t = t && typeof t === 'object' ? t : {};
+    var m = t.meet && typeof t.meet === 'object' ? t.meet : {};
+    return {
+      name: S(t.name, 60) || 'ทริปของคุณ', sub: S(t.sub, 90),
+      depart: /^\d{4}-\d{2}-\d{2}$/.test(S(t.depart)) ? S(t.depart) : '',
+      photos: photosOf(t.photos),
+      flights: A(t.flights, 6).map(function(f){ f = f || {}; return {day:S(f.day, 30), route:S(f.route, 60), no:S(f.no, 16), time:S(f.time, 80)}; }).filter(function(f){ return f.route || f.no; }),
+      meet: {time:S(m.time, 40), place:S(m.place, 140), spot:S(m.spot, 100), look:S(m.look, 100), steps:A(m.steps, 5).map(function(x){ return S(x, 160); }).filter(Boolean)},
+      days: A(t.days, 31).map(function(d){
+        d = d || {}; var ml = d.meals && typeof d.meals === 'object' ? d.meals : {};
+        var h = d.hotel && typeof d.hotel === 'object' ? d.hotel : {n:d.hotel};
+        return {title:S(d.title, 70), places:A(d.places, 14).map(placeCfg).filter(function(x){ return x.n; }), meals:{b:S(ml.b, 60), l:S(ml.l, 60), d:S(ml.d, 60)},
+          hotel:S(h.n, 110), hotelQ:S(h.q, 90), hotelNote:S(h.note, 90), notes:A(d.notes, 4).map(function(x){ return S(x, 300); }).filter(Boolean)};
+      }),
+      prep: A(t.prep, 8).map(function(g){ g = g || {}; return {group:S(g.group, 40) || 'ของที่ต้องเตรียม', items:A(g.items, 14).map(function(x){ return S(x, 170); }).filter(Boolean)}; }).filter(function(g){ return g.items.length; }),
+      know: A(t.know, 12).map(function(k){ k = k || {}; return {title:S(k.title, 50), text:S(k.text, 300)}; }).filter(function(k){ return k.text; }),
+      doubts: A(t.doubts, 20).map(function(x){ return S(x, 260); }).filter(Boolean),
+      sheet: t.sheet === true,
+      back: /^\d{4}-\d{2}-\d{2}$/.test(S(t.back)) ? S(t.back) : '',
+      prog: safeUrl(t.prog), sheetUrl: safeUrl(t.sheetUrl),
+      pdf: /^program-[A-Za-z0-9-]{3,40}\.pdf$/.test(S(t.pdf)) ? S(t.pdf) : '',
+      pdfn: Math.max(0, Math.min(40, parseInt(t.pdfn, 10) || 0)),
+      airline: S(t.airline, 60), airlineEn: S(t.airline_en, 40), caseCode: S(t.case, 20),
+      country: S(t.country, 30), code3: /^[A-Z]{3}$/.test(S(t.code3)) ? S(t.code3) : '', flag: S(t.flag, 8),
+      form: formCfg(t.form), tz: /^[A-Za-z_]+\/[A-Za-z_]+$/.test(S(t.tz)) ? S(t.tz) : '',
+      title: S(t.title, 90), len: Math.max(0, Math.min(60, parseInt(t.len, 10) || 0)), help: helpCfg(t.help)
+    };
+  }
+  function tripKey(t){ var s = t.name + '|' + t.depart, h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); }
+
+  var START = PAGE === 'team' ? 'drop' : 'home';
+  var VIEWS = PAGE === 'team' ? ['drop','home','trip','pack','meet','sos'] : ['home','trip','pack','meet','sos'];
+  var TABS = ['home','trip','pack','meet'];
+  var NAMES = {home:'หน้าแรก', trip:'โปรแกรม', pack:'เตรียมตัว', meet:'นัดพบ', sos:'ช่วยด่วน'};
+  var TITLES = {trip:'โปรแกรมของฉัน', pack:'เตรียมตัวก่อนเดินทาง', meet:'นัดพบวันเดินทาง', drop:'วางไฟล์โปรแกรม', sos:'ติดต่อใครไม่ได้?'};
+
+  var KEY = 'skt-helper-v2-' + PAGE;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  var state = {view:START, day:0, ticks:{}, lineNote:false, trip:norm(BUILT_IN), fromFile:false, copied:'', card:'', tkOpen:false};
+  if (PAGE === 'team' && saved.trip && typeof saved.trip === 'object') { var st = norm(saved.trip); if (st.days.length) { state.trip = st; state.fromFile = true; } }
+  function tabList(){ return state.trip.help ? TABS.concat('sos') : TABS; }
+  var allTicks = saved.ticks && typeof saved.ticks === 'object' ? saved.ticks : {};
+  state.ticks = allTicks[tripKey(state.trip)] || {};
+  function save(){
+    allTicks[tripKey(state.trip)] = state.ticks;
+    try { localStorage.setItem(KEY, JSON.stringify(PAGE === 'team' && state.fromFile ? {ticks:allTicks, trip:state.trip} : {ticks:allTicks})); } catch (e) {}
+  }
+
+  function departDate(){ var p = state.trip.depart.split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
+  function dayDate(i){ var d = departDate(); if (!d) return null; d.setDate(d.getDate() + i); return d; }
+  function thDate(d, withYear){ return DAYNAMES[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + (withYear ? ' ' + (d.getFullYear() + 543) : ''); }
+  function countdown(){
+    var d = departDate(); if (!d) return 'ยังไม่ระบุ';
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var b = state.trip.back ? state.trip.back.split('-') : null, bd = b ? new Date(+b[0], +b[1] - 1, +b[2]) : null;
+    var n = Math.round((d - t) / 86400000), len = bd ? Math.round((bd - d) / 86400000) + 1 : (state.trip.days.length || 1);
+    return n > 0 ? 'อีก ' + n + ' วัน' : n === 0 ? 'วันนี้' : n > -len ? 'กำลังเดินทาง' : 'เดินทางแล้ว';
+  }
+  function backDate(){ var b = state.trip.back ? state.trip.back.split('-') : null; return b ? new Date(+b[0], +b[1] - 1, +b[2]) : departDate(); }
+  /* before the trip / during it / the return day / after it (Sun, 17 Dec 69) */
+  function phase(){
+    var d = departDate(), b = backDate(); if (!d) return 'before';
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    return t < d ? 'before' : t < b ? 'during' : +t === +b ? 'return' : 'after';
+  }
+  var HELLO = {before:'ทริปของคุณพร้อมแล้ว', during:'เที่ยวให้สนุกนะ', 'return':'ถึงเวลากลับแล้ว', after:'ขอบคุณที่เดินทางกับเรา'};
+  function tagText(){ return PAGE === 'customer' ? 'SkyTailor' : PAGE === 'join' ? 'ทริปทดสอบ' : state.fromFile ? 'อ่านจากไฟล์' : 'ทริปตัวอย่าง'; }
+
+  /* Day / night colours (Sun 18 Dec 69). Follows the phone's own setting until the customer taps the moon / sun,
+     then remembers the choice on this phone. */
+  var THEME_KEY = 'skytailor-theme';
+  function themePick(){ try { return localStorage.getItem(THEME_KEY) || ''; } catch (e) { return ''; } }
+  function isDark(){ var p = themePick(); if (p) return p === 'dark'; try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
+  function applyTheme(){
+    var d = isDark(); document.documentElement.classList.toggle('dark', d);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#222222' : '#F3EFE1');
+  }
+  function logoTag(cls){ return isDark() ? '<img class="' + cls + ' dk" src="' + LOGO_DK + '" width="420" height="198" alt="SkyTailor Travel by SKT Holiday">' :
+    '<img class="' + cls + '" src="' + LOGO + '" width="420" height="176" alt="SkyTailor Travel by SKT Holiday">'; }
+  function themeBtn(){ var d = isDark(); return '<button class="back themebtn" data-act="theme" aria-label="' + (d ? 'เปลี่ยนเป็นโหมดกลางวัน' : 'เปลี่ยนเป็นโหมดกลางคืน') + '">' + (d ? I.sun : I.moon) + '</button>'; }
+  applyTheme();
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ if (!themePick()) { applyTheme(); render(true); } }); } catch (e) {}
+  function renderTop(){
+    var el = document.getElementById('top');
+    el.className = state.view === 'home' ? 'top home' : 'top';
+    if (state.view === 'drop') {
+      el.innerHTML = '<div><div class="kicker">สำหรับทีม SkyTailor</div><h1>วางไฟล์โปรแกรม</h1></div><img class="logo small" src="' + LOGO + '" width="420" height="176" alt="SkyTailor Travel">';
+    } else if (state.view === 'home') {
+      el.innerHTML = (PAGE === 'customer' ? themeBtn() : '') + logoTag('logo') + '<div class="kicker">Sky Helper [BETA]</div><h1>' + HELLO[phase()] + '</h1>';
+    } else {
+      el.innerHTML = '<button class="back" data-go="home" aria-label="กลับหน้าแรก">' + I.back + '</button><div class="ttl"><h1>' + TITLES[state.view] + '</h1><div class="kicker">Sky Helper [BETA]</div></div>' + (PAGE === 'customer' ? themeBtn() : '<span class="topsp" aria-hidden="true"></span>');
+    }
+  }
+  /* SkyMate floats like iPhone AssistiveTouch: drag it anywhere, it snaps to the nearest side and stays there (Sun, 18 Dec 69) */
+  function mateInit(){
+    if (PAGE !== 'customer' || document.getElementById('skymate')) return;
+    var a = document.createElement('a'), MK = 'skytailor-skymate-pos', pos = null;
+    a.id = 'skymate'; a.className = 'mate'; a.href = LINE_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'SkyMate: ทักทีม SkyTailor ทาง LINE');
+    a.innerHTML = I.chat + '<span>SkyMate</span>';
+    document.body.appendChild(a);
+    try { pos = JSON.parse(localStorage.getItem(MK) || 'null'); } catch (e) { pos = null; }
+    function place(side, y){
+      var h = window.innerHeight, top = Math.max(70, Math.min(h - 170, y));
+      a.style.top = top + 'px'; a.style.bottom = 'auto';
+      a.style.left = side === 'l' ? '10px' : 'auto'; a.style.right = side === 'l' ? 'auto' : '10px';
+      pos = {side: side, y: top};
+    }
+    if (pos && (pos.side === 'l' || pos.side === 'r') && typeof pos.y === 'number') place(pos.side, pos.y);
+    var drag = null, moved = false;
+    a.addEventListener('pointerdown', function(e){
+      var r = a.getBoundingClientRect(); drag = {x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top}; moved = false;
+      try { a.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    a.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      if (!moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
+      moved = true; a.classList.add('drag');
+      a.style.left = (e.clientX - drag.dx) + 'px'; a.style.top = (e.clientY - drag.dy) + 'px'; a.style.right = 'auto'; a.style.bottom = 'auto';
+      e.preventDefault();
+    });
+    function end(e){
+      if (!drag) return;
+      if (moved) {
+        var r = a.getBoundingClientRect();
+        place(r.left + r.width / 2 < window.innerWidth / 2 ? 'l' : 'r', r.top);
+        try { localStorage.setItem(MK, JSON.stringify(pos)); } catch (x) {}
+      }
+      a.classList.remove('drag'); drag = null;
+    }
+    a.addEventListener('pointerup', end); a.addEventListener('pointercancel', end);
+    a.addEventListener('click', function(e){ if (moved) { e.preventDefault(); moved = false; } });
+    window.addEventListener('resize', function(){ if (pos) place(pos.side, pos.y); });
+  }
+  function renderTabs(){
+    var nav = document.getElementById('tabsnav'), bar = document.getElementById('teambar');
+    nav.hidden = state.view === 'drop';
+    if (PAGE === 'team') {
+      bar.hidden = false;
+      bar.innerHTML = '<div class="seg" role="group" aria-label="หน้าของทีม"><button data-go="drop" aria-pressed="' + (state.view === 'drop') + '">วางไฟล์</button><button data-go="home" aria-pressed="' + (state.view !== 'drop') + '">ดูหน้าลูกค้า</button></div>';
+    }
+    var tl = tabList(), tb = document.getElementById('tabs');
+    /* Home sits raised in the middle of the bar (Envato kit centre button; Sun 18 Dec 69: SkyMate floats instead) */
+    var others = tl.filter(function(v){ return v !== 'home'; }), half = Math.ceil(others.length / 2);
+    var order = others.slice(0, half).concat('home', others.slice(half));
+    var cells = order.map(function(v){
+      if (v === 'home') return '<button class="tab hometab" data-go="home"' + (state.view === 'home' ? ' aria-current="page"' : '') + '><span class="bub">' + I.home + '</span><span>' + NAMES.home + '</span></button>';
+      return '<button class="tab' + (v === 'sos' ? ' sos' : '') + '" data-go="' + v + '"' + (state.view === v ? ' aria-current="page"' : '') + '>' + I[v] + '<span>' + NAMES[v] + '</span></button>';
+    });
+    nav.classList.add('withmate');
+    tb.style.gridTemplateColumns = 'repeat(' + cells.length + ',1fr)';
+    tb.innerHTML = cells.join('');
+  }
+  function linkTile(v, url, name, desc){
+    return '<a class="tile" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="ico">' + I[v] + '</span><span><b>' + name + '</b><small>' + desc + '</small></span><span class="go">' + I.go + '</span></a>';
+  }
+  function tile(v, name, desc){
+    return '<button class="tile" data-go="' + v + '"><span class="ico">' + I[v] + '</span><span><b>' + name + '</b><small>' + desc + '</small></span><span class="go">' + I.go + '</span></button>';
+  }
+  function doubtsBox(title){
+    var T = state.trip;
+    if (!T.doubts.length) return '';
+    return '<section class="team" aria-label="สำหรับทีม"><h3>' + title + '</h3><ul>' + T.doubts.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>';
+  }
+
+  /* Until the travel preparation sheet arrives, say so: it comes 5 to 7 days before departure (Sun, 16 Dec 69). */
+  function sheetNote(T){
+    if (T.sheet || T.sheetUrl) return '';
+    /* the team sends the prep sheet file in the LINE chat by hand (Sun, 17 Dec 69) */
+    return '<p class="note box" data-i="doc" role="note"><b>ใบเตรียมตัวการเดินทาง</b><br>ทีมจะส่งให้ทางแชต LINE ของ SkyTailor ภายใน 3-7 วันก่อนเดินทาง ถ้าใกล้วันเดินทางแล้วยังไม่ได้รับ ทักทีมได้เลย</p>';
+  }
+  function phaseBox(ph){
+    if (ph === 'during') return '<section class="hello" aria-label="ระหว่างทริป"><b>ซึมซับบรรยากาศระหว่างทริป และพักผ่อนให้เต็มที่นะ</b>' +
+      '<span>ถ้าเจอปัญหาอะไร บอกทีม SkyTailor ได้ทันที ไม่ต้องเกรงใจ</span>' + lineLink('ทักทีม SkyTailor ทาง LINE') +
+      (state.trip.help ? '<button class="mini" data-go="sos" style="border:0;background:none;padding:0">' + I.sos + 'ติดต่อใครไม่ได้? ดูเบอร์ฉุกเฉิน</button>' : '') + '</section>';
+    if (ph === 'return') return '<section class="hello" aria-label="วันกลับ"><b>ขอให้เดินทางกลับโดยสวัสดิภาพนะ</b><span>ก่อนกลับ ช่วยบอกเราหน่อยว่าทริปนี้เป็นอย่างไรบ้าง</span></section>' + feedback();
+    if (ph === 'after') return feedback();
+    return '';
+  }
+  function lineLink(label){ return '<a class="mini" href="' + LINE_URL + '" target="_blank" rel="noopener">' + I.chat + label + '</a>'; }
+  var FBKEY = KEY + '-fb-' + tripKey(state.trip);
+  var fb = {};
+  try { fb = JSON.parse(localStorage.getItem(FBKEY) || '{}') || {}; } catch (e) { fb = {}; }
+  function fbSave(){ try { localStorage.setItem(FBKEY, JSON.stringify(fb)); } catch (e) {} }
+  var EMO = ['', '😞', '🙁', '😐', '🙂', '😍'];
+  function stars(k, label){
+    var v = fb[k] || 0, row = '';
+    for (var i = 1; i <= 5; i++) row += '<button class="star emo" data-rate="' + k + '-' + i + '" aria-pressed="' + (v === i) + '" aria-label="' + label + ' ' + i + ' จาก 5">' + EMO[i] + '</button>';
+    return '<div class="rate" role="group" aria-label="' + label + '"><span class="lbl">' + label + '</span><div class="stars">' + row + '</div><small><span>ไม่พอใจ</span><span>พอใจมาก</span></small></div>';
+  }
+  /* Feedback goes to our LINE OA chat as a ready-typed message: no new tool, and the team sees it where they already work. */
+  function feedback(){
+    return '<section class="card fb" id="rate" aria-label="ความเห็นของคุณ"><h2>ทริปนี้เป็นอย่างไรบ้าง</h2>' +
+      stars('a', 'ความพึงพอใจต่อ SkyTailor') + stars('t', 'ความพึงพอใจต่อทัวร์') +
+      '<label class="lbl" for="fbtext" style="margin:0;font-size:16px">อยากบอกอะไรเราเพิ่ม (ไม่บังคับ)</label>' +
+      '<textarea id="fbtext" maxlength="600" placeholder="ชอบอะไร อยากให้ปรับอะไร">' + esc(fb.text || '') + '</textarea>' +
+      '<div class="rate" role="group" aria-label="อนุญาตให้ลงรีวิวและรูป"><span class="lbl">ให้ SkyTailor นำรีวิวและรูปทริปของคุณไปลงเพจได้ไหม</span>' +
+        '<div class="pair"><button class="star" data-ok="yes" aria-pressed="' + (fb.ok === 'yes') + '">ได้เลย</button><button class="star" data-ok="no" aria-pressed="' + (fb.ok === 'no') + '">ไม่ต้องลง</button></div></div>' +
+      '<button class="btn main" data-act="fbsend"' + (fb.a && fb.t && fb.ok ? '' : ' disabled') + '>ส่งรีวิว แล้วแนบรูปใน LINE</button>' +
+      (fb.sent ? '<p class="okmsg" role="status">ขอบคุณค่ะ ถ้ายังไม่ได้กดส่งในแชต LINE กดส่งที่นั่นอีกครั้งนะคะ</p>' : '<p class="note">กดแล้วจะเปิดแชต LINE ของ SkyTailor พร้อมรีวิวนี้ กดส่ง แล้วแนบรูปทริปในแชตได้เลย</p>') +
+      '</section>';
+  }
+  function fbMessage(){
+    var T = state.trip;
+    return 'รีวิวทริป ' + (T.caseCode || T.name) + '\nSkyTailor: ' + fb.a + '/5\nทัวร์: ' + fb.t + '/5' + (fb.text ? '\nความเห็น: ' + fb.text : '') +
+      '\nลงรีวิวและรูปในเพจ: ' + (fb.ok === 'yes' ? 'ได้' : 'ไม่ต้องลง');
+  }
+  function liveStrip(ph){
+    var T = state.trip, d = departDate(), b = backDate(), t = new Date(); t.setHours(0, 0, 0, 0);
+    var top = '';
+    if (ph === 'before') {
+      var ids = packItems(), done = ids.filter(function(id){ return state.ticks[id]; }).length;
+      var dl = Math.round((d - t) / 86400000);
+      top = '<div class="row">' + (dl > 0 ? '<span class="cd"><b>' + dl + '</b><span>วัน<br>ก่อนเดินทาง</span></span>' : '<span class="big num">' + countdown() + '</span>') +
+        (ids.length ? '<button data-go="pack">เตรียมของแล้ว ' + done + '/' + ids.length + '</button>' : '') + '</div>' +
+        (ids.length ? '<div class="bar" aria-hidden="true"><i style="width:' + Math.round(done / ids.length * 100) + '%"></i></div>' : '');
+    } else if (ph === 'during' || ph === 'return') {
+      var n = Math.round((t - d) / 86400000) + 1, len = Math.round((b - d) / 86400000) + 1;
+      top = '<div class="row"><span class="big num">' + (ph === 'return' ? 'วันสุดท้ายของทริป' : 'วันที่ ' + n + ' จาก ' + len) + '</span>' +
+        (ph === 'return' ? '<a href="#rate">ให้คะแนนทริป</a>' : '') + '</div>' +
+        '<div class="bar" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(n / len * 100)) + '%"></i></div>';
+    } else {
+      top = '<div class="row"><span class="big">เดินทางแล้ว</span><a href="#rate">ให้คะแนนทริป</a></div>';
+    }
+    return '<div class="live">' + top + '</div>';
+  }
+  /* big number on top (Sun's mix, 18 Dec 69): days to go before the trip, the day number during it */
+  /* English airline name keeps the 2-letter code from the Thai name, e.g. Sichuan Airlines (3U) (Sun, 18 Dec 69) */
+  function airName(T) {
+    if (!T.airlineEn) return T.airline;
+    var m = /\(([A-Z0-9]{2})\)/.exec(T.airline || '');
+    return m && T.airlineEn.indexOf('(') < 0 ? T.airlineEn + ' (' + m[1] + ')' : T.airlineEn;
+  }
+  function hero(ph){
+    var T = state.trip, d = departDate(), t = new Date(); t.setHours(0, 0, 0, 0);
+    var k = '<span class="k">ทริป' + esc(T.country || T.name || '') + 'ของคุณ</span>';
+    if (ph === 'before' && d) {
+      var dl = Math.round((d - t) / 86400000);
+      return '<section class="hero' + (T.photos.cover ? ' photo' : '') + '" aria-label="นับถอยหลัง"' + bg(T.photos.cover) + '>' + k + (dl > 0 ? '<span class="big num">' + dl + '</span><span class="u">วันก่อนเดินทาง</span>' : '<span class="big word">วันนี้</span><span class="u">ออกเดินทาง</span>') + '</section>';
+    }
+    if (ph === 'during' && d) {
+      var n = Math.round((t - d) / 86400000) + 1, len = Math.round((backDate() - d) / 86400000) + 1;
+      var ph = T.photos.days[n - 1] || T.photos.cover;     /* during the trip: today's photo */
+      return '<section class="hero' + (ph ? ' photo' : '') + '" aria-label="วันที่ของทริป"' + bg(ph) + '>' + k + '<span class="big num">' + n + '</span><span class="u">จาก ' + len + ' วันของทริป</span></section>';
+    }
+    return '';
+  }
+  function packRow(){
+    var ids = packItems(), done = ids.filter(function(id){ return state.ticks[id]; }).length;
+    if (!ids.length) return '';
+    var pc = Math.round(done / ids.length * 100);
+    return '<button class="packrow" data-go="pack" aria-label="เตรียมของ ' + done + ' จาก ' + ids.length + ' อย่าง"><span class="ring" style="--p:' + pc + '" aria-hidden="true"><span>' + done + '/' + ids.length + '</span></span>' +
+      '<span class="pt"><b>เตรียมของ</b><small>' + (done === ids.length ? 'ครบแล้ว พร้อมเดินทาง' : 'เตรียมแล้ว ' + done + ' จาก ' + ids.length + ' อย่าง') + '</small></span><span class="go" aria-hidden="true">' + I.go + '</span></button>';
+  }
+
+  /* flight number + take-off time under the ticket dates, from the tour's programme (Envato kit boarding pass, Sun 18 Dec 69) */
+  function fltLine(f){
+    if (!f || !f.no) return '';
+    var t = /(\d{1,2})[.:](\d{2})/.exec(f.time || '');
+    return '<small class="flt">' + esc(f.no) + (t ? '<i>' + t[1].padStart(2, '0') + '.' + t[2] + (/คืนวันแรก/.test(f.time) ? ' (+1)' : '') + '</i>' : '') + '</small>';
+  }
+  /* during the trip, home shows today's stops and tonight's hotel (Envato kit "Today Schedule", Sun 18 Dec 69) */
+  function todayBox(){
+    var T = state.trip, d0 = departDate(); if (!d0 || !T.days.length) return '';
+    var t = new Date(); t.setHours(0, 0, 0, 0); var i = Math.round((t - d0) / 86400000);
+    if (i < 0 || i >= T.days.length) return '';
+    var d = T.days[i], stops = d.places.slice(0, 4);
+    return '<section class="card today" aria-label="วันนี้"><div><p class="when">วันนี้ · Day ' + (i + 1) + '</p><h2>' + esc(d.title || 'วันที่ ' + (i + 1)) + '</h2></div>' +
+      (stops.length ? '<ol class="tdl">' + stops.map(function(p){
+        return '<li><span class="tt">' + (p.t ? esc(p.t.replace(/\s*น\.$/, '')) : (p.k === 'air' ? I.plane : I.pin)) + '</span><span class="tn">' + esc(p.n) + '</span></li>';
+      }).join('') + '</ol>' : '') +
+      '<button class="btn" data-today="' + i + '">' + I.trip + 'ดูโปรแกรมวันนี้ทั้งวัน</button></section>' +
+      (d.hotel ? '<section class="card stay"><div><p class="when">ที่พักคืนนี้</p><h3>' + esc(d.hotel) + '</h3>' + (d.hotelNote ? '<p class="sub">' + esc(d.hotelNote) + '</p>' : '') + '</div>' + mapLinks(d.hotelQ, d.hotelQ) + '</section>' : '');
+  }
+  function home(){
+    var T = state.trip, d = departDate(), ph = phase(), b = state.trip.back ? backDate() : null;
+    var to = T.code3 ? '<span class="flag" aria-hidden="true">' + esc(T.flag) + '</span>' + T.code3 : esc(T.name);
+    /* Travel card (Sun 18 Dec 69): ONE card. The dark band and the summary row never move; tapping the arrow
+       only slides the details open underneath (and back), so nothing on screen jumps. */
+    var open = !!state.tkOpen;
+    var card = '<section class="ticket tcard' + (open ? ' open' : '') + '" aria-label="Travel card">' +
+      '<div class="ticket-head"><span>Travel card</span><span class="tag">' + tagText() + '</span></div>' +
+      '<div class="tk-sum"><span class="codes">THA' + I.plane + to + '</span>' +
+        '<span class="d">ไป<b>' + (d ? thDate(d, false) : 'ยังไม่ระบุ') + '</b></span>' +
+        '<span class="t">' + esc(T.title || T.country || '') + (T.len ? ' · ' + T.len + ' วัน' : '') + '</span></div>' +
+      '<div class="tk-body" id="tkbody"' + (open ? '' : ' aria-hidden="true"') + '><div class="tk-in">' +
+        '<div class="stitch"></div>' +
+        '<div class="stub"><div><span>ไป</span><b>' + (d ? thDate(d, false) : 'ยังไม่ระบุ') + '</b>' + fltLine(T.flights[0]) + '</div>' +
+          (b ? '<div><span>กลับ</span><b>' + thDate(b, false) + '</b>' + (T.flights.length > 1 ? fltLine(T.flights[T.flights.length - 1]) : '') + '</div>' : '') +
+          (T.airlineEn || T.airline ? '<div><span>สายการบิน</span><b>' + esc(airName(T)) + '</b></div>' : '') + '</div>' +
+        '<div class="barcode" aria-hidden="true"></div>' +
+      '</div></div>' +
+      '<button class="tk-tog" data-act="tk" aria-controls="tkbody" aria-expanded="' + open + '" aria-label="' + (open ? 'ย่อ Travel card' : 'ดู Travel card ฉบับเต็ม') + '"><i class="chev" aria-hidden="true"></i></button>' +
+      (ph === 'before' || ph === 'during' ? '' : liveStrip(ph)) + '</section>';
+    return '' + hero(ph) + card + (ph === 'before' ? packRow() : '') + (ph === 'during' ? todayBox() : '') + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
+    /* no tiles here: the bottom tabs already go to โปรแกรม / เตรียมตัว / นัดพบ (Sun, 17 Dec 69) */
+    (T.photos.cover ? photoCredit(T) : '') +
+    (PAGE === 'customer' ? offlineLine() + instSection()
+     : '<button class="btn" data-act="line">ถามทีม SkyTailor ทาง LINE</button>') +
+    (state.lineNote ? '<p class="note box" role="status">ปุ่มนี้ยังเป็นตัวอย่าง ในของจริงจะเปิดแชต LINE ของ SkyTailor</p>' : '') +
+    (PAGE === 'join' ?
+      doubtsBox('สำหรับทีม: ตรวจ ' + T.doubts.length + ' จุดนี้ก่อนส่งลูกค้า') +
+      '<p class="note box">ของจริงจากเอกสาร: ชื่อทริป วันเดินทาง เที่ยวบิน จุดนัดพบ โปรแกรมรายวัน โรงแรม และรายการเตรียมตัว ส่วนปุ่ม LINE ยังเป็นตัวอย่าง และกล่องสำหรับทีมจะไม่อยู่ในหน้าที่ลูกค้าเห็น</p>' : '');
+  }
+
+  /* Hours ahead of Thailand at the destination right now, from the phone's own clock data. */
+  function aheadOfThai(tz){
+    try {
+      var f = function(z){ var p = {}; new Intl.DateTimeFormat('en-GB', {timeZone:z, hour12:false, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'}).formatToParts(new Date()).forEach(function(x){ p[x.type] = +x.value; }); return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute); };
+      return Math.round((f(tz) - f('Asia/Bangkok')) / 360000) / 10;
+    } catch (e) { return null; }
+  }
+  function callBtn(n, big, label, cls){ return '<a class="call' + (cls ? ' ' + cls : '') + '" href="tel:' + esc(n) + '"><b class="num">' + esc(big) + '</b><span>' + label + '</span></a>'; }
+  /* ช่วยด่วน (Sun 18 Dec 69: "scroll down too much and same topics"): numbers + one tile per topic;
+     a tile opens that topic alone as a card, ‹ › (or a swipe) flips to the next one */
+  function topics(H){
+    var t = H.cases.map(function(c, i){ return {id:'c' + i, t:c.t, ic:c.ic || '!'}; });
+    if (H.office.name || H.dca.tel) t.push({id:'office', t:'สถานกงสุลไทย', ic:'🇹🇭'});
+    if (H.say.length) t.push({id:'say', t:'ประโยคภาษาจีน', ic:'💬'});
+    return t;
+  }
+  function sayBtn(x, key){ return '<button class="say" data-show="' + key + '"><b lang="zh">' + esc(x.zh) + '</b><span>' + esc(x.th) + '</span></button>'; }
+  function sos(){
+    var T = state.trip, H = T.help;
+    if (!H) return '<p class="note box" data-i="info">ยังไม่มีข้อมูลช่วยด่วนของประเทศนี้ ทักทีม SkyTailor ทาง LINE ได้เลย</p>' + lineLink('ทักทีม SkyTailor ทาง LINE');
+    var h = T.tz ? aheadOfThai(T.tz) : null, where = T.country || 'ปลายทาง';
+    var diff = h === null ? '' : h === 0 ? 'เวลาที่' + esc(where) + 'ตรงกับไทย' : 'เวลาที่' + esc(where) + (h > 0 ? 'เร็วกว่า' : 'ช้ากว่า') + 'ไทย ' + Math.abs(h) + ' ชั่วโมง';
+    return '' +
+    '<p class="note box" data-i="warn" role="note"><b>ใช้เมื่อติดต่อหัวหน้าทัวร์และทีม SkyTailor ไม่ได้</b><br>แคปหน้าจอเก็บไว้ด้วย เผื่อไม่มีเน็ต</p>' +
+    '<section class="card" aria-label="เบอร์ฉุกเฉิน"><h2>เบอร์ฉุกเฉินใน' + esc(where) + '</h2><div class="sos-grid">' +
+      H.sos.map(function(x){ return callBtn(x.n, x.n, esc(x.t)); }).join('') + '</div></section>' +
+    '<section class="card" aria-label="เกิดเรื่องอะไร"><h2>เกิดเรื่องอะไร? แตะเลือก</h2><div class="topics">' +
+      topics(H).map(function(x){ return '<button class="topic" data-card="' + x.id + '"><span class="ic" aria-hidden="true">' + esc(x.ic) + '</span>' + esc(x.t) + '</button>'; }).join('') +
+    '</div></section>' +
+    (diff ? '<p class="note box" data-i="clock">' + diff + '</p>' : '') +
+    lineLink('ทักทีม SkyTailor ทาง LINE') +
+    '<p class="note">เบอร์โทรจากเว็บไซต์ทางการของรัฐบาลจีน สถานทูต สถานกงสุลไทย และกรมการกงสุล' + (H.checked ? ' ตรวจเมื่อ ' + esc(H.checked) : '') +
+      (H.cases.length ? ' ขั้นตอนพาสปอร์ตหายตามคู่มือกระทรวงการต่างประเทศ ประโยคจีนอื่น ๆ ทีม SkyTailor แปลเอง' : '') + '</p>';
+  }
+  function sosCard(){
+    var k = state.card, H = state.trip.help; if (!k || !H || state.view !== 'sos') return '';
+    var list = topics(H), i = -1; list.forEach(function(x, j){ if (x.id === k) i = j; }); if (i < 0) return '';
+    var top = list[i], o = H.office, body = '';
+    if (k.charAt(0) === 'c') {
+      var c = H.cases[+k.slice(1)];
+      body = '<ol class="steps">' + c.steps.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+        (c.call ? callBtn(c.call, c.call, 'โทรเลย', 'wide') : '') +
+        c.zh.map(function(x, j){ return sayBtn(x, 'c' + k.slice(1) + '-' + j); }).join('');
+    } else if (k === 'office') {
+      body = (o.name ? '<div><p class="when">' + esc(o.area) + '</p><h3>' + esc(o.name) + '</h3></div>' +
+        (o.emerg ? callBtn(o.emerg, o.emergTxt || o.emerg, 'เบอร์ฉุกเฉิน สำหรับคนไทยเท่านั้น', 'hot wide') : '') +
+        (o.tel ? callBtn(o.tel, o.telTxt || o.tel, esc(o.telNote || 'เบอร์สำนักงาน'), 'wide') : '') +
+        (o.addr ? '<p class="addr">' + esc(o.addr) + (o.near ? '<br>' + esc(o.near) : '') + '</p><button class="btn" data-show="office">' + I.car + 'แสดงให้คนขับดู</button>' : '') : '') +
+        (H.dca.tel ? '<div><p class="when">กระทรวงการต่างประเทศ (ไทย)</p><h3>ศูนย์ช่วยเหลือคนไทยในต่างแดน</h3></div>' +
+          callBtn(H.dca.tel, H.dca.txt || H.dca.tel, 'Call Center กรมการกงสุล 24 ชั่วโมง', 'wide') +
+          (H.dca.line ? '<a class="mini" href="https://line.me/R/ti/p/' + encodeURIComponent(H.dca.line) + '" target="_blank" rel="noopener">' + I.chat + 'LINE ' + esc(H.dca.line) + '</a>' : '') : '');
+    } else {
+      body = '<p class="note">กดประโยคแล้วยื่นให้คนท้องถิ่นดู ตัวหนังสือจะใหญ่เต็มจอ</p><div class="says">' + H.say.map(function(x, j){ return sayBtn(x, 'say' + j); }).join('') + '</div>';
+    }
+    var prev = list[(i - 1 + list.length) % list.length].id, next = list[(i + 1) % list.length].id;
+    return '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(top.t) + '" data-sheet="1"><div class="sheet-in">' +
+      '<div class="sheet-top"><span class="ic" aria-hidden="true">' + esc(top.ic) + '</span><h2>' + esc(top.t) + '</h2><button data-card="" aria-label="ปิด">✕</button></div>' +
+      body +
+      '<div class="pair"><button class="btn" data-card="' + prev + '">‹ เรื่องก่อนหน้า</button><button class="btn" data-card="' + next + '">เรื่องถัดไป ›</button></div>' +
+      '<p class="count">' + (i + 1) + ' / ' + list.length + ' · ปัดซ้ายขวาเพื่อดูเรื่องอื่น</p>' +
+    '</div></div>';
+  }
+  function showBig(){
+    var k = state.show, H = state.trip.help; if (!k || !H) return '';
+    var zh = '', en = '', th = '';
+    if (k === 'office') { zh = esc(H.office.zh) + (H.office.near ? '<span style="display:block;font-size:24px;line-height:1.45;margin-top:12px">' + esc(H.office.near) + '</span>' : ''); en = esc(H.office.addr); th = 'ช่วยพาไป' + esc(H.office.name); }
+    else if (/^c\d+-\d+$/.test(k)) { var p = k.slice(1).split('-'), c = H.cases[+p[0]], y = c && c.zh[+p[1]]; if (!y) return ''; zh = esc(y.zh); th = esc(y.th); }
+    else { var x = H.say[+k.slice(3)]; if (!x) return ''; zh = esc(x.zh); th = esc(x.th); }
+    return '<div class="showbig" role="dialog" aria-label="แสดงให้คนท้องถิ่นดู"><button data-show="" aria-label="ปิด">✕</button><p class="zh" lang="zh">' + zh + '</p>' + (en ? '<p class="en">' + en + '</p>' : '') + '<p class="th">' + th + '</p></div>';
+  }
+
+  /* Our own copy of the PDF inside the app (Sun, 17 Dec 69: no signal -> the button must still open it).
+     A web page can't open the phone's Files folder, so the page keeps a copy in the same store sw.js reads offline. */
+  /* Programme viewer (Sun 18 Dec 69, iPhone: "when I open pdf I don't have button to go back"). A PDF opened
+     from the home-screen app or LINE has no browser back button, so the robot turns each PDF page into a picture
+     and the page shows them here, with a close button on top and at the end. Phone back / swipe also closes it.
+     Opening it once keeps every page on the phone for offline use. */
+  function pdfPics(){ var T = state.trip, b = T.pdf.replace(/\.pdf$/, ''), a = []; for (var i = 1; i <= T.pdfn; i++) a.push(b + '-' + i + '.jpg'); return a; }
+  function pdfView(){
+    var T = state.trip; if (!state.pdfOpen || !T.pdfn) return '';
+    return '<div class="pdfv" id="pdfv" role="dialog" aria-modal="true" aria-label="โปรแกรมทัวร์ฉบับเต็ม">' +
+      '<div class="pdfv-bar"><button class="back" data-act="pdfclose" aria-label="ปิด">' + I.x + '</button>' +
+        '<div class="ttl"><h1>โปรแกรมทัวร์ฉบับเต็ม</h1><div class="kicker">' + T.pdfn + ' หน้า · ซูมได้</div></div><span class="topsp"></span></div>' +
+      '<div class="pdfv-pages">' + pdfPics().map(function(u, i){ return '<img src="' + esc(u) + '" alt="หน้า ' + (i + 1) + '" width="960" height="1358"' + (i > 1 ? ' loading="lazy"' : '') + ' decoding="async">'; }).join('') + '</div>' +
+      '<div class="pdfv-end"><a class="btn" href="' + esc(T.pdf) + '" download>' + I.dl + 'บันทึกไฟล์ PDF ลงเครื่อง</a>' +
+        '<button class="btn main" data-act="pdfclose">' + I.back + 'กลับไปหน้าโปรแกรม</button></div></div>';
+  }
+  function pdfOpen(){
+    state.pdfOpen = true; document.documentElement.classList.add('lock');
+    try { history.pushState({pdf:1}, ''); state.pdfPushed = true; } catch (e) {}
+    render(true);
+    if (window.caches) caches.open('sky-helper-v1').then(function(c){
+      return Promise.all(pdfPics().map(function(u){ return c.match(u).then(function(h){ return h || c.add(u); }); }));
+    }).then(function(){ if (!state.pdfKept) { state.pdfKept = true; } }, function(){});
+  }
+  function pdfClose(fromPop){
+    if (!state.pdfOpen) return;
+    state.pdfOpen = false; document.documentElement.classList.remove('lock');
+    if (!fromPop && state.pdfPushed) { state.pdfPushed = false; try { history.back(); } catch (e) {} }
+    state.pdfPushed = false; render(true);
+  }
+  window.addEventListener('popstate', function(){ if (state.pdfOpen) pdfClose(true); });
+  function keepPdf(){
+    var f = state.trip.pdf; if (!f || !window.caches) return;
+    var list = state.trip.pdfn ? pdfPics() : [f];   /* the page pictures are what the viewer shows, and much lighter */
+    caches.open('sky-helper-v1').then(function(c){ return Promise.all(list.map(function(u){ return c.match(u).then(function(hit){ return hit || c.add(u); }); })); })
+      .then(function(){ if (!state.pdfKept) { state.pdfKept = true; if (state.view === 'trip') render(true); } }, function(){});
+  }
+  function mealRow(label, v){ return '<div><span>' + label + '</span><b' + (v ? '' : ' class="none"') + '>' + (v ? esc(v) : 'ไม่ระบุในโปรแกรม') + '</b></div>'; }
+  var KIND = {air:'สนามบิน', nature:'ธรรมชาติ', city:'เมือง', temple:'วัด', shop:'ช้อปปิ้ง', food:'ร้านอาหาร'};
+  function isIOS(){ return /iPhone|iPad|iPod/.test(navigator.userAgent || ''); }
+  /* map + review links per place (Sun 18 Dec 69): Google / Apple Maps find the exact spot, TripAdvisor shows photos
+     and reviews, so we never write place descriptions ourselves. Apple Maps only on iPhone. */
+  function mapLinks(q, en){
+    var a = '';
+    if (q) a += '<a class="mlink" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">' + I.pin + 'Google Maps</a>';
+    if (q && isIOS()) a += '<a class="mlink" href="https://maps.apple.com/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">' + I.pin + 'Apple Maps</a>';
+    if (en) a += '<a class="mlink" href="https://www.tripadvisor.com/Search?q=' + encodeURIComponent(en) + '" target="_blank" rel="noopener">' + I.owl + 'TripAdvisor</a>';
+    return a ? '<div class="mlinks">' + a + '</div>' : '';
+  }
+  /* the whole day as one Google Maps route (start, stops, end; Google takes up to 9 stops in between) */
+  function dayRoute(d){
+    var q = []; d.places.forEach(function(p){ if (p.q && q.indexOf(p.q) < 0 && p.k !== 'air') q.push(p.q); });
+    if (d.hotelQ && q.indexOf(d.hotelQ) < 0) q.push(d.hotelQ);
+    if (q.length < 2) return '';
+    var mid = q.slice(1, -1).slice(0, 9);
+    return '<a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(q[0]) + '&destination=' + encodeURIComponent(q[q.length - 1]) +
+      (mid.length ? '&waypoints=' + mid.map(encodeURIComponent).join('%7C') : '') + '&travelmode=driving" target="_blank" rel="noopener">' + I.route + 'ดูเส้นทางทั้งวันใน Google Maps</a>';
+  }
+  /* the full programme PDF, kept inside the app by itself (Sun 18 Dec 69: "I don't want them to download it themselves") */
+  function pdfCard(T){
+    if (!T.pdf) return T.prog ? pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ฉบับเต็ม (PDF)', false) : '';
+    var env = instEnv(), inapp = env === 'line' || env === 'line-ios' || env === 'inapp';
+    return '<section class="card"><div><p class="when">ไฟล์จากผู้จัดทัวร์</p><h2>โปรแกรมทัวร์ฉบับเต็ม (PDF)</h2></div>' +
+      (T.pdfn ? '<button class="btn" data-act="pdfopen">' + I.doc + 'เปิดไฟล์โปรแกรม</button>' :
+        '<a class="btn" href="' + esc(T.pdf) + '" target="_blank" rel="noopener" data-keep="1">' + I.doc + 'เปิดไฟล์โปรแกรม</a>') +
+      (state.pdfKept ? '<p class="kept">' + I.ok + 'บันทึกไว้ในแอปแล้ว เปิดได้แม้ไม่มีเน็ต</p>' :
+        '<p class="note">' + (inapp ? 'เปิดจากไอคอน Sky Helper บนหน้าจอ แอปจะบันทึกไฟล์ไว้ให้เอง' : 'แอปกำลังบันทึกไฟล์ไว้ให้ เปิดหน้านี้ตอนมีเน็ตสักครู่') + '</p>') +
+    '</section>';
+  }
+  /* one line under the day title (Sun's Pinterest pick "Day 3: Scenic Views · 12 km · 9h"): stops · total ride · hotel */
+  function daySum(d){
+    var stops = d.places.filter(function(p){ return p.k !== 'air'; }).length, mins = 0;
+    d.places.forEach(function(p){
+      var h = /(\d+)\s*ชั่วโมง/.exec(p.ride || ''), m = /(\d+)\s*นาที/.exec(p.ride || '');
+      mins += (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0);
+    });
+    var out = [];
+    if (stops) out.push('<span>' + I.pin + stops + ' จุด</span>');
+    if (mins) out.push('<span>' + I.car + 'นั่งรถรวม ~' + (mins >= 60 ? Math.floor(mins / 60) + ' ชม.' : '') + (mins % 60 ? ' ' + (mins % 60) + ' นาที' : '') + '</span>');
+    return out.length ? '<p class="sum">' + out.join('') + '</p>' : '';
+  }
+  /* all days on one rail, tap a day to open it (Envato kit "Your Itinerary", Sun 18 Dec 69) */
+  function thShort(dt){ return dt.getDate() + ' ' + MONTHS[dt.getMonth()]; }
+  function overview(T){
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    return '<ol class="ovl" aria-label="ภาพรวมทุกวัน">' + T.days.map(function(d, i){
+      var dt = dayDate(i), cls = dt ? (dt < today ? 'done' : (+dt === +today ? 'today' : '')) : '';
+      var stops = d.places.filter(function(p){ return p.k !== 'air'; }), show = stops.slice(0, 4);
+      return '<li class="' + cls + '"><span class="rail" aria-hidden="true"><b>' + (cls === 'done' ? I.tick : i + 1) + '</b><i></i></span>' +
+        '<button class="ovd' + (T.photos.days[i] ? ' hasph' : '') + '" data-day="' + i + '"><span class="ovt"><p class="when">Day ' + (i + 1) + (dt ? ' · ' + thDate(dt, false) : '') + (cls === 'today' ? ' · วันนี้' : '') + '</p>' +
+        '<h3>' + esc(d.title || 'วันที่ ' + (i + 1)) + '</h3>' +
+        (show.length ? '<ul>' + show.map(function(p){ return '<li><span>' + esc(p.n) + '</span></li>'; }).join('') + '</ul>' : '') +
+        (stops.length > 4 ? '<span class="more">+ อีก ' + (stops.length - 4) + ' จุด</span>' : '') + '</span>' +
+        (T.photos.days[i] ? '<span class="ph"' + bg(T.photos.days[i]) + ' aria-hidden="true"></span>' : '') + '</button></li>';
+    }).join('') + '</ol>' + pdfCard(T) + photoCredit(T);
+  }
+  function trip(){
+    var T = state.trip;
+    if (!T.days.length) return '<section class="card"><h2>' + esc(T.name) + '</h2><p class="sub">โปรแกรมทัวร์ทั้งหมด แต่ละวันไปที่ไหน กินอะไร พักที่ไหน อยู่ในไฟล์นี้</p></section>' +
+      (T.prog || T.pdf ? pdfCard(T) : '<p class="note box" data-i="info">ยังไม่มีโปรแกรมรายวันของทริปนี้</p>');
+    var chips = '<div class="chips" role="group" aria-label="เลือกวัน"><button class="chip" id="daychipov" data-day="-1" aria-pressed="' + (state.day < 0) + '">ภาพรวม</button>' + T.days.map(function(_, i){
+      var di = dayDate(i);
+      return '<button class="chip" id="daychip' + i + '" data-day="' + i + '" aria-pressed="' + (i === state.day) + '" aria-label="วันที่ ' + (i + 1) + '">Day ' + (i + 1) + (di ? ' · ' + di.getDate() + ' ' + MONTHS[di.getMonth()] : '') + '</button>';
+    }).join('') + '</div>';
+    var b0 = T.back ? backDate() : null, d0 = departDate();
+    var head = '<section class="trhead"><div><h2>' + esc(T.title || T.name) + '</h2><p>' + (d0 ? thShort(d0) + (b0 ? ' – ' + thShort(b0) : '') : '') + (T.len ? ' · <b>' + T.len + ' วัน</b>' : '') + '</p></div>' +
+      (T.photos.cover ? '<span class="ph"' + bg(T.photos.cover) + ' role="img" aria-label="ภาพปลายทาง"></span>' : '') + '</section>';
+    chips = head + chips;
+    if (state.day < 0) return chips + overview(T);
+    var n = Math.min(state.day, T.days.length - 1), d = T.days[n], dt = dayDate(n), last = n === T.days.length - 1, k = 0;
+    var today = new Date(); today.setHours(0, 0, 0, 0); var past = !!(dt && dt < today);
+    var meals = [['เช้า', d.meals.b], ['กลางวัน', d.meals.l], ['เย็น', d.meals.d]].filter(function(m){ return m[1]; });
+    return chips +
+    (T.photos.days[n] ? '<div class="dayph"' + bg(T.photos.days[n]) + ' role="img" aria-label="ภาพของวันนี้"></div>' : '') +
+    '<section class="card dayhead">' +
+      '<div><p class="when">Day ' + (n + 1) + (dt ? ' · ' + thDate(dt, false) : '') + '</p>' +
+      '<h2>' + esc(d.title || 'วันที่ ' + (n + 1)) + '</h2>' + daySum(d) + '</div>' +
+      (d.places.length ? '<ol class="dayroute">' + d.places.map(function(p){
+        var air = p.k === 'air'; if (!air) k++;
+        return (p.ride ? '<li class="ride"><span class="tm"></span><span class="rt">' + I.car + esc(p.ride) + '</span></li>' : '') +
+          '<li class="stop' + (past ? ' done' : '') + '"><span class="tm">' + (past ? I.tick : '') + (p.t ? esc(p.t.replace(/\s*น\.$/, '')) : (air ? '' : '<span class="k">จุดที่ ' + k + '</span>')) + (air ? I.plane : '') + '</span><div>' +
+          (p.k ? '<p class="st"><span class="kind">' + KIND[p.k] + '</span></p>' : '') +
+          '<h3>' + esc(p.n) + '</h3>' + (p.en ? '<p class="en">' + esc(p.en) + '</p>' : '') +
+          (p.note ? '<p class="pn">' + esc(p.note) + '</p>' : '') + mapLinks(p.q, air ? '' : p.en) + '</div></li>';
+      }).join('') + '</ol>' : '') +
+      dayRoute(d) +
+    '</section>' +
+    (meals.length ? '<section class="card"><h3>อาหาร</h3><div class="meals">' + meals.map(function(m){ return '<div><span>' + m[0] + '</span>' + esc(m[1]) + '</div>'; }).join('') + '</div></section>' : '') +
+    (d.hotel ? '<section class="card stay"><div><p class="when">ที่พักคืนนี้</p><h3>' + esc(d.hotel) + '</h3>' + (d.hotelNote ? '<p class="sub">' + esc(d.hotelNote) + '</p>' : '') + '</div>' +
+      mapLinks(d.hotelQ, d.hotelQ) + '</section>' : '') +
+    (d.notes.length ? d.notes.map(function(x){ return '<p class="note box" data-i="warn">' + esc(x) + '</p>'; }).join('') : '') +
+    (n === 0 ? '<button class="btn" data-go="meet">' + I.meet + 'ดูจุดนัดพบวันเดินทาง</button>' : '') +
+    '<div class="pair"><button class="btn" data-day="' + (n - 1) + '"' + (n === 0 ? ' disabled' : '') + '>วันก่อนหน้า</button>' +
+    '<button class="btn main" data-day="' + (n + 1) + '"' + (last ? ' disabled' : '') + '>วันถัดไป</button></div>' +
+    '<p class="note box" data-i="info">สรุปจากไฟล์โปรแกรมของผู้จัดทัวร์ ลำดับสถานที่อาจเปลี่ยนตามหน้างาน ร้านอาหารผู้จัดทัวร์ไม่ระบุชื่อ' + (d.hotel ? ' โรงแรมอาจเป็นโรงแรมระดับเดียวกัน' : '') + '</p>' + (T.photos.days[n] ? photoCredit(T) : '');
+  }
+
+  function packItems(){
+    var out = [];
+    state.trip.prep.forEach(function(g, gi){ g.items.forEach(function(x, ii){ out.push('p' + gi + '-' + ii); }); });
+    return out;
+  }
+  function pack(){
+    var T = state.trip, ids = packItems(), done = ids.filter(function(id){ return state.ticks[id]; }).length;
+    var body = T.prep.length ?
+      '<div class="progress" role="status"><b class="num">เตรียมแล้ว ' + done + ' จาก ' + ids.length + ' อย่าง</b><div class="bar"><i style="width:' + Math.round(done / ids.length * 100) + '%"></i></div></div>' +
+      T.prep.map(function(g, gi){
+        return '<section class="group"><h3>' + esc(g.group) + '</h3><div class="checks">' + g.items.map(function(x, ii){
+          var id = 'p' + gi + '-' + ii;
+          return '<button class="check" role="checkbox" id="chk-' + id + '" data-tick="' + id + '" aria-checked="' + (!!state.ticks[id]) + '"><span class="boxmark">' + I.tick + '</span><span class="txt">' + esc(x) + '</span></button>';
+        }).join('') + '</div></section>';
+      }).join('')
+      : '<p class="note box" data-i="info">ยังไม่มีรายการเตรียมตัวของทริปนี้</p>';
+    var know = T.know.length ? '<h2 class="ask">รู้ไว้ก่อนไป</h2><div class="know">' + T.know.map(function(k){ return '<div>' + (k.title ? '<b>' + esc(k.title) + '</b>' : '') + '<p>' + esc(k.text) + '</p></div>'; }).join('') + '</div>' : '';
+    return body + know + '<p class="note box" data-i="info">' + (T.prog ? 'รายการนี้จัดตามปลายทางและเดือนที่เดินทาง รายละเอียดของทัวร์นี้ (เอกสารเข้าประเทศ ค่าทิป น้ำหนักกระเป๋า) อยู่ในไฟล์โปรแกรมทัวร์' : 'รายการนี้อ่านจากใบเตรียมตัวการเดินทางของทริป') + ' แตะเพื่อติ๊กของที่เตรียมแล้ว</p>' +
+      lineLink('มีคำถามเรื่องเตรียมตัว? ทักทีม SkyTailor') +
+      (T.prog && !T.pdf ? pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ (PDF)', false) : '');
+  }
+
+  function meet(){
+    var T = state.trip, m = T.meet, d = departDate();
+    if (T.sheetUrl) return '' +
+      '<section class="card result"><div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">ใบเตรียมตัวการเดินทางมาแล้ว</h2></div>' +
+      '<p class="sub">เวลานัด จุดนัดพบ เที่ยวบิน และเบอร์ติดต่อหัวหน้าทัวร์ อยู่ในไฟล์นี้</p>' + pdfBtn(T.sheetUrl, 'เปิดใบเตรียมตัวการเดินทาง (PDF)', true) + '</section>' +
+      '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
+    if (!m.time && !m.place) return '' +
+      '<section class="card result"><div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">เวลาและจุดนัดพบ อยู่ในใบเตรียมตัวการเดินทาง</h2></div>' +
+      '<p class="sub">ทีมจะส่งใบเตรียมตัวให้ทางแชต LINE ภายใน 3-7 วันก่อนเดินทาง ในใบมีเวลานัด จุดนัดพบ เที่ยวบิน และเบอร์หัวหน้าทัวร์</p>' +
+      lineLink('เปิดแชต LINE ของ SkyTailor') + '</section>' +
+      '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
+    var rows = (m.time ? '<div><span>เวลานัด</span><b>' + esc(m.time) + '</b></div>' : '') +
+      (m.spot ? '<div><span>จุดนัด</span><b>' + esc(m.spot) + '</b></div>' : '') +
+      (m.look ? '<div><span>มองหา</span><b>' + esc(m.look) + '</b></div>' : '');
+    return '' + sheetNote(T) +
+    '<section class="card result">' +
+      '<div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">' + esc(m.place || 'ทีมจะแจ้งจุดนัดพบก่อนเดินทาง') + '</h2></div>' +
+      (rows ? '<div class="info">' + rows + '</div>' : '') +
+      (m.steps.length ? '<ol>' + m.steps.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
+    '</section>' +
+    (T.flights.length ? '<section class="card"><h2>เที่ยวบิน</h2><div class="flights">' + T.flights.map(function(f){
+      return '<div><span>' + esc(f.day) + '</span><b>' + esc(f.route) + (f.no ? ' · ' + esc(f.no) : '') + (f.time ? '<br>' + esc(f.time) : '') + '</b></div>';
+    }).join('') + '</div></section>' : '') +
+    '<p class="note box" data-i="info">ชื่อและเบอร์โทรของเจ้าหน้าที่อยู่ในใบเตรียมตัวฉบับจริง หน้านี้ยังไม่แสดง เพราะลิงก์ส่งต่อกันได้</p>' +
+    '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
+  }
+
+  /* ---------- team screen: read a programme file or a Drive link ---------- */
+  var sampleFn = null, mcpNs = null, canImages = false, capsKnown = PAGE !== 'team';
+  var R = {busy:'', err:'', ok:'', pdf:null, total:0, next:1, batch:6, draft:null, ctl:null, link:'', code:'', src:'', stage:1, got1:false, got2:false};
+  var PROMPT = '';
+  var SAMPLE_COPY = {
+    not_granted:'ยังไม่ได้อนุญาตให้หน้านี้ถาม Claude จึงอ่านไฟล์ไม่ได้', sampling_disabled:'บัญชีนี้ใช้ Claude จากหน้านี้ไม่ได้',
+    rate_limited:'ใช้งานถึงขีดจำกัดแล้ว รอสักพักแล้วลองใหม่', session_expired:'ต้องลงชื่อเข้าใช้ Claude ใหม่ก่อน',
+    image_rejected:'ภาพจากไฟล์นี้ส่งให้ Claude ไม่ได้ ลองไฟล์อื่น', refused:'Claude ไม่อ่านไฟล์นี้ ลองไฟล์อื่น',
+    invalid_json:'Claude ตอบกลับมาไม่ครบ ลองกดอ่านอีกครั้ง หรือใช้ไฟล์ที่สั้นลง', prompt_too_large:'ไฟล์นี้ยาวเกินไป ลองแบ่งไฟล์',
+    cancelled:'หยุดอ่านแล้ว', images_unavailable:'หน้านี้ส่งภาพให้ Claude ไม่ได้'
+  };
+  var DRIVE_COPY = {
+    needs_reauth:'ต้องเชื่อม Google Drive ใหม่ในการตั้งค่าของ Claude', server_not_connected:'ยังไม่ได้เชื่อม Google Drive กับ Claude',
+    not_in_manifest:'หน้านี้ยังไม่ได้รับอนุญาตให้อ่าน Google Drive', blocked_by_policy:'การอ่าน Google Drive ใช้ไม่ได้กับบัญชีนี้',
+    approval_required:'ต้องกดอนุญาตให้หน้านี้อ่าน Google Drive ก่อน', tool_error:'Google Drive เปิดไฟล์นี้ไม่ได้ ตรวจว่าลิงก์ถูกและบัญชีนี้เปิดไฟล์ได้',
+    response_too_large:'ไฟล์นี้ใหญ่เกินกว่าจะอ่านผ่าน Drive ให้วางไฟล์แทน', server_unavailable:'Google Drive ไม่ตอบ ลองใหม่อีกครั้ง'
+  };
+  function setBusy(t){ R.busy = t; R.err = ''; R.ok = ''; if (state.view === 'drop') render(true); }
+  function fail(t){ R.busy = ''; R.err = t; if (state.view === 'drop') render(true); }
+  function applyTrip(raw, label){
+    if (R.stage === 2 && raw && typeof raw === 'object') raw.sheet = true;
+    if (R.stage !== 2 && R.draft && R.draft.sheet === true && raw && typeof raw === 'object') raw.sheet = true;
+    var T = norm(raw);
+    if (!T.days.length && !T.prep.length) { fail('อ่าน' + label + 'แล้ว แต่ยังไม่เจอโปรแกรมรายวันหรือรายการเตรียมตัว'); return false; }
+    var places = 0, items = 0; T.days.forEach(function(d){ places += d.places.length; }); T.prep.forEach(function(g){ items += g.items.length; });
+    DL.checked = false; DL.msg = ''; DL.err = '';
+    R.draft = raw; state.trip = T; state.fromFile = true; if (R.stage === 2) R.got2 = true; else R.got1 = true; state.day = 0; state.ticks = allTicks[tripKey(T)] || {}; save();
+    R.busy = ''; R.err = '';
+    R.ok = 'อ่าน' + label + 'แล้ว ได้ ' + T.days.length + ' วัน ' + places + ' สถานที่ และรายการเตรียมตัว ' + items + ' ข้อ';
+    if (state.view === 'drop') render(true);
+    return true;
+  }
+  async function ask(blobs, text, label, viaDrive){
+    setBusy('กำลังให้ Claude อ่าน' + label + ' อาจใช้เวลาราว 1 นาที');
+    R.ctl = new AbortController();
+    var prompt = PROMPT +
+      (R.draft ? '\n\nJSON so far from earlier pages of the same document. Add what the new pages give, fix it where they correct it, and return the whole object:\n' + JSON.stringify(R.draft).slice(0, 30000) : '') +
+      (blobs.length ? '\n\nThe page images are attached in order.' : '') +
+      (text ? '\n\n' + (viaDrive ? 'Text of the document as Google Drive read it. Thai vowels and tone marks may be missing: restore words only where the meaning is certain, and say in "doubts" that the text came damaged.' : 'Rough text pulled from the same pages. Thai vowels and tone marks may be missing here, so trust the images where they differ.') + '\n<document>\n' + text + '\n</document>' : '');
+    var opts = {signal:R.ctl.signal};
+    if (blobs.length) opts.images = blobs;
+    try {
+      var out;
+      if (typeof sampleFn.json === 'function') out = await sampleFn.json(prompt, opts);
+      else { var r = await sampleFn(prompt, opts), s = r.text, a = s.indexOf('{'), b = s.lastIndexOf('}'); out = JSON.parse(s.slice(a, b + 1)); }
+      return applyTrip(out, label);
+    } catch (e) {
+      fail(SAMPLE_COPY[e && e.code] || 'อ่านไม่สำเร็จ ลองอีกครั้ง');
+      return false;
+    }
+  }
+  async function readBatch(){
+    var from = R.next, to = Math.min(R.total, from + R.batch - 1), blobs = [], text = '';
+    try {
+      for (var p = from; p <= to; p++) {
+        setBusy('กำลังเตรียมหน้า ' + p + ' จาก ' + R.total);
+        var page = await R.pdf.getPage(p);
+        if (canImages) {
+          var v1 = page.getViewport({scale:1});
+          var vp = page.getViewport({scale:Math.sqrt(1150000 / (v1.width * v1.height))});
+          var c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+          var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+          await page.render({canvasContext:ctx, viewport:vp}).promise;
+          var blob = await new Promise(function(res){ c.toBlob(res, 'image/jpeg', 0.86); });
+          if (blob) blobs.push(blob);
+          c.width = c.height = 0;
+        }
+        try { var tc = await page.getTextContent(); text += '\n[page ' + p + ']\n' + tc.items.map(function(i){ return i.str || ''; }).join(' ').slice(0, canImages ? 3000 : 9000); } catch (e2) {}
+      }
+    } catch (e) { fail('เตรียมหน้าของไฟล์ PDF นี้ไม่สำเร็จ'); return; }
+    if (!blobs.length && !text.trim()) { fail('ไฟล์นี้ไม่มีข้อความให้อ่าน และหน้านี้ส่งภาพให้ Claude ไม่ได้'); return; }
+    var ok = await ask(blobs, text, 'หน้า ' + from + ' ถึง ' + to + ' จาก ' + R.total, false);
+    if (ok) R.next = to + 1;
+    if (state.view === 'drop') render(true);
+  }
+  async function takeFile(file, keep){
+    if (!file || R.busy) return;
+    if (!capsKnown) { fail('หน้านี้ยังเตรียมไม่เสร็จ รอสักครู่แล้วลองใหม่'); return; }
+    if (!sampleFn) { fail('หน้านี้อ่านไฟล์ได้เมื่อเปิดใน Claude เท่านั้น'); return; }
+    R.pdf = null; R.total = 0; R.next = 1; R.ok = ''; R.src = S(file.name, 80); R.stage = keep ? 2 : 1;
+    if (keep) { if (!state.fromFile) R.draft = null; } else { R.draft = null; R.got1 = false; R.got2 = false; }
+    var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    if (isPdf) {
+      if (!window.pdfjsLib) { fail('ตัวอ่าน PDF โหลดไม่สำเร็จ ลองเปิดหน้านี้ใหม่'); return; }
+      setBusy('กำลังเปิดไฟล์ PDF');
+      try { var buf = await file.arrayBuffer(); R.pdf = await window.pdfjsLib.getDocument({data:buf}).promise; }
+      catch (e) { fail('เปิดไฟล์ PDF นี้ไม่ได้'); return; }
+      R.total = R.pdf.numPages; R.next = 1;
+      await readBatch();
+    } else if (/^image\/(jpeg|png|webp|gif)$/.test(file.type)) {
+      if (!canImages) { fail('หน้านี้ส่งภาพให้ Claude ไม่ได้ ใช้ไฟล์ PDF แทน'); return; }
+      await ask([file], '', 'ภาพ', false);
+    } else fail('รับเฉพาะไฟล์ PDF หรือรูปภาพ');
+  }
+  async function takeLink(){
+    if (R.busy) return;
+    var m = /[-\w]{25,}/.exec(R.link || '');
+    if (!m) { fail('ไม่เจอรหัสไฟล์ในลิงก์นี้ ให้วางลิงก์ไฟล์จาก Google Drive'); return; }
+    if (!capsKnown) { fail('หน้านี้ยังเตรียมไม่เสร็จ รอสักครู่แล้วลองใหม่'); return; }
+    if (!sampleFn) { fail('หน้านี้อ่านไฟล์ได้เมื่อเปิดใน Claude เท่านั้น'); return; }
+    if (!mcpNs) { fail('หน้านี้ยังเชื่อม Google Drive ไม่ได้ ให้วางไฟล์แทน'); return; }
+    R.pdf = null; R.total = 0; R.next = 1; R.draft = null; R.ok = ''; R.src = 'ลิงก์ Google Drive';
+    setBusy('กำลังอ่านไฟล์จาก Google Drive');
+    var text = '';
+    try {
+      var res = await mcpNs.callTool('Google Drive', 'read_file_content', {fileId:m[0]});
+      A(res && res.content, 200).forEach(function(b){ if (b && b.type === 'text' && typeof b.text === 'string') text += b.text + '\n'; });
+      if (!text.trim() && res && res.payload != null) text = typeof res.payload === 'string' ? res.payload : JSON.stringify(res.payload);
+    } catch (e) { fail(DRIVE_COPY[e && e.code] || 'อ่านไฟล์จาก Google Drive ไม่สำเร็จ'); return; }
+    if (!text.trim()) { fail('Google Drive ไม่ส่งข้อความของไฟล์นี้กลับมา ให้วางไฟล์แทน'); return; }
+    await ask([], text.slice(0, 60000), 'ไฟล์จาก Google Drive', true);
+  }
+  /* Programme PDFs live on uptour.net under Skytailor's agent folder 897, named by the tour code from the back office. */
+  function upUrl(c){
+    c = String(c || '').trim();
+    if (/^[A-Za-z0-9][A-Za-z0-9-]{2,29}$/.test(c)) return 'https://uptour.net/pdf/897/' + encodeURIComponent(c) + '.pdf';
+    var m = /^https?:\/\/(?:www\.)?(?:uptour\.net|tourfiles\.vm101\.net)\/[^\s"'<>]+$/i.exec(c);
+    return m ? m[0] : '';
+  }
+  function drop(){
+    var off = capsKnown && !sampleFn, T = state.trip, more = R.pdf && R.next <= R.total && !R.busy;
+    return '' +
+    '<p class="note">ทำ 2 ขั้น ผู้ช่วยจะสร้างหน้าลูกค้าของทริปนั้นให้ ขั้นที่ 2 ทำทีหลังได้</p>' +
+    (off ? '<p class="err" role="alert">หน้านี้อ่านไฟล์ได้เมื่อเปิดใน Claude และอนุญาตให้ถาม Claude</p>' : '') +
+    '<section class="card" aria-label="ขั้นที่ 1 โปรแกรมทัวร์"><h2>1. โปรแกรมทัวร์' + (R.got1 ? ' ✓' : '') + '</h2>' +
+    '<div><label class="lbl" for="tcode">รหัสทัวร์ หรือลิงก์ไฟล์จาก uptour</label>' +
+    '<input class="field" type="text" id="tcode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="เช่น 007-B08501 หรือวางลิงก์ uptour.net" value="' + esc(R.code) + '"></div>' +
+    '<a class="btn" id="uplink" target="_blank" rel="noopener" style="text-align:center;text-decoration:none' + (upUrl(R.code) ? '' : ';opacity:.45;pointer-events:none') + '" href="' + esc(upUrl(R.code) || '#') + '">เปิดไฟล์โปรแกรมจาก uptour</a>' +
+    '<p class="note">ในหน้าที่เปิดขึ้น กดดาวน์โหลดไฟล์ PDF แล้ววางไฟล์นั้นในช่องนี้</p>' +
+    '<label class="dropzone' + (off || R.busy ? ' off' : '') + '" for="file" data-zone="1"><b>วางไฟล์โปรแกรมทัวร์</b><small>PDF จาก uptour</small>' +
+      '<input type="file" id="file" accept="application/pdf,image/jpeg,image/png,image/webp"' + (off || R.busy ? ' disabled' : '') + '></label></section>' +
+    '<section class="card" aria-label="ขั้นที่ 2 ใบเตรียมตัวการเดินทาง"><h2>2. ใบเตรียมตัวการเดินทาง' + (R.got2 ? ' ✓' : ' (ทำทีหลังได้)') + '</h2>' +
+    '<p class="note">ใบนี้มีเวลาและจุดนัดพบ ถ้ายังไม่ได้ หน้าลูกค้าจะเขียนว่า ทีมจะแจ้งจุดนัดพบก่อนเดินทาง ได้ใบแล้วค่อยวางเพิ่ม ข้อมูลจากขั้นที่ 1 ยังอยู่</p>' +
+    '<label class="dropzone' + (off || R.busy ? ' off' : '') + '" for="file2" data-zone="2"><b>วางใบเตรียมตัวการเดินทาง</b><small>PDF หรือรูปภาพ</small>' +
+      '<input type="file" id="file2" accept="application/pdf,image/jpeg,image/png,image/webp"' + (off || R.busy ? ' disabled' : '') + '></label></section>' +
+    '<div aria-live="polite" style="display:flex;flex-direction:column;gap:10px">' +
+      (R.busy ? '<p class="busy">' + esc(R.busy) + '</p><button class="btn" data-act="stop">หยุดอ่าน</button>' : '') +
+      (R.err ? '<p class="err" role="alert">' + esc(R.err) + '</p>' : '') +
+      (R.ok ? '<p class="okmsg">' + esc(R.ok) + '</p>' : '') +
+    '</div>' +
+    (more ? '<button class="btn main" data-act="more">อ่านต่อ หน้า ' + R.next + ' ถึง ' + Math.min(R.total, R.next + R.batch - 1) + '</button><p class="note">ไฟล์นี้มี ' + R.total + ' หน้า อ่านทีละ ' + R.batch + ' หน้า กดอ่านต่อจนครบก่อนตรวจ</p>' : '') +
+    (state.fromFile ? doubtsBox('Claude ขอให้ทีมตรวจ ' + T.doubts.length + ' จุดนี้') +
+      '<p class="note box">ตรวจหน้าลูกค้ากับไฟล์ต้นฉบับทุกครั้งก่อนส่ง ผู้ช่วยอ่านตามที่ไฟล์เขียน ถ้าไฟล์เขียนผิด หน้าลูกค้าก็ผิดตาม</p>' +
+      '<button class="btn main" data-go="home">ดูหน้าลูกค้าของทริปนี้</button>' +
+      '<button class="btn" data-act="copy">คัดลอกข้อมูลทริป</button>' +
+      (state.copied ? '<p class="note box" role="status">' + esc(state.copied) + '</p>' : '') +
+      '<button class="btn" data-act="reset">กลับไปใช้ทริปตัวอย่าง</button>'
+      : '<button class="btn" data-go="home">ดูหน้าลูกค้าของทริปตัวอย่าง</button>') +
+    dlBox() +
+    '<p class="note box">ไฟล์ไม่ได้ถูกเก็บไว้ที่ไหน หน้านี้ส่งภาพของหน้าเอกสารให้ Claude อ่าน แล้วเก็บผลไว้ในเครื่องนี้เท่านั้น หน้าลูกค้าที่ดาวน์โหลดไปต้องอัปโหลดขึ้นเว็บเองก่อนส่งลิงก์ให้ลูกค้า</p>';
+  }
+
+  /* ---------- team screen: save the checked trip as one customer page file ---------- */
+  var dlNs = null, DL = {checked:false, busy:false, msg:'', err:''};
+  function dlBox(){
+    if (!dlNs) return '';
+    return '<section class="team" aria-label="ดาวน์โหลดหน้าลูกค้า"><h3>ดาวน์โหลดหน้าลูกค้า</h3>' +
+      '<p class="note">ได้ไฟล์ .html หนึ่งไฟล์ต่อทริป เปิดได้เองในมือถือ ไม่มีกล่องสำหรับทีม ปุ่ม LINE เปิดแชต @skytailortravel และชื่อไฟล์สุ่มท้ายไว้ให้เดาลิงก์ยาก</p>' +
+      '<button class="check" role="checkbox" data-act="dlcheck" aria-checked="' + DL.checked + '"><span class="boxmark">' + I.tick + '</span><span class="txt">ตรวจหน้าลูกค้ากับไฟล์ต้นฉบับครบทุกจุดแล้ว</span></button>' +
+      '<button class="btn main" data-act="dl"' + (DL.checked && !DL.busy ? '' : ' disabled') + '>ดาวน์โหลดหน้าลูกค้า (.html)</button>' +
+      (DL.msg ? '<p class="okmsg" role="status">' + esc(DL.msg) + '</p>' : '') +
+      (DL.err ? '<p class="err" role="alert">' + esc(DL.err) + '</p>' : '') +
+      '</section>';
+  }
+  function slugPart(){ var c = 'abcdefghjkmnpqrstuvwxyz23456789', o = '', a = new Uint32Array(8); try { crypto.getRandomValues(a); } catch (e) { for (var j = 0; j < 8; j++) a[j] = Math.floor(Math.random() * 1e9); } for (var i = 0; i < 8; i++) o += c[a[i] % c.length]; return o; }
+  function customerHtml(){
+    var T = JSON.parse(JSON.stringify(state.trip)); T.doubts = [];
+    var json = JSON.stringify(T).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    var js = SELF_JS.replace("var PAGE = 'team';", function(){ return "var PAGE = 'customer';"; })
+                    .replace(/var BUILT_IN = [^\n]*\n/, function(){ return 'var BUILT_IN = ' + json + ';\n'; })
+                    .replace(/var PROMPT = \[[\s\S]*?\]\.join\('\\n'\);/, function(){ return "var PROMPT = '';"; });
+    if (js.indexOf("var PAGE = 'customer';") < 0 || js.indexOf('var BUILT_IN = ' + json) < 0) throw new Error('build');
+    var css = Array.prototype.map.call(document.querySelectorAll('head style'), function(st){ return st.textContent; }).join('\n');
+    return '<!DOCTYPE html>\n<html lang="th">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+      '<title>' + esc(T.name) + ' · SkyTailor</title>\n<meta name="robots" content="noindex, nofollow">\n<meta name="apple-mobile-web-app-title" content="ทริปของฉัน">\n' +
+      '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+      '<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">\n' +
+      '<style>\n' + css + '\n</style>\n</head>\n<body>\n<div class="app">\n  <div class="teambar" id="teambar" hidden></div>\n  <header class="top" id="top"></header>\n' +
+      '  <main id="view" style="display:flex;flex-direction:column;gap:18px"></main>\n</div>\n<nav class="tabs" id="tabsnav" aria-label="เมนูหลัก"><div id="tabs"></div></nav>\n' +
+      '<script>' + js + '</' + 'script>\n</body>\n</html>\n';
+  }
+  function download(){
+    var html;
+    try { html = customerHtml(); } catch (e) { DL.err = 'สร้างไฟล์ไม่สำเร็จ'; DL.msg = ''; render(true); return; }
+    var name = 'trip-' + (state.trip.depart || 'nodate') + '-' + slugPart() + '.html';
+    DL.busy = true; DL.err = ''; DL.msg = ''; render(true);
+    dlNs.save({filename:name, data:html}).then(function(){ DL.busy = false; DL.msg = 'บันทึกแล้ว: ' + name; render(true); }, function(e){
+      var c = e && e.code; DL.busy = false;
+      DL.err = c === 'declined' ? 'ยกเลิกการบันทึก' : c === 'rate_limited' ? 'รอสักครู่แล้วกดอีกครั้ง' : c === 'host_unavailable' ? 'แอปนี้บันทึกไฟล์ไม่ได้ ลองเปิดหน้านี้ในเบราว์เซอร์บนคอมพิวเตอร์' : 'บันทึกไฟล์ไม่สำเร็จ';
+      render(true);
+    });
+  }
+
+  /* Install helper (Sun, 17 Dec 69: "can we make it easier for them?").
+     Android Chrome gives a one-tap install (beforeinstallprompt). iPhone Safari has no such prompt,
+     so it gets picture steps. Inside LINE (or Facebook / IG / TikTok) nothing can be installed:
+     open the page in the phone's own browser first (LINE: ?openExternalBrowser=1). Hidden once installed. */
+  var INST = {evt:null, done:false, copied:''};
+  function instEnv(){
+    var ua = navigator.userAgent || '', mm = function(q){ try { return window.matchMedia(q).matches; } catch (e) { return false; } };
+    if (mm('(display-mode: standalone)') || mm('(display-mode: minimal-ui)') || navigator.standalone === true) return 'app';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (/\bLine\//i.test(ua)) return ios ? 'line-ios' : 'line';
+    if (/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok/i.test(ua)) return 'inapp';
+    if (ios) return /CriOS|FxiOS|EdgiOS/.test(ua) ? 'ios-other' : 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    return 'desktop';
+  }
+  function pageUrl(){ return location.href.split('#')[0].replace(/([?&])openExternalBrowser=1&?/, '$1').replace(/[?&]$/, ''); }
+  function extUrl(){ var u = pageUrl(); return u + (u.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1'; }
+  function instSteps(list){
+    return '<ol class="inst-steps">' + list.map(function(x, i){
+      return '<li><span class="n">' + (i + 1) + '</span><span class="ic" aria-hidden="true">' + x[0] + '</span><span>' + x[1] + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function copyBox(){
+    return '<button class="btn" data-act="copylink">' + I.link + (INST.copied === 'ok' ? 'คัดลอกลิงก์แล้ว' : 'คัดลอกลิงก์') + '</button>' +
+      (INST.copied === 'fail' ? '<p class="url">' + esc(pageUrl()) + '</p>' : '');
+  }
+  /* Friend's test 17 Dec 69: airplane mode showed a black screen. iPhone keeps the home-screen app apart
+     from Safari, so the app must be opened once with internet. Show whether this copy is ready offline. */
+  function offlineLine(){
+    var env = instEnv();
+    if (env === 'ios' || env === 'ios-other') return '';   /* iPhone: Safari's copy is not the home-screen app's copy */
+    if (state.offline === true) return '<p class="kept">' + I.ok + 'พร้อมใช้แบบไม่มีเน็ตแล้ว</p>';
+    if (state.offline === false && env === 'app') return '<p class="note box" data-i="info">ยังใช้แบบไม่มีเน็ตไม่ได้ เปิดหน้านี้ตอนมีเน็ตสักครั้ง แล้วรอให้ขึ้นว่า พร้อมใช้แบบไม่มีเน็ตแล้ว</p>';
+    return '';
+  }
+  function instSection(){
+    var env = instEnv();
+    if (env === 'app' || env === 'desktop') return '';
+    var head = '<div class="inst-head"><img src="icon-180.png" alt=""><div><b>เก็บ Sky Helper ไว้บนหน้าจอ</b>' +
+      '<span>เปิดจากไอคอนได้เลย ไม่ต้องหาลิงก์ในแชต</span></div></div>';
+    var body;
+    if (INST.done) body = '<p class="done">' + I.ok + 'ติดตั้งแล้ว เปิดจากไอคอน Sky Helper 1 ครั้งตอนมีเน็ต จากนั้นใช้ได้แม้ไม่มีเน็ต</p>';
+    else if (env === 'line' || env === 'line-ios') body =
+      '<p class="note" style="margin:0">ตอนนี้เปิดอยู่ใน LINE กดปุ่มนี้เพื่อเปิดใน' + (env === 'line-ios' ? ' Safari' : 'เบราว์เซอร์') + ' หน้านี้จะใช้ได้แม้ไม่มีเน็ต และเพิ่มลงหน้าจอได้</p>' +
+      '<a class="btn main" href="' + esc(extUrl()) + '">' + I.out + (env === 'line-ios' ? 'เปิดใน Safari' : 'เปิดในเบราว์เซอร์') + '</a>' +
+      '<p class="small">ถ้าไม่เปิด คัดลอกลิงก์ แล้ววางใน' + (env === 'line-ios' ? ' Safari' : ' Chrome') + '</p>' + copyBox();
+    else if (env === 'inapp') body =
+      '<p class="note" style="margin:0">แอปนี้ติดตั้งไม่ได้ กดเมนู ⋯ แล้วเลือก "เปิดในเบราว์เซอร์" หรือคัดลอกลิงก์ไปวางใน Safari / Chrome</p>' + copyBox();
+    else if (env === 'android' && INST.evt) body =
+      '<button class="btn main" data-act="install">' + I.install + 'ติดตั้ง Sky Helper</button>' +
+      '<p class="small">ฟรี ไม่ต้องเข้า Play Store ใช้พื้นที่น้อยมาก<br>ติดตั้งแล้วเปิดจากไอคอน 1 ครั้งตอนมีเน็ต จากนั้นใช้ได้แม้ไม่มีเน็ต</p>';
+    else if (!INST.open) body =
+      '<button class="btn main" data-act="instopen">' + I.addhome + 'เพิ่ม Sky Helper ลงหน้าจอ</button>' +
+      '<p class="small">' + (env === 'android' ? 'Chrome' : 'iPhone') + ' ไม่ให้เว็บเพิ่มตัวเองลงหน้าจอได้ ลูกค้าเพิ่มเองได้ใน ' + (env === 'android' ? '2' : '3') + ' แตะ กดแล้วจะบอกว่าแตะตรงไหน</p>';
+    else if (env === 'android') body = instSteps([
+      [I.kebab, 'แตะ ⋮ มุมขวาบนของ Chrome'],
+      [I.addhome, 'เลือก <q>เพิ่มลงในหน้าจอหลัก</q> แล้วกด <q>ติดตั้ง</q>']]);
+    else body = instSteps([
+      [I.menu, env === 'ios' ? 'แตะปุ่ม 3 ขีด ☰ ด้านล่างของ Safari' : 'แตะเมนูของเบราว์เซอร์'],
+      [I.share, 'แตะ <q>แชร์</q>'],
+      [I.addhome, 'เลือก <q>เพิ่มไปยังหน้าจอโฮม</q> แล้วกด <q>เพิ่ม</q>']]) +
+      '<p class="small">ไม่อยากเพิ่มก็ได้ หน้านี้ใน Safari ก็ใช้ได้แม้ไม่มีเน็ต แค่อย่าปิดแท็บนี้</p>';
+    return '<section class="inst" aria-label="ติดตั้ง Sky Helper">' + head + body + '</section>';
+  }
+
+  /* Thai line breaks, one rule for every tour (Sun 18 Dec 69: "ชั้น / 4 ประตู 2", "ยาว / 46 เมตร", "(3U)" alone).
+     Thai has no spaces between words, so a space usually sits between a word and a number or a bracket. Keep
+     those pairs together: word+number, number+unit, word+short (bracket). Done on text only, never attributes. */
+  var NB = '\u00a0';
+  /* loan words the phone's Thai dictionary splits in the middle ("แอร์ / ไลน์"): a word joiner between letters
+     keeps each one whole (invisible, nothing to see or type). Add more here when a tour shows a new one. */
+  var KEEP = ['แอร์ไลน์','แอร์เวย์','เคาน์เตอร์','เทอร์มินอล','ไฮไลท์','ไฮไลต์','ช้อปปิ้ง','ช็อปปิ้ง','เอาท์เล็ท','เอาต์เล็ต','ดิวตี้ฟรี','มาร์เก็ต','สตรีท','ทาวเวอร์','เซ็นเตอร์','พาร์ค','รีสอร์ท','รีสอร์ต','เช็คอิน','เช็กอิน'];
+  var KEEP_RE = new RegExp(KEEP.join('|'), 'g');
+  function glueText(s){
+    s = s.replace(KEEP_RE, function(w){   /* never before a vowel / tone mark, so the letters still stack */
+      return w.replace(/(.)(?=[^\u0E31\u0E34-\u0E3A\u0E47-\u0E4E])/g, '$1\u2060').replace(/\u2060$/, ''); });
+    return s.replace(/([^\s\d(]) (?=\d)/g, '$1' + NB)
+            .replace(/(\d) (?=[^\s\d(–—-])/g, '$1' + NB)
+            .replace(/([^\s]) (?=\([^()\s]{1,8}\))/g, '$1' + NB);
+  }
+  function glue(root){
+    if (!root || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(root, 4, null), n, list = [];
+    while ((n = w.nextNode())) if (/ |[\u0E00-\u0E7F]{4}/.test(n.nodeValue)) list.push(n);
+    list.forEach(function(t){ var v = glueText(t.nodeValue); if (v !== t.nodeValue) t.nodeValue = v; });
+  }
+
+  var RENDER = {home:home, trip:trip, pack:pack, meet:meet, drop:drop, sos:sos};
+  function render(keepScroll){
+    renderTop(); renderTabs();
+    document.getElementById('view').innerHTML = RENDER[state.view]() +
+      sosCard() + showBig() + pdfView();
+    glue(document.getElementById('view'));
+    if (!keepScroll) window.scrollTo(0, 0);
+    if (state.view === 'trip') { var c = document.getElementById(state.day < 0 ? 'daychipov' : 'daychip' + state.day); if (c && c.scrollIntoView) c.scrollIntoView({block:'nearest', inline:'center'}); }
+  }
+  function go(v){
+    if (VIEWS.indexOf(v) < 0) v = START;
+    if (v === 'sos' && !state.trip.help) v = START;
+    state.view = v; state.lineNote = false; state.copied = ''; state.show = ''; state.card = '';
+    var want = v === START ? '' : '#' + v;
+    if (location.hash !== want) { try { history.replaceState(null, '', want || location.pathname + location.search); } catch (e) { location.hash = want; } }
+    render(false);
+  }
+
+  document.addEventListener('click', function(ev){
+    var k = ev.target.closest && ev.target.closest('a[data-keep]'); if (k) { keepPdf(); return; }
+    var b = ev.target.closest('button'); if (!b || b.disabled) return;
+    var d = b.dataset;
+    if (d.go) { go(d.go); return; }
+    if (d.show !== undefined) { state.show = d.show; render(true); return; }
+    if (d.card !== undefined) { state.card = d.card; render(true); if (d.card) { var sh = document.querySelector('.sheet-in'); if (sh) sh.scrollTop = 0; } return; }
+    if (d.today !== undefined) { state.day = +d.today; go('trip'); return; }
+    if (d.day !== undefined) { var n = +d.day; if (n >= -1 && n < state.trip.days.length) { var fromOv = state.day < 0 && n >= 0; state.day = n; render(!fromOv); } return; }
+    if (d.tick) { state.ticks[d.tick] = !state.ticks[d.tick]; save(); render(true); var again = document.getElementById('chk-' + d.tick); if (again) again.focus({preventScroll:true}); return; }
+    if (d.act === 'pdfopen') { pdfOpen(); return; }
+    if (d.act === 'theme') { try { localStorage.setItem(THEME_KEY, isDark() ? 'light' : 'dark'); } catch (x) {} applyTheme(); render(true); return; }
+    if (d.act === 'instopen') { INST.open = true; render(true); return; }
+    if (d.act === 'pdfclose') { pdfClose(false); return; }
+    if (d.act === 'install') {
+      var e = INST.evt; if (!e) return;
+      INST.evt = null;
+      try { e.prompt(); } catch (x) { render(true); return; }
+      Promise.resolve(e.userChoice).then(function(c){ if (c && c.outcome === 'accepted') INST.done = true; render(true); }, function(){ render(true); });
+      return;
+    }
+    if (d.act === 'copylink') {
+      var fin = function(t){ INST.copied = t; render(true); };
+      try { navigator.clipboard.writeText(pageUrl()).then(function(){ fin('ok'); }, function(){ fin('fail'); }); } catch (x) { fin('fail'); }
+      return;
+    }
+    if (d.act === 'tk') {   /* no re-render: the card stays put and only its lower part slides */
+      state.tkOpen = !state.tkOpen;
+      var tc = b.closest('.tcard'), bd = document.getElementById('tkbody');
+      if (tc) tc.classList.toggle('open', state.tkOpen);
+      if (bd) { if (state.tkOpen) bd.removeAttribute('aria-hidden'); else bd.setAttribute('aria-hidden', 'true'); }
+      b.setAttribute('aria-expanded', String(state.tkOpen)); b.setAttribute('aria-label', state.tkOpen ? 'ย่อ Travel card' : 'ดู Travel card ฉบับเต็ม');
+      return;
+    }
+    if (d.act === 'line') { state.lineNote = true; render(true); return; }
+    if (d.rate) { var kv = d.rate.split('-'); fb[kv[0]] = +kv[1]; fbSave(); render(true); var sb = document.querySelector('[data-rate="' + d.rate + '"]'); if (sb) sb.focus({preventScroll:true}); return; }
+    if (d.ok) { fb.ok = d.ok; fbSave(); render(true); return; }
+    if (d.act === 'fbsend') {
+      if (!(fb.a && fb.t && fb.ok)) return;
+      var F = state.trip.form;
+      if (F && navigator.sendBeacon) {      /* a copy of the answers for the team's review sheet */
+        var fd = new FormData();
+        if (F['case']) fd.append(F['case'], state.trip.caseCode); if (F.a) fd.append(F.a, fb.a); if (F.t) fd.append(F.t, fb.t);
+        if (F.text) fd.append(F.text, fb.text || ''); if (F.ok) fd.append(F.ok, fb.ok === 'yes' ? 'ได้' : 'ไม่ต้องลง');
+        try { navigator.sendBeacon(F.action, fd); } catch (e) {}
+      }
+      fb.sent = true; fbSave(); var u = LINE_MSG + encodeURIComponent(fbMessage()); render(true); location.href = u; return;
+    }
+    if (d.act === 'dlcheck') { DL.checked = !DL.checked; DL.msg = ''; DL.err = ''; render(true); var c2 = document.querySelector('[data-act="dlcheck"]'); if (c2) c2.focus({preventScroll:true}); return; }
+    if (d.act === 'dl') { if (dlNs && DL.checked && !DL.busy) download(); return; }
+    if (d.act === 'link') { takeLink(); return; }
+    if (d.act === 'more') { if (R.pdf && !R.busy) readBatch(); return; }
+    if (d.act === 'stop') { if (R.ctl) R.ctl.abort(); return; }
+    if (d.act === 'reset') { R.got1 = false; R.got2 = false; R.code = ''; DL.checked = false; DL.msg = ''; DL.err = ''; state.trip = norm(BUILT_IN); state.fromFile = false; state.day = 0; state.ticks = allTicks[tripKey(state.trip)] || {}; R.pdf = null; R.draft = null; R.ok = ''; R.err = ''; save(); render(true); return; }
+    if (d.act === 'copy') {
+      var done = function(t){ state.copied = t; render(true); };
+      try { navigator.clipboard.writeText(JSON.stringify(state.trip, null, 1)).then(function(){ done('คัดลอกแล้ว วางให้ Claude เพื่อออกหน้าลูกค้าของทริปนี้ได้'); }, function(){ done('คัดลอกไม่สำเร็จในแอปนี้'); }); }
+      catch (e) { done('คัดลอกไม่สำเร็จในแอปนี้'); }
+      return;
+    }
+  });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && state.show) { state.show = ''; render(true); } else if (ev.key === 'Escape' && state.card) { state.card = ''; render(true); } });
+  /* flashcards: swipe sideways to the next / previous topic; a tap on the dark backdrop closes */
+  var swipeX = null;
+  document.addEventListener('touchstart', function(ev){ swipeX = ev.target.closest && ev.target.closest('.sheet') && ev.touches.length === 1 ? ev.touches[0].clientX : null; }, {passive:true});
+  document.addEventListener('touchend', function(ev){
+    if (swipeX === null || !state.card || state.show) return;
+    var dx = ev.changedTouches[0].clientX - swipeX; swipeX = null;
+    if (Math.abs(dx) < 70) return;
+    var b = document.querySelectorAll('.sheet .pair button')[dx < 0 ? 1 : 0]; if (b) b.click();
+  }, {passive:true});
+  document.addEventListener('click', function(ev){ if (ev.target.classList && ev.target.classList.contains('sheet')) { state.card = ''; render(true); } });
+  document.addEventListener('change', function(ev){
+    var t = ev.target;
+    if (t && t.id === 'file' && t.files && t.files[0]) takeFile(t.files[0], false);
+    if (t && t.id === 'file2' && t.files && t.files[0]) takeFile(t.files[0], true);
+  });
+  document.addEventListener('input', function(ev){
+    if (ev.target && ev.target.id === 'fbtext') { fb.text = String(ev.target.value || '').slice(0, 600); fbSave(); }
+    if (ev.target && ev.target.id === 'drive') R.link = String(ev.target.value || '').slice(0, 500);
+    if (ev.target && ev.target.id === 'tcode') {
+      R.code = String(ev.target.value || '').slice(0, 300);
+      var a = document.getElementById('uplink'), u = upUrl(R.code);
+      if (a) { a.href = u || '#'; a.style.opacity = u ? '' : '.45'; a.style.pointerEvents = u ? '' : 'none'; }
+    }
+  });
+  if (PAGE === 'team') {
+    /* The PDF reader and its worker are this page's own files. */
+    try { if (window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js'; } catch (e) {}
+    document.addEventListener('dragover', function(ev){ ev.preventDefault(); });
+    document.addEventListener('drop', function(ev){
+      ev.preventDefault();
+      var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      var z = ev.target && ev.target.closest ? ev.target.closest('[data-zone]') : null;
+      if (f && state.view === 'drop') takeFile(f, !!(z && z.getAttribute('data-zone') === '2'));
+    });
+    var known = function(){ capsKnown = true; if (state.view === 'drop' && !R.busy && !(document.activeElement && document.activeElement.id === 'drive')) render(true); };
+    if (window.claude && typeof window.claude.use === 'function') {
+      window.claude.use('sample').then(function(s){
+        sampleFn = typeof s === 'function' ? s : null;
+        if (!sampleFn || typeof sampleFn.limits !== 'function') return;
+        return sampleFn.limits().then(function(l){ if (l && l.images) { canImages = true; R.batch = Math.max(1, Math.min(8, +l.images.maxCount || 1)); } }, function(){});
+      }, function(){}).then(known);
+      window.claude.use('downloads').then(function(n){ dlNs = n && typeof n.save === 'function' ? n : null; if (dlNs && state.view === 'drop' && !R.busy) render(true); }, function(){});
+      window.claude.use('mcp').then(function(m){ mcpNs = m && typeof m.callTool === 'function' ? m : null; }, function(){});
+    } else known();
+  }
+  window.addEventListener('hashchange', function(){
+    var v = location.hash.slice(1) || START;
+    if (v !== state.view && VIEWS.indexOf(v) >= 0) go(v);
+  });
+
+  if (PAGE === 'customer') {
+    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); INST.evt = e; if (state.view === 'home') render(true); });
+    window.addEventListener('appinstalled', function(){ INST.evt = null; INST.done = true; if (state.view === 'home') render(true); });
+  }
+  if (PAGE === 'customer' && state.trip.pdf && window.caches) {
+    keepPdf();   /* saves the programme inside the app by itself: no download step for the customer */
+  }
+  /* during the trip the programme opens on today's day */
+  (function(){ var d = departDate(); if (!d || !state.trip.days.length) return; var t = new Date(); t.setHours(0, 0, 0, 0); var i = Math.round((t - d) / 86400000); if (i >= 0 && i < state.trip.days.length) state.day = i; })();
+  var first = location.hash.slice(1);
+  if (VIEWS.indexOf(first) >= 0 && (first !== 'sos' || state.trip.help)) state.view = first;
+  render(false);
+  mateInit();
+  /* keep this page on the phone for when there is no internet (sw.js sits next to the page on the site) */
+  if (PAGE === 'customer' && location.protocol === 'https:' && 'serviceWorker' in navigator) {
+    try {
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+      var check = function(){
+        if (!window.caches) return;
+        caches.open('sky-helper-v1').then(function(c){ return c.match(location.href.split('#')[0], {ignoreSearch: true}).then(function(h){ return h || c.match('./'); }); })
+          .then(function(hit){ var ok = !!hit && !!navigator.serviceWorker.controller; if (state.offline !== ok) { state.offline = ok; if (state.view === 'home') render(true); } }, function(){});
+      };
+      navigator.serviceWorker.ready.then(function(){ setTimeout(check, 400); });
+      navigator.serviceWorker.addEventListener('controllerchange', function(){ setTimeout(check, 400); });
+      check();
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
