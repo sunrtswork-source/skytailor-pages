@@ -232,7 +232,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .call span{color:var(--muted);font-size:14.5px}
 .call.wide{width:100%}
 .call.hot{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
-.call.hot b{color:var(--btn-ink);font-size:22px}.call.hot span{color:#3a3220}
+.call.hot b{color:var(--btn-ink);font-size:22px}.call.hot span{color:var(--btn-ink);opacity:.88}
 .card h3{font-family:var(--font-display);font-size:18px;color:var(--ink)}
 .office .addr{font-size:15px;color:var(--muted)}
 .says{display:flex;flex-direction:column;gap:8px}
@@ -271,6 +271,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .meals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .meals div{background:var(--surface-2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:14px}
 .meals span{color:var(--muted);font-size:12.5px}
+@media (max-width:360px){.meals{gap:6px}.meals div{padding:9px 7px;font-size:13px}}
 .stay h3{font-family:var(--font-display);font-size:17px;margin:0}
 .stay .when{margin:0}
 /* Sun's mix, 18 Dec 69 (3 layouts, same SkyTailor colours): home = big countdown + small cream ticket that
@@ -419,6 +420,8 @@ button.slide{padding:0;font:inherit;color:inherit;cursor:zoom-in}
 .zoomv{position:fixed;inset:0;z-index:21;background:#111;touch-action:pan-x pan-y pinch-zoom}
 .zoomv-in{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:flex}
 .zoomv-in img{flex:none;width:150vw;max-width:1080px;height:auto;margin:auto}
+/* PC and tablet: the whole picture fits the window */
+@media (min-width:700px){.zoomv-in img{width:auto;max-width:96vw;height:96vh;object-fit:contain}.slide img{max-height:calc(92vh - 290px);object-fit:contain}button.slide{background:none;border:0}}
 .zoomv>button{position:absolute;display:grid;place-items:center;padding:0;z-index:1;right:16px;top:calc(14px + env(safe-area-inset-top,0px));width:48px;height:48px;border-radius:50%;border:0;background:#FFFEF5;color:#111;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .slide .art{background:linear-gradient(160deg,#2B2B2B,#161616);height:200px;display:grid;place-items:center;position:relative}
 .slide .art svg{height:172px;width:auto}
@@ -513,7 +516,7 @@ html.dark .tk-mini .t{color:var(--muted)}
 .tcard .ticket-head{margin:-18px -18px 0}
 .tk-sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:16px 0 2px}
 .tk-sum .codes{font-family:var(--font-display);font-weight:600;font-size:26px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
-.tk-sum .codes svg{width:20px;height:20px;color:var(--accent-ink)}
+.tk-sum .codes svg{flex:none;width:20px;height:20px;color:var(--accent-ink)}
 .tk-sum .flag{font-size:18px}
 .tk-sum .d{font-size:12px;color:var(--muted);text-align:right;line-height:1.35;letter-spacing:.06em}
 .tk-sum .d b{display:block;color:var(--ink);font-size:15px;letter-spacing:0;font-family:var(--font-display);font-weight:600}
@@ -545,6 +548,8 @@ html.lock,html.lock body{overflow:hidden}
 .note.box{background:var(--surface);border:0}
 .btn{background:var(--surface);border-color:var(--line);border-radius:999px}
 .btn.main{background:var(--btn-bg);color:var(--btn-ink)}
+/* very small phones: no button text on two lines, the plane stays on the card */
+@media (max-width:360px){.btn{font-size:15.5px;padding:10px 12px}.pair .btn{padding:10px 6px;white-space:nowrap}.tk-sum .codes{font-size:22px;gap:7px;letter-spacing:.04em}}
 .back{background:var(--surface);border:0;box-shadow:0 2px 10px rgba(34,34,34,.08);color:var(--ink);text-decoration:none}
 .top:not(.home){display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px}
 .top .ttl{text-align:center}
@@ -576,6 +581,7 @@ html.lock,html.lock body{overflow:hidden}
 .ovd.hasph{flex-direction:row;align-items:stretch;gap:12px}
 .ovd .ovt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .ovd .ph{flex:none;width:92px;height:92px;align-self:flex-start;border-radius:14px;background:#ddd center/cover}
+@media (max-width:360px){.ovd .ph{width:68px;height:68px}.trhead .ph{width:92px;height:68px}}   /* small phones: smaller pictures, so place names stay whole */
 .ovd.hasph ul{grid-template-columns:1fr}
 .ovl .rail b{color:#222}
 .ovl .done .rail b{background:#fff}
@@ -995,7 +1001,8 @@ html.lock,html.lock body{overflow:hidden}
     var T = state.trip, d0 = departDate(); if (!d0 || !T.days.length) return '';
     var t = new Date(); t.setHours(0, 0, 0, 0); var i = Math.round((t - d0) / 86400000);
     if (i < 0 || i >= T.days.length) return '';
-    var d = T.days[i], stops = d.places.slice(0, 4);
+    var d = T.days[i], stops = d.places.slice(0, 4), end = d.places[d.places.length - 1];
+    if (d.places.length > 4 && end.k === 'air') stops[3] = end;     /* the flight home is never the one left out */
     return '<section class="card today" aria-label="วันนี้"><div><p class="when">วันนี้ · Day ' + (i + 1) + '</p><h2>' + esc(d.title || 'วันที่ ' + (i + 1)) + '</h2></div>' +
       (stops.length ? '<ol class="tdl">' + stops.map(function(p){
         return '<li><span class="tt">' + (p.t ? esc(p.t.replace(/\s*น\.$/, '')) : (p.k === 'air' ? I.plane : I.pin)) + '</span><span class="tn">' + esc(p.n) + '</span></li>';
@@ -1023,10 +1030,10 @@ html.lock,html.lock body{overflow:hidden}
       '</div></div>' +
       '<button class="tk-tog" data-act="tk" aria-controls="tkbody" aria-expanded="' + open + '" aria-label="' + (open ? 'ย่อ Travel card' : 'ดู Travel card ฉบับเต็ม') + '"><i class="chev" aria-hidden="true"></i></button>' +
       (ph === 'before' || ph === 'during' ? '' : liveStrip(ph)) + '</section>';
-    return '' + hero(ph) + card + (ph === 'before' ? meetBox(T) + packRow() : '') + (ph === 'during' ? todayBox() : '') + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
+    return '' + hero(ph) + card + (ph === 'before' ? meetBox(T) + packRow() : '') + (ph === 'during' || ph === 'return' ? todayBox() : '') + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
     /* no tiles here: the bottom tabs already go to โปรแกรม / เตรียมตัว / นัดพบ (Sun, 17 Dec 69) */
     (T.photos.cover ? photoCredit(T) : '') +
-    (PAGE === 'customer' ? offlineLine() + instSection()
+    (PAGE === 'customer' ? offlineLine() + (ph === 'after' ? '' : instSection())
      : '<button class="btn" data-act="line">ถามทีม SkyTailor ทาง LINE</button>') +
     (state.lineNote ? '<p class="note box" role="status">ปุ่มนี้ยังเป็นตัวอย่าง ในของจริงจะเปิดแชต LINE ของ SkyTailor</p>' : '') +
     (PAGE === 'join' ?
@@ -1364,18 +1371,20 @@ html.lock,html.lock body{overflow:hidden}
       (m.spot ? '<p class="sub">' + esc(m.spot) + '</p>' : '') + '</div><button class="btn" data-go="meet">' + I.pin + 'ดูจุดนัดและเที่ยวบิน</button></section>';
   }
 
+  /* only before the trip: nobody packs at home once they have left */
+  function packBtn(){ return phase() === 'before' ? '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>' : ''; }
   function meet(){
     var T = state.trip, m = T.meet, d = departDate();
     if (T.sheetUrl) return '' +
       '<section class="card result"><div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">ใบเตรียมตัวการเดินทางมาแล้ว</h2></div>' +
       '<p class="sub">เวลานัด จุดนัดพบ เที่ยวบิน และเบอร์ติดต่อหัวหน้าทัวร์ อยู่ในไฟล์นี้</p>' + pdfBtn(T.sheetUrl, 'เปิดใบเตรียมตัวการเดินทาง (PDF)', true) + '</section>' +
-      '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
+      packBtn();
     if (!m.time && !m.place) return '' +
       '<section class="card result"><div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">เวลาและจุดนัดพบ อยู่ในใบเตรียมตัวการเดินทาง</h2></div>' +
       (phase() === 'before' ? '<p class="sub">ทีมจะส่งใบเตรียมตัวให้ทางแชต LINE ภายใน 3-7 วันก่อนเดินทาง ในใบมีเวลานัด จุดนัดพบ เที่ยวบิน และเบอร์หัวหน้าทัวร์</p>' :
         '<p class="sub">ใบเตรียมตัวอยู่ในแชต LINE ของ SkyTailor มีเที่ยวบิน และเบอร์หัวหน้าทัวร์ ถ้าหาไม่เจอ ทักทีมได้เลย</p>') +   /* already travelling: no "3-7 days before" */
       lineLink('เปิดแชต LINE ของ SkyTailor') + '</section>' +
-      (phase() === 'before' ? '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>' : '');
+      packBtn();
     var rows = (m.time ? '<div><span>เวลานัด</span><b>' + esc(m.time) + '</b></div>' : '') +
       (m.spot ? '<div><span>จุดนัด</span><b>' + esc(m.spot) + '</b></div>' : '') +
       (m.look ? '<div><span>มองหา</span><b>' + esc(m.look) + '</b></div>' : '');
@@ -1389,7 +1398,7 @@ html.lock,html.lock body{overflow:hidden}
       return '<div><span>' + esc(f.day) + '</span><b>' + esc(f.route) + (f.no ? ' · ' + esc(f.no) : '') + (f.time ? '<br>' + esc(f.time) : '') + '</b></div>';
     }).join('') + '</div></section>' : '') +
     '<p class="note box" data-i="info">ชื่อและเบอร์โทรของหัวหน้าทัวร์อยู่ในใบเตรียมตัวที่ทีมส่งให้ทางแชต LINE หน้านี้ไม่แสดง เพราะลิงก์ส่งต่อกันได้</p>' +
-    '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
+    packBtn();
   }
 
   /* ---------- team screen: read a programme file or a Drive link ---------- */
@@ -1638,7 +1647,7 @@ html.lock,html.lock body{overflow:hidden}
       '<p class="small">ฟรี ไม่ต้องเข้า Play Store ใช้พื้นที่น้อยมาก<br>ติดตั้งแล้วเปิดจากไอคอน 1 ครั้งตอนมีเน็ต จากนั้นใช้ได้แม้ไม่มีเน็ต</p>';
     else if (!INST.open) body =
       '<button class="btn main" data-act="instopen">' + I.addhome + 'เพิ่ม Sky Helper ลงหน้าจอ</button>' +
-      '<p class="small">' + (env === 'android' ? 'Chrome' : 'iPhone') + ' ไม่ให้เว็บเพิ่มตัวเองลงหน้าจอได้ ลูกค้าเพิ่มเองได้ใน ' + (env === 'android' ? '2' : '3') + ' แตะ กดแล้วจะบอกว่าแตะตรงไหน</p>';
+      '<p class="small">' + (env === 'android' ? 'Chrome' : 'iPhone') + ' ไม่ให้เว็บเพิ่มตัวเองลงหน้าจอได้ แต่คุณเพิ่มเองได้ใน ' + (env === 'android' ? '2' : '3') + ' แตะ กดแล้วจะบอกว่าแตะตรงไหน</p>';
     else if (env === 'android') body = instSteps([
       [I.kebab, 'แตะ ⋮ มุมขวาบนของ Chrome'],
       [I.addhome, 'เลือก <q>เพิ่มลงในหน้าจอหลัก</q> แล้วกด <q>ติดตั้ง</q>']]);
@@ -1656,13 +1665,16 @@ html.lock,html.lock body{overflow:hidden}
   var NB = '\u00a0';
   /* loan words the phone's Thai dictionary splits in the middle ("แอร์ / ไลน์"): a word joiner between letters
      keeps each one whole (invisible, nothing to see or type). Add more here when a tour shows a new one. */
-  var KEEP = ['แอร์ไลน์','แอร์เวย์','เคาน์เตอร์','เทอร์มินอล','ไฮไลท์','ไฮไลต์','ช้อปปิ้ง','ช็อปปิ้ง','เอาท์เล็ท','เอาต์เล็ต','ดิวตี้ฟรี','มาร์เก็ต','สตรีท','ทาวเวอร์','เซ็นเตอร์','พาร์ค','รีสอร์ท','รีสอร์ต','เช็คอิน','เช็กอิน','ใบเตรียมตัว','กระเป๋าถือ','คนขับรถ','หัวแบน','หุบเขา','อุทยานแห่งชาติ','นัดพบ','เฉิงตู','จิ่วจ้ายโกว','เทียนฟู่','ฮาร์บิน','ปักกิ่ง','สุวรรณภูมิ','ดอนเมือง','ย่าปู้ลี่','หมู่บ้านหิมะ','ทักทีม'];
-  var KEEP_RE = new RegExp(KEEP.join('|'), 'g');
+  var KEEP = ['แอร์ไลน์','แอร์เวย์','เคาน์เตอร์','เทอร์มินอล','ไฮไลท์','ไฮไลต์','ช้อปปิ้ง','ช็อปปิ้ง','เอาท์เล็ท','เอาต์เล็ต','ดิวตี้ฟรี','มาร์เก็ต','สตรีท','ทาวเวอร์','เซ็นเตอร์','พาร์ค','รีสอร์ท','รีสอร์ต','เช็คอิน','เช็กอิน','ใบเตรียมตัว','กระเป๋าถือ','คนขับรถ','หัวแบน','หุบเขา','อุทยานแห่งชาติ','นัดพบ','เฉิงตู','จิ่วจ้ายโกว','เทียนฟู่','ฮาร์บิน','ปักกิ่ง','สุวรรณภูมิ','ดอนเมือง','ย่าปู้ลี่','หมู่บ้านหิมะ','ทักทีม','ซุปตาร์','สี่ดรุณี','ซวงเฉียวโกว','ตูเจียงเอี้ยน','เหมียนหยาง','เสฉวน','มูตันเจียง','นานาชาติ','ตกเครื่อง','บาดเจ็บ','ช่วยเหลือ','พักผ่อน','เต็มที่นะ','สวัสดิภาพนะ','สถานกงสุล','สถานทูต','พื้นเมือง','ขนเป็ด','มือถือ','เดินทาง','ระหว่างทริป','ทริปนี้','หัวหน้าทัวร์','ภัตตาคาร','อาหาร','ขั้นตอน','เอกสาร','ต้องการ','ยินยอม','ค่ายมือถือ','โรงแรม'];
+  var KEEP_RE = new RegExp(KEEP.sort(function(a, b){ return b.length - a.length; }).join('|'), 'g');
   function glueText(s){
-    s = s.replace(KEEP_RE, function(w){   /* never before a vowel / tone mark, so the letters still stack */
-      return w.replace(/(.)(?=[^\u0E31\u0E34-\u0E3A\u0E47-\u0E4E])/g, '$1\u2060').replace(/\u2060$/, ''); });
+    s = s.replace(KEEP_RE, function(w, at, all){   /* never before a vowel / tone mark, so the letters still stack */
+      var a = all.charAt(at - 1), z = all.charAt(at + w.length);
+      /* a line may turn before and after a kept word: two of them side by side would else be cut anywhere */
+      return (/[\u0E01-\u0E4E]/.test(a) ? '\u200b' : '') + w.replace(/(.)(?=[^\u0E31\u0E34-\u0E3A\u0E47-\u0E4E])/g, '$1\u2060').replace(/\u2060$/, '') +
+        (/[\u0E01-\u0E2E\u0E40-\u0E44]/.test(z) ? '\u200b' : ''); });
     return s.replace(/([^\s\d(]) (?=\d)/g, '$1' + NB)
-            .replace(/(\d) (?=[^\s\d(–—-])/g, '$1' + NB)
+            .replace(/(\d) (?=[^\s\d(–—-])(?!เ\u2060ค\u2060า\u2060น)/g, '$1' + NB)
             .replace(/([^\s]) (?=\([^()\s]{1,8}\))/g, '$1' + NB);
   }
   function glue(root){
