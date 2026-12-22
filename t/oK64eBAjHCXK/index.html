@@ -955,7 +955,7 @@ html.lock,html.lock body{overflow:hidden}
   }
   function home(){
     var T = state.trip, d = departDate(), ph = phase(), b = state.trip.back ? backDate() : null;
-    var to = T.code3 ? '<span class="flag" aria-hidden="true">' + esc(T.flag) + '</span>' + T.code3 : esc(T.name);
+    var to = T.code3 ? (noFlag(T.flag) === T.flag ? '<span class="flag" aria-hidden="true">' + esc(T.flag) + '</span>' : '') + T.code3 : esc(T.name);
     /* Travel card (Sun 18 Dec 69): ONE card. The dark band and the summary row never move; tapping the arrow
        only slides the details open underneath (and back), so nothing on screen jumps. */
     var open = !!state.tkOpen;
@@ -1012,7 +1012,7 @@ html.lock,html.lock body{overflow:hidden}
   function tipTopics(){ return state.trip.know.map(function(k, i){ return {id:'k' + i, t:(k.title || 'เรื่องที่ ' + (i + 1)).replace(/\([^)]*\)/g, function(m){ return m.replace(/ /g, '\u00a0'); }), ic:tipIcon(k)}; }); }
   function cardList(){ return curSub() === 'tips' ? tipTopics() : state.trip.help ? topics(state.trip.help) : []; }
   function tiles(list){
-    return '<div class="topics">' + list.map(function(x){ return '<button class="topic" data-card="' + x.id + '"><span class="ic" aria-hidden="true">' + esc(x.ic) + '</span>' + esc(x.t) + '</button>'; }).join('') + '</div>';
+    return '<div class="topics">' + list.map(function(x){ return '<button class="topic" data-card="' + x.id + '"><span class="ic" aria-hidden="true">' + esc(noFlag(x.ic)) + '</span>' + esc(x.t) + '</button>'; }).join('') + '</div>';
   }
   function subSwitch(){
     var a = subs(), cur = curSub(); if (a.length < 2) return '';
@@ -1066,7 +1066,7 @@ html.lock,html.lock body{overflow:hidden}
     }
     var prev = list[(i - 1 + list.length) % list.length].id, next = list[(i + 1) % list.length].id;
     return '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(top.t) + '" data-sheet="1"><div class="sheet-in">' +
-      '<div class="sheet-top"><span class="ic" aria-hidden="true">' + esc(top.ic) + '</span><h2>' + esc(top.t) + '</h2><button data-card="" aria-label="ปิด">✕</button></div>' +
+      '<div class="sheet-top"><span class="ic" aria-hidden="true">' + esc(noFlag(top.ic)) + '</span><h2>' + esc(top.t) + '</h2><button data-card="" aria-label="ปิด">✕</button></div>' +
       body +
       '<div class="pair"><button class="btn" data-card="' + prev + '">‹ เรื่องก่อนหน้า</button><button class="btn" data-card="' + next + '">เรื่องถัดไป ›</button></div>' +
       '<p class="count">' + (i + 1) + ' / ' + list.length + ' · ปัดซ้ายขวาเพื่อดูเรื่องอื่น</p>' +
@@ -1120,6 +1120,8 @@ html.lock,html.lock body{overflow:hidden}
   }
   function mealRow(label, v){ return '<div><span>' + label + '</span><b' + (v ? '' : ' class="none"') + '>' + (v ? esc(v) : 'ไม่ระบุในโปรแกรม') + '</b></div>'; }
   var KIND = {air:'สนามบิน', nature:'ธรรมชาติ', city:'เมือง', temple:'วัด', shop:'ช้อปปิ้ง', food:'ร้านอาหาร'};
+  /* Windows has no flag pictures and shows the letters "CN" instead: no flag there, a building for the embassy */
+  function noFlag(e){ return /Windows/.test(navigator.userAgent || '') && /\uD83C[\uDDE6-\uDDFF]/.test(e) ? '🏛️' : e; }
   function isIOS(){ return /iPhone|iPad|iPod/.test(navigator.userAgent || ''); }
   /* map + review links per place (Sun 18 Dec 69): Google / Apple Maps find the exact spot, TripAdvisor shows photos
      and reviews, so we never write place descriptions ourselves. Apple Maps only on iPhone. */
