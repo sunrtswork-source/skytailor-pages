@@ -331,6 +331,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .dayroute .ride .rt svg{width:16px;height:16px;flex:none}
 .dayroute .stop:last-child .tm{border-right-color:transparent}
 .dayroute .mlinks,.stay .mlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media (max-width:360px){.dayroute .mlinks,.stay .mlinks{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* small phones: 'Google Maps' stuck out of its button */
 .dayroute .mlink,.stay .mlink{flex-direction:column;gap:3px;min-height:54px;padding:6px 2px;border-radius:14px;font-size:12px;white-space:nowrap}
 .dayroute .mlink svg,.stay .mlink svg{width:17px;height:17px}
 .dayroute h3{font-weight:600}
@@ -1251,9 +1252,10 @@ html.lock,html.lock body{overflow:hidden}
       '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
     if (!m.time && !m.place) return '' +
       '<section class="card result"><div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">เวลาและจุดนัดพบ อยู่ในใบเตรียมตัวการเดินทาง</h2></div>' +
-      '<p class="sub">ทีมจะส่งใบเตรียมตัวให้ทางแชต LINE ภายใน 3-7 วันก่อนเดินทาง ในใบมีเวลานัด จุดนัดพบ เที่ยวบิน และเบอร์หัวหน้าทัวร์</p>' +
+      (phase() === 'before' ? '<p class="sub">ทีมจะส่งใบเตรียมตัวให้ทางแชต LINE ภายใน 3-7 วันก่อนเดินทาง ในใบมีเวลานัด จุดนัดพบ เที่ยวบิน และเบอร์หัวหน้าทัวร์</p>' :
+        '<p class="sub">ใบเตรียมตัวอยู่ในแชต LINE ของ SkyTailor มีเที่ยวบิน และเบอร์หัวหน้าทัวร์ ถ้าหาไม่เจอ ทักทีมได้เลย</p>') +   /* already travelling: no "3-7 days before" */
       lineLink('เปิดแชต LINE ของ SkyTailor') + '</section>' +
-      '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
+      (phase() === 'before' ? '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>' : '');
     var rows = (m.time ? '<div><span>เวลานัด</span><b>' + esc(m.time) + '</b></div>' : '') +
       (m.spot ? '<div><span>จุดนัด</span><b>' + esc(m.spot) + '</b></div>' : '') +
       (m.look ? '<div><span>มองหา</span><b>' + esc(m.look) + '</b></div>' : '');
@@ -1534,7 +1536,7 @@ html.lock,html.lock body{overflow:hidden}
   var NB = '\u00a0';
   /* loan words the phone's Thai dictionary splits in the middle ("แอร์ / ไลน์"): a word joiner between letters
      keeps each one whole (invisible, nothing to see or type). Add more here when a tour shows a new one. */
-  var KEEP = ['แอร์ไลน์','แอร์เวย์','เคาน์เตอร์','เทอร์มินอล','ไฮไลท์','ไฮไลต์','ช้อปปิ้ง','ช็อปปิ้ง','เอาท์เล็ท','เอาต์เล็ต','ดิวตี้ฟรี','มาร์เก็ต','สตรีท','ทาวเวอร์','เซ็นเตอร์','พาร์ค','รีสอร์ท','รีสอร์ต','เช็คอิน','เช็กอิน','ใบเตรียมตัว','กระเป๋าถือ','คนขับรถ','หัวแบน','หุบเขา','อุทยานแห่งชาติ','นัดพบ'];
+  var KEEP = ['แอร์ไลน์','แอร์เวย์','เคาน์เตอร์','เทอร์มินอล','ไฮไลท์','ไฮไลต์','ช้อปปิ้ง','ช็อปปิ้ง','เอาท์เล็ท','เอาต์เล็ต','ดิวตี้ฟรี','มาร์เก็ต','สตรีท','ทาวเวอร์','เซ็นเตอร์','พาร์ค','รีสอร์ท','รีสอร์ต','เช็คอิน','เช็กอิน','ใบเตรียมตัว','กระเป๋าถือ','คนขับรถ','หัวแบน','หุบเขา','อุทยานแห่งชาติ','นัดพบ','เฉิงตู','จิ่วจ้ายโกว','เทียนฟู่','ฮาร์บิน','ปักกิ่ง','สุวรรณภูมิ','ดอนเมือง','ย่าปู้ลี่','หมู่บ้านหิมะ','ทักทีม'];
   var KEEP_RE = new RegExp(KEEP.join('|'), 'g');
   function glueText(s){
     s = s.replace(KEEP_RE, function(w){   /* never before a vowel / tone mark, so the letters still stack */
