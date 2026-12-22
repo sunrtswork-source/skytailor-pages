@@ -162,10 +162,6 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 /* added for the real-document build */
 .info div{grid-template-columns:76px minmax(0,1fr)}
 .info b.none{color:var(--muted);font-weight:400}
-.know{display:flex;flex-direction:column;gap:10px}
-.know div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.know b{display:block;font-family:var(--font-display);font-weight:600;color:var(--accent-ink);font-size:15.5px}
-.know p{font-size:15.5px}
 .flights{display:flex;flex-direction:column;gap:8px}
 .flights div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;font-size:15.5px}
 .flights span{color:var(--muted)}
@@ -397,17 +393,20 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .sheet-top button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;display:grid;place-items:center}
 .sheet ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
 .sheet .count{text-align:center;color:var(--muted);font-size:13.5px;margin:0}
-/* good-to-know cards side by side, swipe sideways */
-.know{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
-.know::-webkit-scrollbar{display:none}
-.know div{scroll-snap-align:start}
+/* คู่มือทริป (Sun 19 + 23 Dec 69): one menu button, two sub types inside. ช่วยด่วน stays first and red;
+   รู้ไว้ก่อนไปเที่ยว uses the same tiles + flashcards */
+.seg.sub button{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px;line-height:1.25;font-size:15px}
+.seg.sub button svg{width:19px;height:19px;flex:none}
+.seg.sub button[data-sub="help"]{color:#B8402A}
+.seg.sub button[data-sub="help"][aria-pressed="true"]{background:#B8402A;color:#FFFFFF}
+html.dark .seg.sub button[data-sub="help"]{color:#F3A892}
+html.dark .seg.sub button[data-sub="help"][aria-pressed="true"]{background:#B8402A;color:#FFFFFF}
+.sheet p.tip{font-size:16.5px;line-height:1.65;margin:0}
 .showbig{position:fixed;inset:0;z-index:20;background:#FFFEF5;color:#111;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));overflow:auto}
 .showbig .zh{font-size:40px;font-weight:700;line-height:1.35;word-break:break-all}
 .showbig .en{font-size:20px;line-height:1.45}
 .showbig .th{font-size:16px;color:#555}
 .showbig button{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:1px solid #bbb;background:#fff;color:#111;font-size:26px;text-align:center}
-.tab.sos{color:#F3A892}
-.tab.sos[aria-current="page"]{color:#F3A892}
 
 /* icons in front of notes and buttons (Nina, 17 Dec 69) */
 /* install helper (Sun, 17 Dec 69: "make it easier for them") */
@@ -586,6 +585,8 @@ html.lock,html.lock body{overflow:hidden}
     plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-1.7l-8-4.8V3.8a1.5 1.5 0 0 0-3 0V9l-8 4.8v1.7l8-2.4v5.1l-2.2 1.6V21L11.5 20l3.7 1v-1.2L13 18.2v-5.1z" transform="rotate(90 12 12)"/></svg>',
     chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
     sos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+    guide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5.2 7.6 4.5 4 4.5v13c3.6 0 6.3.7 8 2 1.7-1.3 4.4-2 8-2v-13c-3.6 0-6.3.7-8 2z"/><path d="M12 6.5v13"/></svg>',
+    bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
     phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
     doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
     car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><path d="M7 19v1M17 19v1M5 11h14"/></svg>',
@@ -681,7 +682,7 @@ html.lock,html.lock body{overflow:hidden}
           hotel:S(h.n, 110), hotelQ:S(h.q, 90), hotelNote:S(h.note, 90), notes:A(d.notes, 4).map(function(x){ return S(x, 300); }).filter(Boolean)};
       }),
       prep: A(t.prep, 8).map(function(g){ g = g || {}; return {group:S(g.group, 40) || 'ของที่ต้องเตรียม', items:A(g.items, 14).map(function(x){ return S(x, 170); }).filter(Boolean)}; }).filter(function(g){ return g.items.length; }),
-      know: A(t.know, 12).map(function(k){ k = k || {}; return {title:S(k.title, 50), text:S(k.text, 300)}; }).filter(function(k){ return k.text; }),
+      know: A(t.know, 12).map(function(k){ k = k || {}; return {title:S(k.title, 50), text:S(k.text, 300), ic:S(k.ic, 4)}; }).filter(function(k){ return k.text; }),
       doubts: A(t.doubts, 20).map(function(x){ return S(x, 260); }).filter(Boolean),
       sheet: t.sheet === true,
       back: /^\d{4}-\d{2}-\d{2}$/.test(S(t.back)) ? S(t.back) : '',
@@ -699,15 +700,20 @@ html.lock,html.lock body{overflow:hidden}
   var START = PAGE === 'team' ? 'drop' : 'home';
   var VIEWS = PAGE === 'team' ? ['drop','home','trip','pack','meet','sos'] : ['home','trip','pack','meet','sos'];
   var TABS = ['home','trip','pack','meet'];
-  var NAMES = {home:'หน้าแรก', trip:'โปรแกรม', pack:'เตรียมตัว', meet:'นัดพบ', sos:'ช่วยด่วน'};
-  var TITLES = {trip:'โปรแกรมของฉัน', pack:'เตรียมตัวก่อนเดินทาง', meet:'นัดพบวันเดินทาง', drop:'วางไฟล์โปรแกรม', sos:'ติดต่อใครไม่ได้?'};
+  /* the menu button that holds ช่วยด่วน and รู้ไว้ก่อนไปเที่ยว (Sun 19 Dec 69 picked คู่มือทริป): change the names here only */
+  var GUIDE = 'คู่มือทริป', SUBNAMES = {help:'ช่วยด่วน', tips:'รู้ไว้ก่อนไปเที่ยว'};
+  var NAMES = {home:'หน้าแรก', trip:'โปรแกรม', pack:'เตรียมตัว', meet:'นัดพบ', sos:GUIDE};
+  var TITLES = {trip:'โปรแกรมของฉัน', pack:'เตรียมตัวก่อนเดินทาง', meet:'นัดพบวันเดินทาง', drop:'วางไฟล์โปรแกรม', sos:GUIDE};
 
   var KEY = 'skt-helper-v2-' + PAGE;
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-  var state = {view:START, day:0, ticks:{}, lineNote:false, trip:norm(BUILT_IN), fromFile:false, copied:'', card:'', tkOpen:false};
+  var state = {view:START, day:0, ticks:{}, lineNote:false, trip:norm(BUILT_IN), fromFile:false, copied:'', card:'', sub:'', tkOpen:false};
   if (PAGE === 'team' && saved.trip && typeof saved.trip === 'object') { var st = norm(saved.trip); if (st.days.length) { state.trip = st; state.fromFile = true; } }
-  function tabList(){ return state.trip.help ? TABS.concat('sos') : TABS; }
+  /* the sub types this trip has, ช่วยด่วน always first so the emergency numbers are what the menu button opens */
+  function subs(){ var a = []; if (state.trip.help) a.push('help'); if (state.trip.know.length) a.push('tips'); return a; }
+  function curSub(){ var a = subs(); return a.indexOf(state.sub) >= 0 ? state.sub : (a[0] || ''); }
+  function tabList(){ return subs().length ? TABS.concat('sos') : TABS; }
   var allTicks = saved.ticks && typeof saved.ticks === 'object' ? saved.ticks : {};
   state.ticks = allTicks[tripKey(state.trip)] || {};
   function save(){
@@ -814,7 +820,7 @@ html.lock,html.lock body{overflow:hidden}
     var order = others.slice(0, half).concat('home', others.slice(half));
     var cells = order.map(function(v){
       if (v === 'home') return '<button class="tab hometab" data-go="home"' + (state.view === 'home' ? ' aria-current="page"' : '') + '><span class="bub">' + I.home + '</span><span>' + NAMES.home + '</span></button>';
-      return '<button class="tab' + (v === 'sos' ? ' sos' : '') + '" data-go="' + v + '"' + (state.view === v ? ' aria-current="page"' : '') + '>' + I[v] + '<span>' + NAMES[v] + '</span></button>';
+      return '<button class="tab" data-go="' + v + '"' + (state.view === v ? ' aria-current="page"' : '') + '>' + I[v === 'sos' ? 'guide' : v] + '<span>' + NAMES[v] + '</span></button>';
     });
     nav.classList.add('withmate');
     tb.style.gridTemplateColumns = 'repeat(' + cells.length + ',1fr)';
@@ -988,29 +994,55 @@ html.lock,html.lock body{overflow:hidden}
     if (H.say.length) t.push({id:'say', t:'ประโยคภาษาจีน', ic:'💬'});
     return t;
   }
+  /* รู้ไว้ก่อนไปเที่ยว: one tile per tip; a tip may bring its own icon ("ic"), else its title picks one */
+  var TIP_ICONS = [['เน็ต|ซิม|wifi|wi-fi', '📶'], ['จ่ายเงิน|แลกเงิน|เงินสด|บัตรเครดิต', '💳'], ['ภาษี', '🧾'], ['น้ำดื่ม', '💧'], ['ปลั๊ก', '🔌'],
+    ['ที่สูง', '⛰️'], ['แบต|พาวเวอร์แบงก์', '🔋'], ['กระเป๋า', '🧳'], ['อากาศ|อุณหภูมิ|หนาว', '🌤️'], ['ทิป', '🤝'], ['ห้องน้ำ', '🚻'], ['เทศกาล', '🎪']];
+  function tipIcon(k){
+    if (k.ic) return k.ic;
+    var s = (k.title || k.text).toLowerCase();
+    for (var i = 0; i < TIP_ICONS.length; i++) if (new RegExp(TIP_ICONS[i][0]).test(s)) return TIP_ICONS[i][1];
+    return '💡';
+  }
+  function tipTopics(){ return state.trip.know.map(function(k, i){ return {id:'k' + i, t:(k.title || 'เรื่องที่ ' + (i + 1)).replace(/\([^)]*\)/g, function(m){ return m.replace(/ /g, '\u00a0'); }), ic:tipIcon(k)}; }); }
+  function cardList(){ return curSub() === 'tips' ? tipTopics() : state.trip.help ? topics(state.trip.help) : []; }
+  function tiles(list){
+    return '<div class="topics">' + list.map(function(x){ return '<button class="topic" data-card="' + x.id + '"><span class="ic" aria-hidden="true">' + esc(x.ic) + '</span>' + esc(x.t) + '</button>'; }).join('') + '</div>';
+  }
+  function subSwitch(){
+    var a = subs(), cur = curSub(); if (a.length < 2) return '';
+    return '<div class="seg sub" role="group" aria-label="' + GUIDE + '">' + a.map(function(x){
+      return '<button data-sub="' + x + '" aria-pressed="' + (x === cur) + '">' + (x === 'help' ? I.sos : I.bulb) + '<span>' + SUBNAMES[x] + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function tips(){
+    return '<section class="card" aria-label="' + SUBNAMES.tips + '"><h2>' + SUBNAMES.tips + '</h2>' + tiles(tipTopics()) + '</section>' +
+      lineLink('มีคำถามเพิ่ม? ทักทีม SkyTailor') +
+      '<p class="note">รายละเอียดอาจเปลี่ยนได้ ถ้าไม่แน่ใจ ถามทีม SkyTailor ได้เลย</p>';
+  }
   function sayBtn(x, key){ return '<button class="say" data-show="' + key + '"><b lang="zh">' + esc(x.zh) + '</b><span>' + esc(x.th) + '</span></button>'; }
   function sos(){
-    var T = state.trip, H = T.help;
-    if (!H) return '<p class="note box" data-i="info">ยังไม่มีข้อมูลช่วยด่วนของประเทศนี้ ทักทีม SkyTailor ทาง LINE ได้เลย</p>' + lineLink('ทักทีม SkyTailor ทาง LINE');
+    var T = state.trip, H = T.help, sub = curSub();
+    if (!sub) return '<p class="note box" data-i="info">ยังไม่มีข้อมูล' + GUIDE + 'ของทริปนี้ ทักทีม SkyTailor ทาง LINE ได้เลย</p>' + lineLink('ทักทีม SkyTailor ทาง LINE');
+    if (sub === 'tips') return subSwitch() + tips();
     var h = T.tz ? aheadOfThai(T.tz) : null, where = T.country || 'ปลายทาง';
     var diff = h === null ? '' : h === 0 ? 'เวลาที่' + esc(where) + 'ตรงกับไทย' : 'เวลาที่' + esc(where) + (h > 0 ? 'เร็วกว่า' : 'ช้ากว่า') + 'ไทย ' + Math.abs(h) + ' ชั่วโมง';
-    return '' +
+    return subSwitch() +
     '<p class="note box" data-i="warn" role="note"><b>ใช้เมื่อติดต่อหัวหน้าทัวร์และทีม SkyTailor ไม่ได้</b><br>แคปหน้าจอเก็บไว้ด้วย เผื่อไม่มีเน็ต</p>' +
     '<section class="card" aria-label="เบอร์ฉุกเฉิน"><h2>เบอร์ฉุกเฉินใน' + esc(where) + '</h2><div class="sos-grid">' +
       H.sos.map(function(x){ return callBtn(x.n, x.n, esc(x.t)); }).join('') + '</div></section>' +
-    '<section class="card" aria-label="เกิดเรื่องอะไร"><h2>เกิดเรื่องอะไร? แตะเลือก</h2><div class="topics">' +
-      topics(H).map(function(x){ return '<button class="topic" data-card="' + x.id + '"><span class="ic" aria-hidden="true">' + esc(x.ic) + '</span>' + esc(x.t) + '</button>'; }).join('') +
-    '</div></section>' +
+    '<section class="card" aria-label="เกิดเรื่องอะไร"><h2>เกิดเรื่องอะไร? แตะเลือก</h2>' + tiles(topics(H)) + '</section>' +
     (diff ? '<p class="note box" data-i="clock">' + diff + '</p>' : '') +
     lineLink('ทักทีม SkyTailor ทาง LINE') +
     '<p class="note">เบอร์โทรจากเว็บไซต์ทางการของรัฐบาลจีน สถานทูต สถานกงสุลไทย และกรมการกงสุล' + (H.checked ? ' ตรวจเมื่อ ' + esc(H.checked) : '') +
       (H.cases.length ? ' ขั้นตอนพาสปอร์ตหายตามคู่มือกระทรวงการต่างประเทศ ประโยคจีนอื่น ๆ ทีม SkyTailor แปลเอง' : '') + '</p>';
   }
   function sosCard(){
-    var k = state.card, H = state.trip.help; if (!k || !H || state.view !== 'sos') return '';
-    var list = topics(H), i = -1; list.forEach(function(x, j){ if (x.id === k) i = j; }); if (i < 0) return '';
-    var top = list[i], o = H.office, body = '';
-    if (k.charAt(0) === 'c') {
+    var k = state.card, H = state.trip.help; if (!k || state.view !== 'sos') return '';
+    var list = cardList(), i = -1; list.forEach(function(x, j){ if (x.id === k) i = j; }); if (i < 0) return '';
+    var top = list[i], o = H ? H.office : {}, body = '';
+    if (k.charAt(0) === 'k') {
+      body = '<p class="tip">' + esc(state.trip.know[+k.slice(1)].text) + '</p>';
+    } else if (k.charAt(0) === 'c') {
       var c = H.cases[+k.slice(1)];
       body = '<ol class="steps">' + c.steps.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
         (c.call ? callBtn(c.call, c.call, 'โทรเลย', 'wide') : '') +
@@ -1197,7 +1229,7 @@ html.lock,html.lock body{overflow:hidden}
         }).join('') + '</div></section>';
       }).join('')
       : '<p class="note box" data-i="info">ยังไม่มีรายการเตรียมตัวของทริปนี้</p>';
-    var know = T.know.length ? '<h2 class="ask">รู้ไว้ก่อนไป</h2><div class="know">' + T.know.map(function(k){ return '<div>' + (k.title ? '<b>' + esc(k.title) + '</b>' : '') + '<p>' + esc(k.text) + '</p></div>'; }).join('') + '</div>' : '';
+    var know = T.know.length ? '<button class="mini" data-go="sos" data-sub="tips" style="border:0;background:none;padding:0;text-align:left">' + I.bulb + SUBNAMES.tips + ' อยู่ใน' + GUIDE + ' ›</button>' : '';
     return body + know + '<p class="note box" data-i="info">' + (T.meet.time ? 'รายการนี้จัดตามปลายทาง เดือนที่เดินทาง และใบเตรียมตัวของทริปนี้' : T.prog ? 'รายการนี้จัดตามปลายทางและเดือนที่เดินทาง รายละเอียดของทัวร์นี้ (เอกสารเข้าประเทศ ค่าทิป น้ำหนักกระเป๋า) อยู่ในไฟล์โปรแกรมทัวร์' : 'รายการนี้อ่านจากใบเตรียมตัวการเดินทางของทริป') + ' แตะเพื่อติ๊กของที่เตรียมแล้ว</p>' +
       lineLink('มีคำถามเรื่องเตรียมตัว? ทักทีม SkyTailor') +
       (T.prog && !T.pdf ? pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ (PDF)', false) : '');
@@ -1527,9 +1559,10 @@ html.lock,html.lock body{overflow:hidden}
     if (!keepScroll) window.scrollTo(0, 0);
     if (state.view === 'trip') { var c = document.getElementById(state.day < 0 ? 'daychipov' : 'daychip' + state.day); if (c && c.scrollIntoView) c.scrollIntoView({block:'nearest', inline:'center'}); }
   }
-  function go(v){
+  function go(v, sub){
     if (VIEWS.indexOf(v) < 0) v = START;
-    if (v === 'sos' && !state.trip.help) v = START;
+    if (v === 'sos' && !subs().length) v = START;
+    state.sub = v === 'sos' && subs().indexOf(sub) >= 0 ? sub : '';   /* the menu button always opens on ช่วยด่วน */
     state.view = v; state.lineNote = false; state.copied = ''; state.show = ''; state.card = '';
     var want = v === START ? '' : '#' + v;
     if (location.hash !== want) { try { history.replaceState(null, '', want || location.pathname + location.search); } catch (e) { location.hash = want; } }
@@ -1552,7 +1585,8 @@ html.lock,html.lock body{overflow:hidden}
     if (tcd && !ev.target.closest('a') && (!tbn || tbn.classList.contains('tk-tog'))) { tkToggle(tcd); return; }
     var b = ev.target.closest('button'); if (!b || b.disabled) return;
     var d = b.dataset;
-    if (d.go) { go(d.go); return; }
+    if (d.go) { go(d.go, d.sub); return; }
+    if (d.sub) { state.sub = d.sub; state.card = ''; state.show = ''; render(true); var ag = document.querySelector('.seg.sub [data-sub="' + d.sub + '"]'); if (ag) ag.focus({preventScroll:true}); return; }
     if (d.show !== undefined) { state.show = d.show; render(true); return; }
     if (d.card !== undefined) { state.card = d.card; render(true); if (d.card) { var sh = document.querySelector('.sheet-in'); if (sh) sh.scrollTop = 0; } return; }
     if (d.today !== undefined) { state.day = +d.today; go('trip'); return; }
@@ -1662,7 +1696,7 @@ html.lock,html.lock body{overflow:hidden}
   /* during the trip the programme opens on today's day */
   (function(){ var d = departDate(); if (!d || !state.trip.days.length) return; var t = new Date(); t.setHours(0, 0, 0, 0); var i = Math.round((t - d) / 86400000); if (i >= 0 && i < state.trip.days.length) state.day = i; })();
   var first = location.hash.slice(1);
-  if (VIEWS.indexOf(first) >= 0 && (first !== 'sos' || state.trip.help)) state.view = first;
+  if (VIEWS.indexOf(first) >= 0 && (first !== 'sos' || subs().length)) state.view = first;
   render(false);
   mateInit();
   /* keep this page on the phone for when there is no internet (sw.js sits next to the page on the site) */
