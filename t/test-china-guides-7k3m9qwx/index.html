@@ -1172,8 +1172,8 @@ html.lock,html.lock body{overflow:hidden}
     return '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(top.t) + '" data-sheet="1"><div class="sheet-in">' +
       '<div class="sheet-top"><span class="ic" aria-hidden="true">' + esc(top.ic) + '</span><h2>' + esc(top.t).replace(/^([^(]+) (\([^)]*\))$/, '<span style="white-space:nowrap">$1</span> <span style="white-space:nowrap">$2</span>') + '</h2><button data-card="" aria-label="ปิด">✕</button></div>' +
       body +
-      '<div class="pair"><button class="btn" data-card="' + prev + '">‹ เรื่องก่อนหน้า</button><button class="btn" data-card="' + next + '">เรื่องถัดไป ›</button></div>' +
-      '<p class="count">เรื่องที่ ' + (i + 1) + ' / ' + list.length + (/data-show="z/.test(body) ? ' · แตะรูปเพื่อขยาย' : /class="gal"/.test(body) ? '' : ' · ปัดซ้ายขวาเพื่อดูเรื่องอื่น') + '</p>' +
+      (list.length > 1 ? '<div class="pair"><button class="btn" data-card="' + prev + '">‹ เรื่องก่อนหน้า</button><button class="btn" data-card="' + next + '">เรื่องถัดไป ›</button></div>' : '') +
+      '<p class="count">' + [list.length > 1 ? 'เรื่องที่ ' + (i + 1) + ' / ' + list.length : '', /data-show="z/.test(body) ? 'แตะรูปเพื่อขยาย' : /class="gal"/.test(body) || list.length < 2 ? '' : 'ปัดซ้ายขวาเพื่อดูเรื่องอื่น'].filter(Boolean).join(' · ') + '</p>' +
     '</div></div>';
   }
   function showBig(){
