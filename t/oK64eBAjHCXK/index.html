@@ -834,7 +834,7 @@ html.lock,html.lock body{overflow:hidden}
 
   /* Until the travel preparation sheet arrives, say so: it comes 5 to 7 days before departure (Sun, 16 Dec 69). */
   function sheetNote(T){
-    if (T.sheet || T.sheetUrl) return '';
+    if (T.sheet || T.sheetUrl || T.meet.time) return '';
     /* the team sends the prep sheet file in the LINE chat by hand (Sun, 17 Dec 69) */
     return '<p class="note box" data-i="doc" role="note"><b>ใบเตรียมตัวการเดินทาง</b><br>ทีมจะส่งให้ทางแชต LINE ของ SkyTailor ภายใน 3-7 วันก่อนเดินทาง ถ้าใกล้วันเดินทางแล้วยังไม่ได้รับ ทักทีมได้เลย</p>';
   }
@@ -961,7 +961,7 @@ html.lock,html.lock body{overflow:hidden}
       '</div></div>' +
       '<button class="tk-tog" data-act="tk" aria-controls="tkbody" aria-expanded="' + open + '" aria-label="' + (open ? 'ย่อ Travel card' : 'ดู Travel card ฉบับเต็ม') + '"><i class="chev" aria-hidden="true"></i></button>' +
       (ph === 'before' || ph === 'during' ? '' : liveStrip(ph)) + '</section>';
-    return '' + hero(ph) + card + (ph === 'before' ? packRow() : '') + (ph === 'during' ? todayBox() : '') + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
+    return '' + hero(ph) + card + (ph === 'before' ? meetBox(T) + packRow() : '') + (ph === 'during' ? todayBox() : '') + phaseBox(ph) + (ph === 'before' ? sheetNote(T) : '') +
     /* no tiles here: the bottom tabs already go to โปรแกรม / เตรียมตัว / นัดพบ (Sun, 17 Dec 69) */
     (T.photos.cover ? photoCredit(T) : '') +
     (PAGE === 'customer' ? offlineLine() + instSection()
@@ -1110,6 +1110,7 @@ html.lock,html.lock body{overflow:hidden}
         '<a class="btn" href="' + esc(T.pdf) + '" target="_blank" rel="noopener" data-keep="1">' + I.doc + 'เปิดไฟล์โปรแกรม</a>') +
       (state.pdfKept ? '<p class="kept">' + I.ok + 'บันทึกไว้ในแอปแล้ว เปิดได้แม้ไม่มีเน็ต</p>' :
         '<p class="note">' + (inapp ? 'เปิดจากไอคอน Sky Helper บนหน้าจอ แอปจะบันทึกไฟล์ไว้ให้เอง' : 'แอปกำลังบันทึกไฟล์ไว้ให้ เปิดหน้านี้ตอนมีเน็ตสักครู่') + '</p>') +
+      (T.meet.time ? '<p class="note">จุดนัดและเวลาบินในไฟล์นี้เป็นข้อมูลเดิม ให้ยึดตามหน้า “นัดพบ”</p>' : '') +
     '</section>';
   }
   /* one line under the day title (Sun's Pinterest pick "Day 3: Scenic Views · 12 km · 9h"): stops · total ride · hotel */
@@ -1197,9 +1198,17 @@ html.lock,html.lock body{overflow:hidden}
       }).join('')
       : '<p class="note box" data-i="info">ยังไม่มีรายการเตรียมตัวของทริปนี้</p>';
     var know = T.know.length ? '<h2 class="ask">รู้ไว้ก่อนไป</h2><div class="know">' + T.know.map(function(k){ return '<div>' + (k.title ? '<b>' + esc(k.title) + '</b>' : '') + '<p>' + esc(k.text) + '</p></div>'; }).join('') + '</div>' : '';
-    return body + know + '<p class="note box" data-i="info">' + (T.prog ? 'รายการนี้จัดตามปลายทางและเดือนที่เดินทาง รายละเอียดของทัวร์นี้ (เอกสารเข้าประเทศ ค่าทิป น้ำหนักกระเป๋า) อยู่ในไฟล์โปรแกรมทัวร์' : 'รายการนี้อ่านจากใบเตรียมตัวการเดินทางของทริป') + ' แตะเพื่อติ๊กของที่เตรียมแล้ว</p>' +
+    return body + know + '<p class="note box" data-i="info">' + (T.meet.time ? 'รายการนี้จัดตามปลายทาง เดือนที่เดินทาง และใบเตรียมตัวของทริปนี้' : T.prog ? 'รายการนี้จัดตามปลายทางและเดือนที่เดินทาง รายละเอียดของทัวร์นี้ (เอกสารเข้าประเทศ ค่าทิป น้ำหนักกระเป๋า) อยู่ในไฟล์โปรแกรมทัวร์' : 'รายการนี้อ่านจากใบเตรียมตัวการเดินทางของทริป') + ' แตะเพื่อติ๊กของที่เตรียมแล้ว</p>' +
       lineLink('มีคำถามเรื่องเตรียมตัว? ทักทีม SkyTailor') +
       (T.prog && !T.pdf ? pdfBtn(T.prog, 'เปิดไฟล์โปรแกรมทัวร์ (PDF)', false) : '');
+  }
+
+  /* before the trip, home says when and where to meet once the prep sheet's facts are in (Sun 23 Dec 69) */
+  function meetBox(T){
+    var m = T.meet, d = departDate();
+    if (T.sheetUrl || !m.time) return '';
+    return '<section class="card" aria-label="นัดพบ"><div><p class="when">นัดพบ' + (d ? ' · ' + thDate(d, true) : '') + '</p><h2>' + esc(m.time) + ' ' + esc(m.place) + '</h2>' +
+      (m.spot ? '<p class="sub">' + esc(m.spot) + '</p>' : '') + '</div><button class="btn" data-go="meet">' + I.pin + 'ดูจุดนัดและเที่ยวบิน</button></section>';
   }
 
   function meet(){
@@ -1225,7 +1234,7 @@ html.lock,html.lock body{overflow:hidden}
     (T.flights.length ? '<section class="card"><h2>เที่ยวบิน</h2><div class="flights">' + T.flights.map(function(f){
       return '<div><span>' + esc(f.day) + '</span><b>' + esc(f.route) + (f.no ? ' · ' + esc(f.no) : '') + (f.time ? '<br>' + esc(f.time) : '') + '</b></div>';
     }).join('') + '</div></section>' : '') +
-    '<p class="note box" data-i="info">ชื่อและเบอร์โทรของเจ้าหน้าที่อยู่ในใบเตรียมตัวฉบับจริง หน้านี้ยังไม่แสดง เพราะลิงก์ส่งต่อกันได้</p>' +
+    '<p class="note box" data-i="info">ชื่อและเบอร์โทรของหัวหน้าทัวร์อยู่ในใบเตรียมตัวที่ทีมส่งให้ทางแชต LINE หน้านี้ไม่แสดง เพราะลิงก์ส่งต่อกันได้</p>' +
     '<button class="btn" data-go="pack">' + I.pack + 'เช็กของก่อนออกจากบ้าน</button>';
   }
 
@@ -1493,7 +1502,7 @@ html.lock,html.lock body{overflow:hidden}
   var NB = '\u00a0';
   /* loan words the phone's Thai dictionary splits in the middle ("แอร์ / ไลน์"): a word joiner between letters
      keeps each one whole (invisible, nothing to see or type). Add more here when a tour shows a new one. */
-  var KEEP = ['แอร์ไลน์','แอร์เวย์','เคาน์เตอร์','เทอร์มินอล','ไฮไลท์','ไฮไลต์','ช้อปปิ้ง','ช็อปปิ้ง','เอาท์เล็ท','เอาต์เล็ต','ดิวตี้ฟรี','มาร์เก็ต','สตรีท','ทาวเวอร์','เซ็นเตอร์','พาร์ค','รีสอร์ท','รีสอร์ต','เช็คอิน','เช็กอิน'];
+  var KEEP = ['แอร์ไลน์','แอร์เวย์','เคาน์เตอร์','เทอร์มินอล','ไฮไลท์','ไฮไลต์','ช้อปปิ้ง','ช็อปปิ้ง','เอาท์เล็ท','เอาต์เล็ต','ดิวตี้ฟรี','มาร์เก็ต','สตรีท','ทาวเวอร์','เซ็นเตอร์','พาร์ค','รีสอร์ท','รีสอร์ต','เช็คอิน','เช็กอิน','ใบเตรียมตัว','กระเป๋าถือ','คนขับรถ','หัวแบน','หุบเขา','อุทยานแห่งชาติ','นัดพบ'];
   var KEEP_RE = new RegExp(KEEP.join('|'), 'g');
   function glueText(s){
     s = s.replace(KEEP_RE, function(w){   /* never before a vowel / tone mark, so the letters still stack */
