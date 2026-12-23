@@ -55,6 +55,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.25}
 .back svg{width:22px;height:22px}
 
 .tag{display:inline-block;font-size:12px;font-weight:600;border:1px dashed var(--accent);color:var(--accent-ink);border-radius:4px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.tag.wait{margin-left:2px}
 
 /* the trip ticket */
 .ticket{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -327,6 +328,7 @@ textarea{display:block;width:100%;min-height:280px;font:inherit;font-size:15px;l
 .wx .wi{display:flex}.wx .wi svg{width:24px;height:24px;color:var(--accent-ink)}
 .wx .wn{line-height:1.35}.wx .wn small{display:block;color:var(--muted);font-size:13px}
 .wx li b{font-weight:600;white-space:nowrap}
+@media (max-width:360px){.wx li{grid-template-columns:46px 22px minmax(0,1fr) auto;gap:7px;font-size:14px}.wx .wd{font-size:13px}.wx .wi svg{width:22px;height:22px}}   /* small phones: 'เหมียนหยาง' was cut inside the word */
 .wxn{font-size:12.5px;margin:0}.wxn a{color:inherit}
 .dayhead .sum{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13.5px;margin-top:6px}
 .dayhead .sum span{display:inline-flex;align-items:center;gap:6px}
@@ -768,6 +770,7 @@ html.lock,html.lock body{overflow:hidden}
       flights: A(t.flights, 6).map(function(f){ f = f || {}; return {day:S(f.day, 30), route:S(f.route, 60), no:S(f.no, 16), time:S(f.time, 80)}; }).filter(function(f){ return f.route || f.no; }),
       meet: {time:S(m.time, 40), place:S(m.place, 140), spot:S(m.spot, 100), look:S(m.look, 100), steps:A(m.steps, 5).map(function(x){ return S(x, 160); }).filter(Boolean),
         was:m.was && typeof m.was === 'object' ? {time:S(m.was.time, 40), place:S(m.was.place, 140), spot:S(m.was.spot, 100)} : null, at:S(m.at, 30)},
+      wait: t.wait && typeof t.wait === 'object' ? {meet:!!t.wait.meet, fly:!!t.wait.fly, text:S(t.wait.text, 260)} : {meet:false, fly:false, text:''},
       now: /^(now\.json|https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,120}\/exec\?t=[A-Za-z0-9-]{8,60})$/.test(S(t.now, 260)) ? S(t.now, 260) : '',
       prepv: /^[0-9a-f]{8}$/.test(S(t.prepv)) ? S(t.prepv) : '', prepn: Math.max(0, Math.min(30, parseInt(t.prepn, 10) || 0)), prepat: S(t.prepat, 30),
       days: A(t.days, 31).map(function(d){
@@ -1062,11 +1065,19 @@ html.lock,html.lock body{overflow:hidden}
       '<span class="pt"><b>เตรียมของ</b><small>' + (done === ids.length ? 'ครบแล้ว พร้อมเดินทาง' : 'เตรียมแล้ว ' + done + ' จาก ' + ids.length + ' อย่าง') + '</small></span><span class="go" aria-hidden="true">' + I.go + '</span></button>';
   }
 
+  /* The wholesaler's files disagree on a detail (trip.wait): it stays on the page, marked, until the team confirms it.
+     A meeting point changed since then (new file or the team's urgent line) counts as confirmed, and a passed day is noise. */
+  var WAIT = ' <span class="tag wait">รอยืนยัน</span>';
+  function waits(T, what){
+    var n = what === 'meet' ? 0 : what === 'out' ? 1 : what === 'back' ? T.days.length - 1 : what, d = dayDate(n), t = new Date(); t.setHours(0, 0, 0, 0);
+    if (what === 'meet' || n === 0 ? !T.wait.meet || moved(T) : !T.wait.fly) return false;
+    return !d || t <= d;
+  }
   /* flight number + take-off time under the ticket dates, from the tour's programme (Envato kit boarding pass, Sun 18 Dec 69) */
-  function fltLine(f){
+  function fltLine(f, wait){
     if (!f || !f.no) return '';
     var t = /(\d{1,2})[.:](\d{2})/.exec(f.time || '');
-    return '<small class="flt">' + esc(f.no) + (t ? '<i>' + t[1].padStart(2, '0') + '.' + t[2] + (/คืนวันแรก/.test(f.time) ? ' (+1)' : '') + '</i>' : '') + '</small>';
+    return '<small class="flt">' + esc(f.no) + (t ? '<i>' + t[1].padStart(2, '0') + '.' + t[2] + (/คืนวันแรก/.test(f.time) ? ' (+1)' : '') + '</i>' : '') + (wait ? '<i>รอยืนยัน</i>' : '') + '</small>';
   }
   /* during the trip, home shows today's stops and tonight's hotel (Envato kit "Today Schedule", Sun 18 Dec 69) */
   function todayBox(){
@@ -1077,7 +1088,7 @@ html.lock,html.lock body{overflow:hidden}
     if (d.places.length > 4 && end.k === 'air') stops[3] = end;     /* the flight home is never the one left out */
     return '<section class="card today" aria-label="วันนี้"><div><p class="when">วันนี้ · Day ' + (i + 1) + '</p><h2>' + esc(d.title || 'วันที่ ' + (i + 1)) + '</h2>' + wxLine(i) + '</div>' +
       (stops.length ? '<ol class="tdl">' + stops.map(function(p){
-        return '<li><span class="tt">' + (p.t ? esc(p.t.replace(/\s*น\.$/, '')) : (p.k === 'air' ? I.plane : I.pin)) + '</span><span class="tn">' + esc(p.n) + '</span></li>';
+        return '<li><span class="tt">' + (p.t ? esc(p.t.replace(/\s*น\.$/, '')) : (p.k === 'air' ? I.plane : I.pin)) + '</span><span class="tn">' + esc(p.n) + (p.k === 'air' && waits(T, i) ? WAIT : '') + '</span></li>';
       }).join('') + '</ol>' : '') +
       '<button class="btn" data-today="' + i + '">' + I.trip + 'ดูโปรแกรมวันนี้ทั้งวัน</button></section>' +
       (d.hotel ? '<section class="card stay"><div><p class="when">ที่พักคืนนี้</p><h3>' + esc(d.hotel) + '</h3>' + (d.hotelNote ? '<p class="sub">' + esc(d.hotelNote) + '</p>' : '') + '</div>' + mapLinks(d.hotelQ, d.hotelQ) + '</section>' : '');
@@ -1092,11 +1103,11 @@ html.lock,html.lock body{overflow:hidden}
       '<div class="ticket-head"><span>Travel card</span><span class="tag">' + tagText() + '</span></div>' +
       '<div class="tk-sum"><span class="codes">THA' + I.plane + to + '</span>' +
         '<span class="d">ไป<b>' + (d ? thDate(d, false) : 'ยังไม่ระบุ') + '</b></span>' +
-        '<span class="t">' + esc(T.title || T.country || '') + (T.len ? ' · ' + T.len + ' วัน' : '') + '</span></div>' +
+        '<span class="t">' + esc(T.title || T.country || '') + (T.len ? '\u00a0· ' + T.len + '\u00a0วัน' : '') + '</span></div>' +
       '<div class="tk-body" id="tkbody"' + (open ? '' : ' aria-hidden="true"') + '><div class="tk-in">' +
         '<div class="stitch"></div>' +
         '<div class="stub"><div><span>ไป</span><b>' + (d ? thDate(d, false) : 'ยังไม่ระบุ') + '</b>' + fltLine(T.flights[0]) + '</div>' +
-          (b ? '<div><span>กลับ</span><b>' + thDate(b, false) + '</b>' + (T.flights.length > 1 ? fltLine(T.flights[T.flights.length - 1]) : '') + '</div>' : '') +
+          (b ? '<div><span>กลับ</span><b>' + thDate(b, false) + '</b>' + (T.flights.length > 1 ? fltLine(T.flights[T.flights.length - 1], waits(T, 'back')) : '') + '</div>' : '') +
           (T.airlineEn || T.airline ? '<div><span>สายการบิน</span><b>' + esc(airName(T)) + '</b></div>' : '') + '</div>' +
       '</div></div>' +
       '<button class="tk-tog" data-act="tk" aria-controls="tkbody" aria-expanded="' + open + '" aria-label="' + (open ? 'ย่อ Travel card' : 'ดู Travel card ฉบับเต็ม') + '"><i class="chev" aria-hidden="true"></i></button>' +
@@ -1352,7 +1363,7 @@ html.lock,html.lock body{overflow:hidden}
         '<a class="btn" href="' + esc(T.pdf) + '" target="_blank" rel="noopener" data-keep="1">' + I.doc + 'เปิดไฟล์โปรแกรม</a>') +
       (state.pdfKept ? '<p class="kept">' + I.ok + 'บันทึกไว้ในแอปแล้ว เปิดได้แม้ไม่มีเน็ต</p>' :
         '<p class="note">' + (inapp ? 'เปิดจากไอคอน Sky Helper บนหน้าจอ แอปจะบันทึกไฟล์ไว้ให้เอง' : 'แอปกำลังบันทึกไฟล์ไว้ให้ เปิดหน้านี้ตอนมีเน็ตสักครู่') + '</p>') +
-      (T.meet.time ? '<p class="note">จุดนัดและเวลาบินในไฟล์นี้เป็นข้อมูลเดิม ให้ยึดตามหน้า “นัดพบ”</p>' : '') +
+      (T.meet.time && waits(T, 'back') ? '<p class="note">จุดนัดและเวลาบินในไฟล์นี้กำลังรอยืนยัน ดูรายละเอียดที่หน้า “นัดพบ”</p>' : T.meet.time ? '<p class="note">จุดนัดและเวลาบินในไฟล์นี้เป็นข้อมูลเดิม ให้ยึดตามหน้า “นัดพบ”</p>' : '') +
     '</section>';
   }
   /* "นั่งรถราว 5 ชั่วโมง" right under a landing time read like part of the flight (Sun 24 Dec 69): say whose car and where to */
@@ -1413,7 +1424,7 @@ html.lock,html.lock body{overflow:hidden}
         var air = p.k === 'air'; if (!air) k++;
         return (p.ride ? '<li class="ride"><span class="tm"></span><span class="rt">' + I.car + esc(rideText(p)) + '</span></li>' : '') +
           '<li class="stop' + (past ? ' done' : '') + '"><span class="tm">' + (past ? I.tick : '') + (p.t ? esc(p.t.replace(/\s*น\.$/, '')) : (air ? '' : '<span class="k">จุดที่ ' + k + '</span>')) + (air ? I.plane : '') + '</span><div>' +
-          (p.k ? '<p class="st"><span class="kind">' + KIND[p.k] + '</span></p>' : '') +
+          (p.k ? '<p class="st"><span class="kind">' + KIND[p.k] + '</span>' + (air && waits(T, n) ? WAIT : '') + '</p>' : '') +
           '<h3>' + esc(p.n) + '</h3>' + (p.en ? '<p class="en">' + esc(p.en) + '</p>' : '') +
           (p.note ? '<p class="pn">' + esc(p.note) + '</p>' : '') + mapLinks(p.q, air ? '' : p.en) + '</div></li>';
       }).join('') + '</ol>' : '') +
@@ -1515,7 +1526,7 @@ html.lock,html.lock body{overflow:hidden}
     var m = T.meet, d = departDate();
     if (moved(T) || (T.sheetUrl && !m.typed) || !m.time) return '';
     return '<section class="card" aria-label="นัดพบ"><div><p class="when">นัดพบ' + (d ? ' · ' + thDate(d, true) : '') + '</p><h2>' + esc(m.time) + ' ' + esc(m.place) + '</h2>' +
-      (m.spot ? '<p class="sub">' + esc(m.spot) + '</p>' : '') + '</div><button class="btn" data-go="meet">' + I.pin + 'ดูจุดนัดและเที่ยวบิน</button></section>';
+      (m.spot ? '<p class="sub">' + esc(m.spot) + (waits(T, 'meet') ? WAIT : '') + '</p>' : '') + '</div><button class="btn" data-go="meet">' + I.pin + 'ดูจุดนัดและเที่ยวบิน</button></section>';
   }
 
   /* only before the trip: nobody packs at home once they have left */
@@ -1533,16 +1544,17 @@ html.lock,html.lock body{overflow:hidden}
       lineLink('เปิดแชต LINE ของ SkyTailor') + '</section>' +
       packBtn();
     var rows = (m.time ? '<div><span>เวลานัด</span><b>' + esc(m.time) + '</b></div>' : '') +
-      (m.spot ? '<div><span>จุดนัด</span><b>' + esc(m.spot) + '</b></div>' : '') +
+      (m.spot ? '<div><span>จุดนัด</span><b>' + esc(m.spot) + (waits(T, 'meet') ? WAIT : '') + '</b></div>' : '') +
       (m.look ? '<div><span>มองหา</span><b>' + esc(m.look) + '</b></div>' : '');
     return '' + changeBox(T) + sheetNote(T) +
     '<section class="card result">' +
       '<div><p class="when">' + (d ? thDate(d, true) : 'วันเดินทาง') + '</p><h2 class="way">' + esc(m.place || 'ทีมจะแจ้งจุดนัดพบก่อนเดินทาง') + '</h2></div>' +
       (rows ? '<div class="info">' + rows + '</div>' : '') +
+      (waits(T, 'meet') && T.wait.text || waits(T, 'back') ? '<p class="note box" data-i="clock">' + esc(waits(T, 'meet') && T.wait.text || 'เวลาบินที่ติดป้าย “รอยืนยัน” ทีม SkyTailor จะแจ้งทาง LINE อีกครั้ง') + '</p>' : '') +
       (m.steps.length ? '<ol>' + m.steps.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
     '</section>' +
-    (T.flights.length ? '<section class="card"><h2>เที่ยวบิน</h2><div class="flights">' + T.flights.map(function(f){
-      return '<div><span>' + esc(f.day) + '</span><b>' + esc(f.route) + (f.no ? ' · ' + esc(f.no) : '') + (f.time ? '<br>' + esc(f.time) : '') + '</b></div>';
+    (T.flights.length ? '<section class="card"><h2>เที่ยวบิน</h2><div class="flights">' + T.flights.map(function(f, i){
+      return '<div><span>' + esc(f.day) + '</span><b>' + esc(f.route) + (f.no ? ' · ' + esc(f.no) : '') + (f.time ? '<br>' + esc(f.time) : '') + (waits(T, i ? 'back' : 'out') ? WAIT : '') + '</b></div>';
     }).join('') + '</div></section>' : '') + prepCard(T) +
     (T.sheetUrl ? pdfBtn(T.sheetUrl, 'เปิดใบเตรียมตัวการเดินทาง (PDF)', false) : '') +
     '<p class="note box" data-i="info">ชื่อและเบอร์โทรของหัวหน้าทัวร์อยู่ในใบเตรียมตัวที่ทีมส่งให้ทางแชต LINE หน้านี้ไม่แสดง เพราะลิงก์ส่งต่อกันได้</p>' +
