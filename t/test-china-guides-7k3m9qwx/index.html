@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>จีน เฉิงตู · SkyTailor Travel</title>
+<title>จีน เฉิงตู · SkyTailor</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-title" content="Sky Helper">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,10 +12,10 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#FFFEEC">
+<meta name="theme-color" content="#F3EFE1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 
 /* Layout idea: one phone-width column. The booked trip sits on a tailor's ticket (stitched dashed line),
@@ -27,7 +27,7 @@
   --accent:#C5A12D; --accent-ink:#D4B140; --accent-soft:#3B341D;
   --btn-bg:#C5A12D; --btn-ink:#1C1C1C;
   --good:#6FCFA6; --good-soft:#23372F;
-  --font-display:'IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;
+  --font-display:'Bai Jamjuree','IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;
   --font-body:'IBM Plex Sans Thai','Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:dark;
 }
@@ -38,7 +38,6 @@ button{font:inherit;color:inherit;cursor:pointer;text-align:left}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.25}
-b,strong{font-weight:600}
 .num{font-family:var(--font-display);font-variant-numeric:tabular-nums}
 
 .strip{background:#161616;color:var(--muted);border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;padding:8px 16px;text-align:center}
@@ -501,7 +500,7 @@ button.slide{padding:0;font:inherit;color:inherit;cursor:zoom-in}
 
 /* ===== Kit look (Sun 18 Dec 69: Envato "AI Travel Planner" kit's styles, layout, menu and pictures, in SkyTailor colours).
    Their pale green page -> cream, their white cards -> white, their deep green -> charcoal, highlights -> gold. ===== */
-:root{--bg:#FFFEEC;--surface:#FFFFFF;--surface-2:#FAF6EA;--ink:#222222;--muted:#77715F;--line:#E5DDC6;
+:root{--bg:#F3EFE1;--surface:#FFFFFF;--surface-2:#FAF6EA;--ink:#222222;--muted:#77715F;--line:#E5DDC6;
   --accent:#C5A12D;--accent-ink:#8C6F12;--accent-soft:#F4EBCD;--btn-bg:#222222;--btn-ink:#FFFEEC;--good:#3E8C68;--good-soft:#E4F2EA;color-scheme:light}
 body{background:var(--bg)}
 .strip{background:#222;color:#E9E4D0}
@@ -622,9 +621,6 @@ html.lock,html.lock body{overflow:hidden}
 .card.chg .msg{margin:0;font-size:16px;line-height:1.6}
 .packrow .ring span{background:var(--surface)}
 .packrow{background:var(--surface)}
-/* the brand cream is nearly white, so white cards get a thin edge by day (24 Dec 69) */
-html:not(.dark) :is(.card:not(.chg),.tile,.check,.ovd,.packrow,.note.box,.back,.trhead,.hello,.ticket){box-shadow:0 0 0 1px #E9E0C2,0 2px 12px rgba(34,34,34,.07)}
-html:not(.dark) .tabs{box-shadow:0 -1px 0 #E9E0C2,0 -6px 24px rgba(34,34,34,.08)}
 </style>
 </head>
 <body>
@@ -846,19 +842,20 @@ html:not(.dark) .tabs{box-shadow:0 -1px 0 #E9E0C2,0 -6px 24px rgba(34,34,34,.08)
   var HELLO = {before:'ทริปของคุณพร้อมแล้ว', during:'เที่ยวให้สนุกนะ', 'return':'ถึงเวลากลับแล้ว', after:'ขอบคุณที่เดินทางกับเรา'};
   function tagText(){ return PAGE === 'customer' ? 'SkyTailor' : PAGE === 'join' ? 'ทริปทดสอบ' : state.fromFile ? 'อ่านจากไฟล์' : 'ทริปตัวอย่าง'; }
 
-  /* Day / night colours (Sun 18 Dec 69). Opens light for everyone, like the main site (Sun's brand look, 24 Dec 69);
-     the moon / sun button changes it and this phone remembers the choice. */
+  /* Day / night colours (Sun 18 Dec 69). Follows the phone's own setting until the customer taps the moon / sun,
+     then remembers the choice on this phone. */
   var THEME_KEY = 'skytailor-theme';
   function themePick(){ try { return localStorage.getItem(THEME_KEY) || ''; } catch (e) { return ''; } }
-  function isDark(){ return themePick() === 'dark'; }
+  function isDark(){ var p = themePick(); if (p) return p === 'dark'; try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
   function applyTheme(){
     var d = isDark(); document.documentElement.classList.toggle('dark', d);
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#222222' : '#FFFEEC');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#222222' : '#F3EFE1');
   }
   function logoTag(cls){ return isDark() ? '<img class="' + cls + ' dk" src="' + LOGO_DK + '" width="420" height="198" alt="SkyTailor Travel by SKT Holiday">' :
     '<img class="' + cls + '" src="' + LOGO + '" width="420" height="176" alt="SkyTailor Travel by SKT Holiday">'; }
   function themeBtn(){ var d = isDark(); return '<button class="back themebtn" data-act="theme" aria-label="' + (d ? 'เปลี่ยนเป็นโหมดกลางวัน' : 'เปลี่ยนเป็นโหมดกลางคืน') + '">' + (d ? I.sun : I.moon) + '</button>'; }
   applyTheme();
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ if (!themePick()) { applyTheme(); render(true); } }); } catch (e) {}
   function renderTop(){
     var el = document.getElementById('top');
     el.className = state.view === 'home' ? 'top home' : 'top';
@@ -1422,7 +1419,7 @@ html:not(.dark) .tabs{box-shadow:0 -1px 0 #E9E0C2,0 -6px 24px rgba(34,34,34,.08)
     (T.photos.days[n] ? '<div class="dayph"' + bg(T.photos.days[n]) + ' role="img" aria-label="ภาพของวันนี้"></div>' : '') +
     '<section class="card dayhead">' +
       '<div><p class="when">Day ' + (n + 1) + (dt ? ' · ' + thDate(dt, false) : '') + '</p>' +
-      '<h2>' + esc(d.title || 'วันที่ ' + (n + 1)) + '</h2>' + daySum(d) + wxLine(n) + '</div>' +
+      '<h2>' + esc(d.title || 'วันที่ ' + (n + 1)) + '</h2>' + daySum(d) + '</div>' +      /* no weather line here (Sun, 24 Dec 69): the forecast is on the home page */
       (d.places.length ? '<ol class="dayroute">' + d.places.map(function(p){
         var air = p.k === 'air'; if (!air) k++;
         return (p.ride ? '<li class="ride"><span class="tm"></span><span class="rt">' + I.car + esc(rideText(p)) + '</span></li>' : '') +
@@ -1431,7 +1428,7 @@ html:not(.dark) .tabs{box-shadow:0 -1px 0 #E9E0C2,0 -6px 24px rgba(34,34,34,.08)
           '<h3>' + esc(p.n) + '</h3>' + (p.en ? '<p class="en">' + esc(p.en) + '</p>' : '') +
           (p.note ? '<p class="pn">' + esc(p.note) + '</p>' : '') + mapLinks(p.q, air ? '' : p.en) + '</div></li>';
       }).join('') + '</ol>' : '') +
-        dayRoute(d) + (wxOf(n) ? wxNote() : '') +
+        dayRoute(d) +
     '</section>' +
     (meals.length ? '<section class="card"><h3>อาหาร</h3><div class="meals">' + meals.map(function(m){ return '<div><span>' + m[0] + '</span>' + esc(m[1]) + '</div>'; }).join('') + '</div></section>' : '') +
     (d.hotel ? '<section class="card stay"><div><p class="when">ที่พักคืนนี้</p><h3>' + esc(d.hotel) + '</h3>' + (d.hotelNote ? '<p class="sub">' + esc(d.hotelNote) + '</p>' : '') + '</div>' +
@@ -1738,9 +1735,9 @@ html:not(.dark) .tabs{box-shadow:0 -1px 0 #E9E0C2,0 -6px 24px rgba(34,34,34,.08)
     if (js.indexOf("var PAGE = 'customer';") < 0 || js.indexOf('var BUILT_IN = ' + json) < 0) throw new Error('build');
     var css = Array.prototype.map.call(document.querySelectorAll('head style'), function(st){ return st.textContent; }).join('\n');
     return '<!DOCTYPE html>\n<html lang="th">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
-      '<title>' + esc(T.name) + ' · SkyTailor Travel</title>\n<meta name="robots" content="noindex, nofollow">\n<meta name="apple-mobile-web-app-title" content="ทริปของฉัน">\n' +
+      '<title>' + esc(T.name) + ' · SkyTailor</title>\n<meta name="robots" content="noindex, nofollow">\n<meta name="apple-mobile-web-app-title" content="ทริปของฉัน">\n' +
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-      '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">\n' +
+      '<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">\n' +
       '<style>\n' + css + '\n</style>\n</head>\n<body>\n<div class="app">\n  <div class="teambar" id="teambar" hidden></div>\n  <header class="top" id="top"></header>\n' +
       '  <main id="view" style="display:flex;flex-direction:column;gap:18px"></main>\n</div>\n<nav class="tabs" id="tabsnav" aria-label="เมนูหลัก"><div id="tabs"></div></nav>\n' +
       '<script>' + js + '</' + 'script>\n</body>\n</html>\n';
